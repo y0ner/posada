@@ -1,13 +1,13 @@
-import { DataTypes, Model } from "sequelize";
+import { DataTypes, Model, Optional } from "sequelize";
 import { sequelize } from "../database/db";
-
+import { decimalANumero } from "../domain/catalogo";
 
 export interface RoomI {
   id?: number;
   number: number;
   floor: number;
   capacity: number;
-  description: string;
+  description?: string | null;
   base_price: number;
   available: boolean;
   roomtype_id: number;
@@ -15,11 +15,17 @@ export interface RoomI {
   status: "ACTIVE" | "INACTIVE";
 }
 
-export class Room extends Model<RoomI> implements RoomI {
+export type RoomCreationI = Optional<
+  RoomI,
+  "id" | "description" | "available" | "status"
+>;
+
+export class Room extends Model<RoomI, RoomCreationI> implements RoomI {
+  public id!: number;
   public number!: number;
   public floor!: number;
   public capacity!: number;
-  public description!: string;
+  public description!: string | null;
   public base_price!: number;
   public available!: boolean;
   public roomtype_id!: number;
@@ -31,39 +37,44 @@ Room.init(
   {
     number: {
       type: DataTypes.INTEGER,
-      allowNull: false
+      allowNull: false,
     },
     floor: {
       type: DataTypes.INTEGER,
-      allowNull: false
+      allowNull: false,
     },
     capacity: {
       type: DataTypes.INTEGER,
-      allowNull: false
+      allowNull: false,
     },
     description: {
       type: DataTypes.TEXT,
-      allowNull: true
+      allowNull: true,
     },
     base_price: {
-      type: DataTypes.FLOAT,
-      allowNull: false
+      type: DataTypes.DECIMAL(12, 2),
+      allowNull: false,
+      get() {
+        return decimalANumero(this.getDataValue("base_price"));
+      },
     },
     available: {
       type: DataTypes.BOOLEAN,
-      allowNull: false
+      allowNull: false,
+      defaultValue: true,
     },
     roomtype_id: {
       type: DataTypes.INTEGER,
-      allowNull: false
+      allowNull: false,
     },
     hotel_id: {
       type: DataTypes.INTEGER,
-      allowNull: false
+      allowNull: false,
     },
     status: {
       type: DataTypes.ENUM("ACTIVE", "INACTIVE"),
       defaultValue: "ACTIVE",
+      allowNull: false,
     },
   },
   {
@@ -71,5 +82,11 @@ Room.init(
     modelName: "Room",
     tableName: "rooms",
     timestamps: false,
-  }
+    indexes: [
+      {
+        unique: true,
+        fields: ["hotel_id", "number"],
+      },
+    ],
+  },
 );

@@ -1,20 +1,30 @@
-import { DataTypes, Model } from "sequelize";
+import { DataTypes, Model, Optional } from "sequelize";
 import { sequelize } from "../database/db";
+import { decimalANumero } from "../domain/catalogo";
 
 export interface ServiceI {
   id?: number;
   name: string;
-  description: string;
+  description?: string | null;
   price: number;
-  category: string;
+  category?: string | null;
   status: "ACTIVE" | "INACTIVE";
 }
 
-export class Service extends Model<ServiceI> implements ServiceI {
+export type ServiceCreationI = Optional<
+  ServiceI,
+  "id" | "description" | "category" | "status"
+>;
+
+export class Service
+  extends Model<ServiceI, ServiceCreationI>
+  implements ServiceI
+{
+  public id!: number;
   public name!: string;
-  public description!: string;
+  public description!: string | null;
   public price!: number;
-  public category!: string;
+  public category!: string | null;
   public status!: "ACTIVE" | "INACTIVE";
 }
 
@@ -22,23 +32,27 @@ Service.init(
   {
     name: {
       type: DataTypes.STRING,
-      allowNull: false
+      allowNull: false,
     },
     description: {
       type: DataTypes.TEXT,
-      allowNull: true
+      allowNull: true,
     },
     price: {
-      type: DataTypes.FLOAT,
-      allowNull: false
+      type: DataTypes.DECIMAL(12, 2),
+      allowNull: false,
+      get() {
+        return decimalANumero(this.getDataValue("price"));
+      },
     },
     category: {
       type: DataTypes.STRING,
-      allowNull: true
+      allowNull: true,
     },
     status: {
       type: DataTypes.ENUM("ACTIVE", "INACTIVE"),
       defaultValue: "ACTIVE",
+      allowNull: false,
     },
   },
   {
@@ -46,5 +60,5 @@ Service.init(
     modelName: "Service",
     tableName: "services",
     timestamps: false,
-  }
+  },
 );

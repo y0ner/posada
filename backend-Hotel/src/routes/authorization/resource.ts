@@ -1,6 +1,6 @@
 import { Application } from "express";
 import { ResourceController } from "../../controllers/authorization/resource.controller";
-import { authMiddleware, devAuthMiddleware } from '../../middleware/auth';
+import { authMiddleware } from '../../middleware/auth';
 
 export class ResourceRoutes {
   public resourceController: ResourceController = new ResourceController();
@@ -22,14 +22,14 @@ export class ResourceRoutes {
     // ================== RUTAS CON AUTENTICACIÓN ==================
     app.route("/api/resources")
       .get(authMiddleware, this.resourceController.getAllResources)
-      .post(devAuthMiddleware, this.resourceController.createResource);
+      .post(authMiddleware, this.resourceController.createResource);
 
     app.route("/api/resources/:id")
       .get(authMiddleware, this.resourceController.getResourceById)
-      .patch(devAuthMiddleware, this.resourceController.updateResource)
-      .delete(devAuthMiddleware, this.resourceController.deleteResource);
+      .patch(authMiddleware, this.resourceController.updateResource)
+      .delete(authMiddleware, this.resourceController.deleteResource);
 
     app.route("/api/resources/:id/logic")
-      .delete(devAuthMiddleware, this.resourceController.deleteResourceAdv);
+      .delete(authMiddleware, this.resourceController.deleteResourceAdv);
   }
 }

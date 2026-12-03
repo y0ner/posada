@@ -1,6 +1,6 @@
 import { Application } from "express";
 import { RoomController } from "../controllers/Room.Controller";
-import { authMiddleware, devAuthMiddleware } from "../middleware/auth";
+import { authMiddleware } from "../middleware/auth";
 
 export class RoomRoutes {
   public roomController: RoomController = new RoomController();
@@ -13,18 +13,18 @@ export class RoomRoutes {
 
     // ================== RUTAS CON AUTENTICACIÓN ==================
     app.route("/api/Rooms")
-      .get(devAuthMiddleware, this.roomController.getAllRooms)
-      .post(devAuthMiddleware, this.roomController.createRoom);
+      .get(authMiddleware, this.roomController.getAllRooms)
+      .post(authMiddleware, this.roomController.createRoom);
 
     // IMPORTANTE: Las rutas específicas deben ir ANTES que las rutas parametrizadas
     app.route("/api/Rooms/hotel/:hotelId")
-      .get(devAuthMiddleware, this.roomController.getRoomsByHotel);
+      .get(authMiddleware, this.roomController.getRoomsByHotel);
 
     app.route("/api/Rooms/:id")
-      .get(devAuthMiddleware, this.roomController.getRoomById)
-      .patch(devAuthMiddleware, this.roomController.updateRoom);
+      .get(authMiddleware, this.roomController.getRoomById)
+      .patch(authMiddleware, this.roomController.updateRoom);
 
     app.route("/api/Rooms/:id/logic")
-      .delete(devAuthMiddleware, this.roomController.deleteRoomAdv);
+      .delete(authMiddleware, this.roomController.deleteRoomAdv);
   }
 }

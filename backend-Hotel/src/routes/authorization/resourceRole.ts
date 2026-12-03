@@ -1,6 +1,6 @@
 import { Application } from "express";
 import { ResourceRoleController } from "../../controllers/authorization/resourceRole.controller";
-import { authMiddleware, devAuthMiddleware } from '../../middleware/auth';
+import { authMiddleware } from '../../middleware/auth';
 
 export class ResourceRoleRoutes {
   public resourceRoleController: ResourceRoleController = new ResourceRoleController();
@@ -22,14 +22,14 @@ export class ResourceRoleRoutes {
     // ================== RUTAS CON AUTENTICACIÓN ==================
     app.route("/api/resourceRoles")
       .get(authMiddleware, this.resourceRoleController.getAllResourceRoles)
-      .post(devAuthMiddleware, this.resourceRoleController.createResourceRole);
+      .post(authMiddleware, this.resourceRoleController.createResourceRole);
 
     app.route("/api/resourceRoles/:id")
       .get(authMiddleware, this.resourceRoleController.getResourceRoleById)
-      .patch(devAuthMiddleware, this.resourceRoleController.updateResourceRole)
-      .delete(devAuthMiddleware, this.resourceRoleController.deleteResourceRole);
+      .patch(authMiddleware, this.resourceRoleController.updateResourceRole)
+      .delete(authMiddleware, this.resourceRoleController.deleteResourceRole);
 
     app.route("/api/resourceRoles/:id/logic")
-      .delete(devAuthMiddleware, this.resourceRoleController.deleteResourceRoleAdv);
+      .delete(authMiddleware, this.resourceRoleController.deleteResourceRoleAdv);
   }
 }

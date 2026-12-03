@@ -1,6 +1,6 @@
 import { Application } from "express";
 import { RateController } from "../controllers/Rate.Controller";
-import { authMiddleware, devAuthMiddleware } from "../middleware/auth";
+import { authMiddleware } from "../middleware/auth";
 
 export class RateRoutes {
   public rateController: RateController = new RateController();
@@ -13,18 +13,18 @@ export class RateRoutes {
 
     // ================== RUTAS CON AUTENTICACIÓN ==================
     app.route("/api/Rates")
-      .get(devAuthMiddleware, this.rateController.getAllRates)
-      .post(devAuthMiddleware, this.rateController.createRate);
+      .get(authMiddleware, this.rateController.getAllRates)
+      .post(authMiddleware, this.rateController.createRate);
 
     // IMPORTANTE: Las rutas específicas deben ir ANTES que las rutas parametrizadas
     app.route("/api/Rates/hotel/:hotelId")
-      .get(devAuthMiddleware, this.rateController.getRatesByHotel);
+      .get(authMiddleware, this.rateController.getRatesByHotel);
 
     app.route("/api/Rates/:id")
-      .get(devAuthMiddleware, this.rateController.getRateById)
-      .patch(devAuthMiddleware, this.rateController.updateRate);
+      .get(authMiddleware, this.rateController.getRateById)
+      .patch(authMiddleware, this.rateController.updateRate);
 
     app.route("/api/Rates/:id/logic")
-      .delete(devAuthMiddleware, this.rateController.deleteRateAdv);
+      .delete(authMiddleware, this.rateController.deleteRateAdv);
   }
 }

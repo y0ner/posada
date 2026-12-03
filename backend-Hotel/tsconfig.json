@@ -9,5 +9,8 @@
     "strict": true,
     "verbatimModuleSyntax": false,
     "skipLibCheck": true
-  }
+  },
+  "include": [
+    "src"
+  ]
 }

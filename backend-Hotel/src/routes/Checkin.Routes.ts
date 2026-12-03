@@ -1,6 +1,6 @@
 import { Application } from "express";
 import { CheckinController } from "../controllers/Checkin.Controller";
-import { authMiddleware, devAuthMiddleware } from "../middleware/auth";
+import { authMiddleware } from "../middleware/auth";
 
 export class CheckinRoutes {
   public checkinController: CheckinController = new CheckinController();
@@ -13,11 +13,11 @@ export class CheckinRoutes {
 
     // ================== RUTAS CON AUTENTICACIÓN ==================
     app.route("/api/Checkins")
-      .get(devAuthMiddleware, this.checkinController.getAllCheckins)
-      .post(devAuthMiddleware, this.checkinController.createCheckin);
+      .get(authMiddleware, this.checkinController.getAllCheckins)
+      .post(authMiddleware, this.checkinController.createCheckin);
 
     app.route("/api/Checkins/:id")
-      .get(devAuthMiddleware, this.checkinController.getCheckinById);
+      .get(authMiddleware, this.checkinController.getCheckinById);
 
   }
 }

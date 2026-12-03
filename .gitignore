@@ -1,7 +1,5 @@
-# Node
+# Dependencias
 node_modules/
-package-lock.json
-yarn.lock
 
 # Angular
 dist/
@@ -11,13 +9,21 @@ coverage/
 .angular/
 .ng/
 
-# Env
+# Entorno y secretos (usa backend-Hotel/.env.example como plantilla)
 .env
+.env.*
+!.env.example
 
-# Cache
+# Bases de datos locales (SQLite)
+*.sqlite
+*.sqlite3
+*.db
+
+# Caché y registros
 *.tsbuildinfo
-
-# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Vercel
+.vercel

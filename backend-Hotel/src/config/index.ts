@@ -31,29 +31,11 @@ export class App {
     this.app.use(express.urlencoded({ extended: false }));
   }
 
-  // Route configuration
+  // Registra todos los módulos de rutas declarados en routes/index.ts
   private routes(): void {
-    this.routePrv.seasonRoutes.routes(this.app);
-    this.routePrv.roomTypeRoutes.routes(this.app);
-    this.routePrv.reservationServiceRoutes.routes(this.app);
-    this.routePrv.hotelRoutes.routes(this.app);
-    this.routePrv.serviceRoutes.routes(this.app);
-    this.routePrv.reservationRoutes.routes(this.app);
-    this.routePrv.checkoutRoutes.routes(this.app);
-    this.routePrv.rateRoutes.routes(this.app);
-    this.routePrv.roomRoutes.routes(this.app);
-    this.routePrv.paymentRoutes.routes(this.app);
-    this.routePrv.clientRoutes.routes(this.app);
-    this.routePrv.checkinRoutes.routes(this.app);
-
-    // --- Authorization Routes ---
-    this.routePrv.userRoutes.routes(this.app);
-    this.routePrv.roleRoutes.routes(this.app);
-    this.routePrv.roleUserRoutes.routes(this.app);
-    this.routePrv.refreshTokenRoutes.routes(this.app);
-    this.routePrv.resourceRoutes.routes(this.app);
-    this.routePrv.resourceRoleRoutes.routes(this.app);
-    this.routePrv.authRoutes.routes(this.app);
+    for (const modulo of Object.values(this.routePrv)) {
+      modulo.routes(this.app);
+    }
   }
 
   private async dbConnection(): Promise<void> {

@@ -1,6 +1,6 @@
 import { Application } from "express";
 import { PaymentController } from "../controllers/Payment.Controller";
-import { authMiddleware, devAuthMiddleware } from "../middleware/auth";
+import { authMiddleware } from "../middleware/auth";
 
 export class PaymentRoutes {
   public paymentController: PaymentController = new PaymentController();
@@ -15,14 +15,14 @@ export class PaymentRoutes {
 
     // ================== RUTAS CON AUTENTICACIÓN ==================
     app.route("/api/Payments")
-      .get(devAuthMiddleware, this.paymentController.getAllPayments)
-      .post(devAuthMiddleware, this.paymentController.createPayment);
+      .get(authMiddleware, this.paymentController.getAllPayments)
+      .post(authMiddleware, this.paymentController.createPayment);
 
     app.route("/api/Payments/:id")
-      .get(devAuthMiddleware, this.paymentController.getPaymentById);
+      .get(authMiddleware, this.paymentController.getPaymentById);
 
     // Cancelar un pago
     app.route("/api/Payments/:id/cancel")
-      .patch(devAuthMiddleware, this.paymentController.cancelPayment);
+      .patch(authMiddleware, this.paymentController.cancelPayment);
   }
 }

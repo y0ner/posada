@@ -1,6 +1,6 @@
 import { Application } from "express";
 import { CheckoutController } from "../controllers/Checkout.Controller";
-import { authMiddleware, devAuthMiddleware } from "../middleware/auth";
+import { authMiddleware } from "../middleware/auth";
 
 export class CheckoutRoutes {
   public checkoutController: CheckoutController = new CheckoutController();
@@ -13,11 +13,11 @@ export class CheckoutRoutes {
 
     // ================== RUTAS CON AUTENTICACIÓN ==================
     app.route("/api/Checkouts")
-      .get(devAuthMiddleware, this.checkoutController.getAllCheckouts)
-      .post(devAuthMiddleware, this.checkoutController.createCheckout.bind(this.checkoutController));
+      .get(authMiddleware, this.checkoutController.getAllCheckouts)
+      .post(authMiddleware, this.checkoutController.createCheckout.bind(this.checkoutController));
 
     app.route("/api/Checkouts/:id")
-      .get(devAuthMiddleware, this.checkoutController.getCheckoutById);
+      .get(authMiddleware, this.checkoutController.getCheckoutById);
 
   }
 }

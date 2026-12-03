@@ -1,63 +1,69 @@
 import { Model, DataTypes } from "sequelize";
-import {sequelize} from "../../database/db";
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+import { sequelize } from "../../database/db";
 import { User } from "./User";
 
+export interface RefreshTokenI {
+  id?: number;
+  user_id?: number;
+  token: string;
+  device_info?: string | null;
+  is_valid: boolean;
+  expires_at: Date;
+  created_at?: Date;
+  updated_at?: Date;
+}
 
 export class RefreshToken extends Model {
-  id!: number;
+  public id!: number;
   public user_id!: number;
   public token!: string;
-  public device_info!: string;
-  public is_valid!: "ACTIVE" | "INACTIVE";;
+  public device_info!: string | null;
+  public is_valid!: boolean;
   public expires_at!: Date;
   public created_at!: Date;
   public updated_at!: Date;
-
-}
-
-export interface RefreshTokenI {
-  user_id?: number;
-  token: string;
-  device_info: string;
-  is_valid: "ACTIVE" | "INACTIVE";
-  expires_at: Date;
-  created_at: Date;
-  updated_at: Date;
-
 }
 
 RefreshToken.init(
   {
+    user_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: "users",
+        key: "id",
+      },
+    },
     token: {
       type: DataTypes.STRING,
-      allowNull: false
+      allowNull: false,
+      unique: true,
     },
     device_info: {
       type: DataTypes.STRING,
-      allowNull: false
+      allowNull: true,
     },
     is_valid: {
-      type: DataTypes.ENUM("ACTIVE", "INACTIVE"),
-      defaultValue: "ACTIVE",
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: true,
     },
     expires_at: {
       type: DataTypes.DATE,
-      allowNull: true
+      allowNull: false,
     },
     created_at: {
       type: DataTypes.DATE,
-      allowNull: true
+      allowNull: true,
     },
     updated_at: {
       type: DataTypes.DATE,
-      allowNull: true
-    }
+      allowNull: true,
+    },
   },
   {
     tableName: "refresh_tokens",
-    sequelize: sequelize,
+    sequelize,
     timestamps: false,
     hooks: {
       beforeCreate: (refreshToken: RefreshToken) => {
@@ -66,17 +72,17 @@ RefreshToken.init(
         refreshToken.updated_at = currentDate;
       },
       beforeUpdate: (refreshToken: RefreshToken) => {
-        const currentDate = new Date();
-        refreshToken.updated_at = currentDate;
-      }
-    }
-  }
+        refreshToken.updated_at = new Date();
+      },
+    },
+  },
 );
+
 User.hasMany(RefreshToken, {
-  foreignKey: 'user_id',
+  foreignKey: "user_id",
   sourceKey: "id",
 });
 RefreshToken.belongsTo(User, {
-  foreignKey: 'user_id',
+  foreignKey: "user_id",
   targetKey: "id",
 });

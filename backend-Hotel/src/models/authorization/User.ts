@@ -1,109 +1,120 @@
 import { Model, DataTypes } from "sequelize";
+import bcrypt from "bcryptjs";
 import { sequelize } from "../../database/db";
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+import type { Hotel } from "../Hotel";
+import { Role } from "./Role";
 import { RoleUser } from "./RoleUser";
-
-export class User extends Model {
-  id!: number;
-  public username!: string;
-  public email!: string;
-  public password!: string;
-  public is_active!: "ACTIVE" | "INACTIVE";
-  public avatar!: string;
-  public hotel_id!: number;
-
-  public async checkPassword(password: string): Promise<boolean> {
-    return bcrypt.compare(password, this.password);
-  }
-
-  public generateToken(): string {
-    return jwt.sign({ id: this.id }, process.env.JWT_SECRET || 'secret', {
-      expiresIn: '10m',
-    });
-  }
-
-  public generateRefreshToken(): { token: string, expiresAt: Date } {
-    // const expiresIn = '24H';
-    const expiresIn = '5m';
-    const token = jwt.sign({ id: this.id }, process.env.JWT_SECRET || 'secret', {
-      expiresIn,
-    });
-    const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // 1 minutos
-    // const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 horas
-    return { token, expiresAt };
-  }
-}
-
 
 export interface UserI {
   id?: number;
   username: string;
   email: string;
   password: string;
-  is_active: "ACTIVE" | "INACTIVE";
-  avatar?: string;
+  status: "ACTIVE" | "INACTIVE";
+  avatar?: string | null;
   hotel_id: number;
+}
+
+export class User extends Model {
+  public id!: number;
+  public username!: string;
+  public email!: string;
+  public password!: string;
+  public status!: "ACTIVE" | "INACTIVE";
+  public avatar!: string | null;
+  public hotel_id!: number;
+
+  public Roles?: Role[];
+  public Hotel?: Hotel;
+
+  public async checkPassword(password: string): Promise<boolean> {
+    if (!this.password) return false;
+    return bcrypt.compare(password, this.password);
+  }
+
+  public toJSON(): Record<string, unknown> {
+    const values = { ...this.get() } as Record<string, unknown>;
+    delete values.password;
+    return values;
+  }
 }
 
 User.init(
   {
     username: {
       type: DataTypes.STRING,
-      allowNull: false
+      allowNull: false,
     },
     email: {
       type: DataTypes.STRING,
       allowNull: false,
-      unique: true
+      unique: true,
     },
     password: {
       type: DataTypes.STRING,
-      allowNull: false
+      allowNull: false,
     },
-    is_active: {
+    status: {
       type: DataTypes.ENUM("ACTIVE", "INACTIVE"),
+      allowNull: false,
       defaultValue: "ACTIVE",
     },
     avatar: {
       type: DataTypes.STRING,
-      allowNull: true
+      allowNull: true,
     },
     hotel_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
-        model: 'hotels',
-        key: 'id'
-      }
-    }
+        model: "hotels",
+        key: "id",
+      },
+    },
   },
   {
     tableName: "users",
-    sequelize: sequelize,
+    sequelize,
     timestamps: false,
+    defaultScope: {
+      attributes: { exclude: ["password"] },
+    },
+    scopes: {
+      conPassword: {
+        attributes: { exclude: [] },
+      },
+    },
     hooks: {
       beforeCreate: async (user: User) => {
         if (user.password) {
-          const salt = await bcrypt.genSalt(10);
-          user.password = await bcrypt.hash(user.password, salt);
+          user.password = await bcrypt.hash(user.password, 10);
         }
       },
       beforeUpdate: async (user: User) => {
-        if (user.password) {
-          const salt = await bcrypt.genSalt(10);
-          user.password = await bcrypt.hash(user.password, salt);
+        if (user.changed("password") && user.password) {
+          user.password = await bcrypt.hash(user.password, 10);
         }
-      }
-    }
-  }
+      },
+    },
+  },
 );
 
 User.hasMany(RoleUser, {
-  foreignKey: 'user_id',
+  foreignKey: "user_id",
   sourceKey: "id",
 });
 RoleUser.belongsTo(User, {
-  foreignKey: 'user_id',
+  foreignKey: "user_id",
   targetKey: "id",
+});
+
+User.belongsToMany(Role, {
+  through: RoleUser,
+  foreignKey: "user_id",
+  otherKey: "role_id",
+});
+Role.belongsToMany(User, {
+  through: RoleUser,
+  foreignKey: "role_id",
+  otherKey: "user_id",
 });

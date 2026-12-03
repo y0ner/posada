@@ -1,115 +1,146 @@
 import { Request, Response } from "express";
+import { Op, WhereOptions } from "sequelize";
+import {
+  buscarSolape,
+  idParamSchema,
+  seasonCreateSchema,
+  seasonListQuerySchema,
+  seasonUpdateSchema,
+} from "../domain/catalogo";
+import { conflicto, noEncontrado, solicitudInvalida } from "../http/errores";
+import { esAdmin, hotelActivo, puedeVerHotel } from "../http/sesion";
+import { validar } from "../http/validar";
+import { Hotel } from "../models/Hotel";
 import { Season, SeasonI } from "../models/Season";
-import { Op } from "sequelize";
 
 export class SeasonController {
-  public async getSeasonsByHotel(req: Request, res: Response) {
-    try {
-      const { hotelId } = req.params;
-      const seasons: SeasonI[] = await Season.findAll({ where: { hotel_id: hotelId, status: 'ACTIVE' } });
-      res.status(200).json(seasons);
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching seasons by hotel" });
-    }
-  }
-
   public async getAllSeasons(req: Request, res: Response) {
-    try {
-      const seasons: SeasonI[] = await Season.findAll({ where: { status: 'ACTIVE' } });
-      res.status(200).json(seasons);
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching seasons" });
+    const query = validar(seasonListQuerySchema, req.query);
+    const where: WhereOptions<SeasonI> = {
+      hotel_id: hotelActivo(req),
+      status: query.status ?? "ACTIVE",
+    };
+
+    if (query.from) {
+      where.end_date = { [Op.gte]: query.from };
     }
+    if (query.to) {
+      where.start_date = { [Op.lte]: query.to };
+    }
+
+    const seasons = await Season.findAll({
+      where,
+      order: [["start_date", "ASC"]],
+    });
+    res.status(200).json(seasons);
   }
 
   public async getSeasonById(req: Request, res: Response) {
-    try {
-      const { id: pk } = req.params;
-      const season = await Season.findOne({ where: { id: pk, status: 'ACTIVE' } });
-      if (season) {
-        res.status(200).json(season);
-      } else {
-        res.status(404).json({ error: "Season not found or inactive" });
-      }
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching season" });
+    const { id } = validar(idParamSchema, req.params);
+    const season = await Season.findByPk(id);
+    if (!season || !puedeVerHotel(req, season.hotel_id)) {
+      throw noEncontrado("Temporada");
     }
+    res.status(200).json(season);
   }
 
   public async createSeason(req: Request, res: Response) {
-    const { id, name, start_date, end_date, price_multiplier, status, hotel_id } = req.body;
-    try {
-      let body: SeasonI = { name, start_date, end_date, price_multiplier, status, hotel_id };
-      const newSeason = await Season.create(body as any);
-      res.status(201).json(newSeason);
-    } catch (error: any) {
-      res.status(400).json({ error: error.message });
+    const datos = validar(seasonCreateSchema, req.body);
+    const hotelId =
+      esAdmin(req) && datos.hotel_id !== undefined
+        ? datos.hotel_id
+        : hotelActivo(req);
+
+    const hotel = await Hotel.findByPk(hotelId);
+    if (!hotel) {
+      throw noEncontrado("Hotel");
     }
+
+    const status = datos.status ?? "ACTIVE";
+    if (status === "ACTIVE") {
+      const existentes = await Season.findAll({
+        where: { hotel_id: hotelId, status: "ACTIVE" },
+      });
+      const solape = buscarSolape(
+        { start_date: datos.start_date, end_date: datos.end_date },
+        existentes,
+      );
+      if (solape) {
+        throw conflicto(
+          `La temporada se solapa con "${solape.name}" (${solape.start_date} a ${solape.end_date})`,
+        );
+      }
+    }
+
+    const newSeason = await Season.create({
+      ...datos,
+      hotel_id: hotelId,
+      status,
+    });
+    res.status(201).json(newSeason);
   }
 
   public async updateSeason(req: Request, res: Response) {
-  const { id: pk } = req.params;
-  const { id, name, start_date, end_date, price_multiplier, status, hotel_id } = req.body;
-  try {
-    const seasonExist = await Season.findOne({ where: { id: pk, status: 'ACTIVE' } });
-    let body: SeasonI = { name, start_date, end_date, price_multiplier, status, hotel_id };
-      if (seasonExist) {
-        await seasonExist.update(body);
-        res.status(200).json(seasonExist);
-      } else {
-        res.status(404).json({ error: "Season not found or inactive" });
-      }
-    } catch (error: any) {
-      res.status(400).json({ error: error.message });
+    const { id } = validar(idParamSchema, req.params);
+    const datos = validar(seasonUpdateSchema, req.body);
+
+    const seasonExist = await Season.findByPk(id);
+    if (!seasonExist || !puedeVerHotel(req, seasonExist.hotel_id)) {
+      throw noEncontrado("Temporada");
     }
-  }
 
-  /**
-   * Encuentra la temporada que contiene las fechas especificadas
-   * Query params: startDate, endDate, hotelId
-   */
-  public async findByDateRange(req: Request, res: Response) {
-    try {
-      const { startDate, endDate, hotelId } = req.query as any;
-      
-      if (!startDate || !endDate || !hotelId) {
-        return res.status(400).json({ error: 'Se requieren startDate, endDate y hotelId' });
+    const hotelId =
+      esAdmin(req) && datos.hotel_id !== undefined
+        ? datos.hotel_id
+        : seasonExist.hotel_id;
+
+    if (hotelId !== seasonExist.hotel_id) {
+      const hotel = await Hotel.findByPk(hotelId);
+      if (!hotel) {
+        throw noEncontrado("Hotel");
       }
+    }
 
-      const start = new Date(startDate);
-      const end = new Date(endDate);
-
-      const season = await Season.findOne({
-        where: {
-          hotel_id: hotelId,
-          status: 'ACTIVE',
-          start_date: { [Op.lte]: end },
-          end_date: { [Op.gte]: start }
-        }
+    const startDate = datos.start_date ?? seasonExist.start_date;
+    const endDate = datos.end_date ?? seasonExist.end_date;
+    if (endDate < startDate) {
+      throw solicitudInvalida("Datos inválidos", {
+        end_date: "La fecha de fin debe ser mayor o igual a la fecha de inicio",
       });
-
-      if (season) {
-        res.status(200).json(season);
-      } else {
-        res.status(404).json({ error: "No season found for the specified date range" });
-      }
-    } catch (error: any) {
-      res.status(500).json({ error: error.message });
     }
+
+    const status = datos.status ?? seasonExist.status;
+    if (status === "ACTIVE") {
+      const existentes = await Season.findAll({
+        where: { hotel_id: hotelId, status: "ACTIVE" },
+      });
+      const solape = buscarSolape(
+        { start_date: startDate, end_date: endDate },
+        existentes,
+        seasonExist.id,
+      );
+      if (solape) {
+        throw conflicto(
+          `La temporada se solapa con "${solape.name}" (${solape.start_date} a ${solape.end_date})`,
+        );
+      }
+    }
+
+    await seasonExist.update({
+      ...datos,
+      hotel_id: hotelId,
+    });
+    res.status(200).json(seasonExist);
   }
 
-  public async deleteSeasonAdv(req: Request, res: Response) {
-    const { id: pk } = req.params;
-    try {
-      const seasonToUpdate = await Season.findOne({ where: { id: pk, status: 'ACTIVE' } });
-      if (seasonToUpdate) {
-        await seasonToUpdate.update({ status: 'INACTIVE' });
-        res.status(200).json({ message: "Season marked as inactive" });
-      } else {
-        res.status(404).json({ error: "Season not found" });
-      }
-    } catch (error) {
-      res.status(500).json({ error: "Error marking season as inactive" });
+  public async deleteSeason(req: Request, res: Response) {
+    const { id } = validar(idParamSchema, req.params);
+    const seasonToDelete = await Season.findByPk(id);
+    if (!seasonToDelete || !puedeVerHotel(req, seasonToDelete.hotel_id)) {
+      throw noEncontrado("Temporada");
     }
+
+    await seasonToDelete.update({ status: "INACTIVE" });
+    res.status(204).send();
   }
 }

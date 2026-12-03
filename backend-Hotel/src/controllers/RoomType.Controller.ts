@@ -1,71 +1,63 @@
 import { Request, Response } from "express";
-import { RoomType, RoomTypeI } from "../models/RoomType";
+import {
+  baseListQuerySchema,
+  idParamSchema,
+  roomTypeCreateSchema,
+  roomTypeUpdateSchema,
+} from "../domain/catalogo";
+import { noEncontrado } from "../http/errores";
+import { validar } from "../http/validar";
+import { RoomType } from "../models/RoomType";
 
 export class RoomTypeController {
-
   public async getAllRoomTypes(req: Request, res: Response) {
-    try {
-      const roomtypes: RoomTypeI[] = await RoomType.findAll({ where: { status: 'ACTIVE' } });
-      res.status(200).json(roomtypes);
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching roomtypes" });
-    }
+    const query = validar(baseListQuerySchema, req.query);
+    const roomtypes = await RoomType.findAll({
+      where: { status: query.status ?? "ACTIVE" },
+      order: [["id", "ASC"]],
+    });
+    res.status(200).json(roomtypes);
   }
 
   public async getRoomTypeById(req: Request, res: Response) {
-    try {
-      const { id: pk } = req.params;
-      const roomtype = await RoomType.findOne({ where: { id: pk, status: 'ACTIVE' } });
-      if (roomtype) {
-        res.status(200).json(roomtype);
-      } else {
-        res.status(404).json({ error: "RoomType not found or inactive" });
-      }
-    } catch (error) {
-      res.status(500).json({ error: "Error fetching roomtype" });
+    const { id } = validar(idParamSchema, req.params);
+    const roomtype = await RoomType.findByPk(id);
+    if (!roomtype) {
+      throw noEncontrado("Tipo de habitación");
     }
+    res.status(200).json(roomtype);
   }
 
   public async createRoomType(req: Request, res: Response) {
-    const { id,name,description,max_people,includes_breakfast,status } = req.body;
-    try {
-      let body: RoomTypeI = { name,description,max_people,includes_breakfast, status };
-      const newRoomType = await RoomType.create(body as any);
-      res.status(201).json(newRoomType);
-    } catch (error: any) {
-      res.status(400).json({ error: error.message });
-    }
+    const datos = validar(roomTypeCreateSchema, req.body);
+    const newRoomType = await RoomType.create({
+      ...datos,
+      status: datos.status ?? "ACTIVE",
+    });
+    res.status(201).json(newRoomType);
   }
 
   public async updateRoomType(req: Request, res: Response) {
-  const { id: pk } = req.params;
-  const { id,name,description,max_people,includes_breakfast,status } = req.body;
-  try {
-    const roomtypeExist = await RoomType.findOne({ where: { id: pk, status: 'ACTIVE' } });
-    let body: RoomTypeI = { name,description,max_people,includes_breakfast, status };
-      if (roomtypeExist) {
-        await roomtypeExist.update(body);
-        res.status(200).json(roomtypeExist);
-      } else {
-        res.status(404).json({ error: "RoomType not found or inactive" });
-      }
-    } catch (error: any) {
-      res.status(400).json({ error: error.message });
+    const { id } = validar(idParamSchema, req.params);
+    const datos = validar(roomTypeUpdateSchema, req.body);
+
+    const roomtypeExist = await RoomType.findByPk(id);
+    if (!roomtypeExist) {
+      throw noEncontrado("Tipo de habitación");
     }
+
+    await roomtypeExist.update(datos);
+    res.status(200).json(roomtypeExist);
   }
 
-  public async deleteRoomTypeAdv(req: Request, res: Response) {
-    const { id: pk } = req.params;
-    try {
-      const roomtypeToUpdate = await RoomType.findOne({ where: { id: pk, status: 'ACTIVE' } });
-      if (roomtypeToUpdate) {
-        await roomtypeToUpdate.update({ status: 'INACTIVE' });
-        res.status(200).json({ message: "RoomType marked as inactive" });
-      } else {
-        res.status(404).json({ error: "RoomType not found" });
-      }
-    } catch (error) {
-      res.status(500).json({ error: "Error marking roomtype as inactive" });
+  public async deleteRoomType(req: Request, res: Response) {
+    const { id } = validar(idParamSchema, req.params);
+    const roomtypeToDelete = await RoomType.findByPk(id);
+    if (!roomtypeToDelete) {
+      throw noEncontrado("Tipo de habitación");
     }
+
+    await roomtypeToDelete.update({ status: "INACTIVE" });
+    res.status(204).send();
   }
 }

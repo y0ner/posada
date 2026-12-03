@@ -6,21 +6,15 @@ export class RoomTypeRoutes {
   public roomtypeController: RoomTypeController = new RoomTypeController();
 
   public routes(app: Application): void {
-    // ================== RUTAS PÚBLICAS (EJEMPLO) ==================
-    // Si necesitas rutas que no requieran autenticación, puedes añadirlas aquí
-    // app.route("/api/RoomTypes/public")
-    //   .get(this.roomtypeController.getAllRoomTypes);
-
-    // ================== RUTAS CON AUTENTICACIÓN ==================
-    app.route("/api/RoomTypes")
+    app
+      .route("/api/room-types")
       .get(authMiddleware, this.roomtypeController.getAllRoomTypes)
       .post(authMiddleware, this.roomtypeController.createRoomType);
 
-    app.route("/api/RoomTypes/:id")
+    app
+      .route("/api/room-types/:id")
       .get(authMiddleware, this.roomtypeController.getRoomTypeById)
-      .patch(authMiddleware, this.roomtypeController.updateRoomType);
-
-    app.route("/api/RoomTypes/:id/logic")
-      .delete(authMiddleware, this.roomtypeController.deleteRoomTypeAdv);
+      .patch(authMiddleware, this.roomtypeController.updateRoomType)
+      .delete(authMiddleware, this.roomtypeController.deleteRoomType);
   }
 }

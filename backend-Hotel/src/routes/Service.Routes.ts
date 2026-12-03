@@ -6,21 +6,15 @@ export class ServiceRoutes {
   public serviceController: ServiceController = new ServiceController();
 
   public routes(app: Application): void {
-    // ================== RUTAS PÚBLICAS (EJEMPLO) ==================
-    // Si necesitas rutas que no requieran autenticación, puedes añadirlas aquí
-    // app.route("/api/Services/public")
-    //   .get(this.serviceController.getAllServices);
-
-    // ================== RUTAS CON AUTENTICACIÓN ==================
-    app.route("/api/Services")
+    app
+      .route("/api/services")
       .get(authMiddleware, this.serviceController.getAllServices)
       .post(authMiddleware, this.serviceController.createService);
 
-    app.route("/api/Services/:id")
+    app
+      .route("/api/services/:id")
       .get(authMiddleware, this.serviceController.getServiceById)
-      .patch(authMiddleware, this.serviceController.updateService);
-
-    app.route("/api/Services/:id/logic")
-      .delete(authMiddleware, this.serviceController.deleteServiceAdv);
+      .patch(authMiddleware, this.serviceController.updateService)
+      .delete(authMiddleware, this.serviceController.deleteService);
   }
 }

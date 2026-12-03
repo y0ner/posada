@@ -6,21 +6,15 @@ export class HotelRoutes {
   public hotelController: HotelController = new HotelController();
 
   public routes(app: Application): void {
-    // ================== RUTAS PÚBLICAS (EJEMPLO) ==================
-    // Si necesitas rutas que no requieran autenticación, puedes añadirlas aquí
-    // app.route("/api/Hotels/public")
-    //   .get(this.hotelController.getAllHotels);
-
-    // ================== RUTAS CON AUTENTICACIÓN ==================
-    app.route("/api/Hotels")
+    app
+      .route("/api/hotels")
       .get(authMiddleware, this.hotelController.getAllHotels)
       .post(authMiddleware, this.hotelController.createHotel);
 
-    app.route("/api/Hotels/:id")
+    app
+      .route("/api/hotels/:id")
       .get(authMiddleware, this.hotelController.getHotelById)
-      .patch(authMiddleware, this.hotelController.updateHotel);
-
-    app.route("/api/Hotels/:id/logic")
-      .delete(authMiddleware, this.hotelController.deleteHotelAdv);
+      .patch(authMiddleware, this.hotelController.updateHotel)
+      .delete(authMiddleware, this.hotelController.deleteHotel);
   }
 }

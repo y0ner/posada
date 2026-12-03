@@ -8,6 +8,7 @@ import Nora from '@primeuix/themes/nora';
 
 import { routes } from './app.routes';
 import { interceptores } from './core/http/interceptores';
+import { proveedoresDemo } from './core/demo/demo.providers';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -16,6 +17,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors(interceptores)),
     providePrimeNG({ theme: { preset: Nora, options: { darkModeSelector: false } } }),
     ConfirmationService,
-    MessageService
+    MessageService,
+    ...proveedoresDemo
   ]
 };

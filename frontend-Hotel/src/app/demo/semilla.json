@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "reference_date": "2026-12-04",
+  "credentials": [
+    { "email": "admin@posada.demo", "password": "demo-admin", "role": "admin" },
+    { "email": "recepcion@posada.demo", "password": "demo-recepcion", "role": "recepcion" }
+  ],
+  "tables": {
+    "hotels": [], "room_types": [], "rooms": [], "seasons": [], "rates": [],
+    "services": [], "clients": [], "users": [], "reservations": [],
+    "reservation_services": [], "payments": [], "checkins": [], "checkouts": []
+  }
+}

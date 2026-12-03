@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posada · Propuesta B: Tablero de llaves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../frontend-Hotel/node_modules/primeicons/primeicons.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-marca">
+      <a href="index.html" class="marca-link">
+        <span class="marca-icono" aria-hidden="true"><i class="pi pi-key"></i></span>
+        <span class="marca-nombre">Posada</span>
+      </a>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <div class="topbar-hotel">
+        <strong>Propuesta B · Tablero de llaves</strong>
+        <span>Hotel Los Almendros · Riohacha</span>
+      </div>
+    </div>
+    <div class="topbar-acciones">
+      <a href="hoy.html" class="btn btn--primario">
+        <i class="pi pi-desktop" aria-hidden="true"></i>
+        <span>Abrir la app</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="indice-wrap">
+    <div class="page-header">
+      <h1 class="page-title">Propuesta B: Tablero de llaves</h1>
+      <div class="resumen-linea">
+        <div class="resumen-dato"><strong>6</strong><span>pantallas</span></div>
+        <span class="resumen-sep" aria-hidden="true"></span>
+        <div class="resumen-dato"><span>Armazón</span><strong>Nogal</strong></div>
+        <span class="resumen-sep" aria-hidden="true"></span>
+        <div class="resumen-dato"><span>Acento</span><strong>Latón</strong></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Pantallas de la maqueta</h2>
+        <span class="badge badge--llega">Viernes 4 de diciembre de 2026</span>
+      </div>
+      <div class="tabla-wrap">
+        <table class="tabla tabla--responsiva">
+          <thead>
+            <tr>
+              <th>Archivo</th>
+              <th>Pantalla</th>
+              <th>Contenido principal</th>
+              <th class="num">Acceso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Archivo"><a href="hoy.html"><code>hoy.html</code></a></td>
+              <td data-label="Pantalla"><strong>Hoy</strong></td>
+              <td data-label="Contenido">Tablero de 24 llaves en 3 filas de 8, llegadas (6), salidas (4, con alerta 304 de $ 186.000), en casa (14) e ingresos.</td>
+              <td data-label="Acceso" class="num"><a href="hoy.html" class="btn btn--sm btn--primario">Ver Hoy</a></td>
+            </tr>
+            <tr>
+              <td data-label="Archivo"><a href="reservas.html"><code>reservas.html</code></a></td>
+              <td data-label="Pantalla"><strong>Reservas</strong></td>
+              <td data-label="Contenido">Cuadro de ocupación de 14 días con llaveros pequeños por fila y detalle de #R-2041 cruzando dos temporadas.</td>
+              <td data-label="Acceso" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver Reservas</a></td>
+            </tr>
+            <tr>
+              <td data-label="Archivo"><a href="habitaciones.html"><code>habitaciones.html</code></a></td>
+              <td data-label="Pantalla"><strong>Habitaciones</strong></td>
+              <td data-label="Contenido">Los 24 ganchos por piso, matriz operativa de habitaciones y catálogo de tipos y temporadas.</td>
+              <td data-label="Acceso" class="num"><a href="habitaciones.html" class="btn btn--sm btn--secundario">Ver Habitaciones</a></td>
+            </tr>
+            <tr>
+              <td data-label="Archivo"><a href="huespedes.html"><code>huespedes.html</code></a></td>
+              <td data-label="Pantalla"><strong>Huéspedes</strong></td>
+              <td data-label="Contenido">Buscador por nombre o documento y tabla de clientes con estancias y última visita.</td>
+              <td data-label="Acceso" class="num"><a href="huespedes.html" class="btn btn--sm btn--secundario">Ver Huéspedes</a></td>
+            </tr>
+            <tr>
+              <td data-label="Archivo"><a href="facturacion.html"><code>facturacion.html</code></a></td>
+              <td data-label="Pantalla"><strong>Facturación</strong></td>
+              <td data-label="Contenido">Pagos de diciembre, totales por método, estado vacío de anulaciones y formulario con validación de error.</td>
+              <td data-label="Acceso" class="num"><a href="facturacion.html" class="btn btn--sm btn--secundario">Ver Facturación</a></td>
+            </tr>
+            <tr>
+              <td data-label="Archivo"><a href="web.html"><code>web.html</code></a></td>
+              <td data-label="Pantalla"><strong>Web pública</strong></td>
+              <td data-label="Contenido">Landing del proyecto open source sobre fondo lino con el tablero de llaves real en HTML.</td>
+              <td data-label="Acceso" class="num"><a href="web.html" class="btn btn--sm btn--nogal">Ver Web</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posada · Sistema abierto de recepción hotelera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../frontend-Hotel/node_modules/primeicons/primeicons.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="web-body">
+  <header class="web-header">
+    <div class="web-container web-nav">
+      <a href="web.html" class="web-marca">
+        <span class="web-marca-icono" aria-hidden="true"><i class="pi pi-key"></i></span>
+        <span>Posada</span>
+      </a>
+      <nav class="web-nav-links" aria-label="Navegación pública">
+        <a href="#funciones" class="web-nav-oculto" style="text-decoration: none; font-weight: 500;">Funciones</a>
+        <a href="https://github.com/y0ner/hotel-and-reservations" class="btn btn--secundario web-nav-oculto">
+          <i class="pi pi-github" aria-hidden="true"></i>
+          <span>Código en GitHub</span>
+        </a>
+        <a href="hoy.html" class="btn btn--primario">
+          <span>Probar la demo</span>
+          <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Primera pantalla: fondo lino, titular grande en Barlow Condensed y tablero de llaves real en HTML -->
+    <section class="web-hero">
+      <div class="web-container web-hero-grid">
+        <div>
+          <h1 class="web-headline">Si la llave no está, el huésped sí.</h1>
+          <p class="web-lead">
+            Posada es un sistema de recepción de código abierto para hoteles independientes de 10 a 60 habitaciones. Reemplaza las hojas de cálculo por un tablero claro de llaves, reservas por temporada y caja diaria.
+          </p>
+          <div class="web-ctas">
+            <a href="hoy.html" class="btn btn--primario">
+              <i class="pi pi-desktop" aria-hidden="true"></i>
+              <span>Probar la demo</span>
+            </a>
+            <a href="https://github.com/y0ner/hotel-and-reservations" class="btn btn--nogal">
+              <i class="pi pi-github" aria-hidden="true"></i>
+              <span>Código en GitHub</span>
+            </a>
+          </div>
+
+          <div class="web-datos-pie">
+            <span><strong>10–60</strong> habitaciones</span>
+            <span><strong>Licencia MIT</strong> sin costo por cuarto</span>
+            <span><strong>Express 5 + Angular 20</strong> autoalojable</span>
+          </div>
+        </div>
+
+        <!-- Tablero de llaves real de la app (HTML + CSS, no un dibujo) -->
+        <div class="app-preview" aria-label="Vista real del tablero de llaves de Posada">
+          <div class="app-preview-bar">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="marca-icono" style="width: 22px; height: 22px; font-size: 11px;" aria-hidden="true"><i class="pi pi-key"></i></span>
+              <strong>Posada · Hotel Los Almendros</strong>
+            </div>
+            <span class="num" style="color: var(--texto-en-nogal-suave);">18/24 ocupadas · 4 dic</span>
+          </div>
+
+          <div class="app-preview-cuerpo">
+            <div class="pisos-lista">
+              <!-- Piso 1 -->
+              <div class="piso-fila">
+                <div class="piso-cabecera">
+                  <strong>Piso 1 · 101–108</strong>
+                  <span>1 libre · 1 llega · 1 sale</span>
+                </div>
+                <div class="ganchos-grid">
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-oval llavero-oval--sencilla"><span class="llavero-ojete"></span><span class="llavero-num">101</span><span class="llavero-tipo">Sen</span></span></span>
+                    <span class="llavero-pie"><span class="llavero-meta llavero-meta--libre">Libre</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-oval llavero-oval--sencilla"><span class="llavero-ojete"></span><span class="llavero-num">102</span><span class="llavero-tipo">Sen</span></span><span class="llavero-etiqueta-laton">Llega hoy</span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Pacheco</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">103</span><span class="punto punto--sencilla"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Brito</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno llavero-contorno--sale"><span class="llavero-ojete"></span><span class="llavero-num">104</span><span class="punto punto--sencilla"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-meta llavero-meta--sale">Sale</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">105</span><span class="punto punto--doble"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Ospina</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">106</span><span class="punto punto--doble"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Mendoza</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">107</span><span class="punto punto--doble"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Díaz</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">108</span><span class="punto punto--doble"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Morales</span></span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Piso 2 -->
+              <div class="piso-fila">
+                <div class="piso-cabecera">
+                  <strong>Piso 2 · 201–208</strong>
+                  <span>2 llegan · 1 sale</span>
+                </div>
+                <div class="ganchos-grid">
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">201</span><span class="punto punto--doble"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Villalba</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">202</span><span class="punto punto--doble"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Quintero</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno llavero-contorno--sale"><span class="llavero-ojete"></span><span class="llavero-num">203</span><span class="punto punto--doble"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-meta llavero-meta--sale">Sale</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">204</span><span class="punto punto--doble"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Restrepo</span></span>
+                  </a>
+                  <a href="reservas.html#detalle-reserva" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">205</span><span class="punto punto--familiar"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Gómez</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-oval llavero-oval--familiar"><span class="llavero-ojete"></span><span class="llavero-num">206</span><span class="llavero-tipo">Fam</span></span><span class="llavero-etiqueta-laton">Llega hoy</span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Becker</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">207</span><span class="punto punto--familiar"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Solano</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-oval llavero-oval--suite"><span class="llavero-ojete"></span><span class="llavero-num">208</span><span class="llavero-tipo">Sui</span></span><span class="llavero-etiqueta-laton">Llega hoy</span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Durand</span></span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Piso 3 -->
+              <div class="piso-fila">
+                <div class="piso-cabecera">
+                  <strong>Piso 3 · 301–308</strong>
+                  <span>1 libre · 304 con saldo · 306 mant.</span>
+                </div>
+                <div class="ganchos-grid">
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-oval llavero-oval--doble"><span class="llavero-ojete"></span><span class="llavero-num">301</span><span class="llavero-tipo">Dob</span></span></span>
+                    <span class="llavero-pie"><span class="llavero-meta llavero-meta--libre">Libre</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">302</span><span class="punto punto--doble"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Uribe</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">303</span><span class="punto punto--doble"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Pérez</span></span>
+                  </a>
+                  <a href="facturacion.html#registrar-pago" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno llavero-contorno--sale llavero-contorno--alerta"><span class="llavero-ojete"></span><span class="llavero-num">304</span><span class="punto punto--doble"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-meta llavero-meta--sale">$ 186.000</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno llavero-contorno--sale"><span class="llavero-ojete"></span><span class="llavero-num">305</span><span class="punto punto--familiar"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-meta llavero-meta--sale">Sale</span></span>
+                  </a>
+                  <a href="habitaciones.html#hab-306" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-fuera"><span class="llavero-ojete"></span><span class="llavero-num">306</span><span class="llavero-tipo">Mant.</span></span></span>
+                    <span class="llavero-pie"><span class="llavero-meta">Fuera</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">307</span><span class="punto punto--suite"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Ruiz</span></span>
+                  </a>
+                  <a href="hoy.html" class="gancho-slot">
+                    <span class="gancho-aro" aria-hidden="true"></span>
+                    <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">308</span><span class="punto punto--suite"></span></span></span>
+                    <span class="llavero-pie"><span class="llavero-huesped">Hoyos</span></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de funciones -->
+    <section id="funciones" class="web-funciones">
+      <div class="web-container">
+        <h2 class="web-seccion-titulo">Pensado para el turno de recepción</h2>
+
+        <div class="funciones-lista">
+          <article class="funcion-fila">
+            <div class="funcion-texto">
+              <h3>Tablero de llaves y alertas antes del check-out</h3>
+              <p>Cada piso muestra qué habitaciones están listas con su llave colgada, cuáles esperan llegada hoy y qué salidas todavía tienen consumos o saldo sin cobrar.</p>
+              <ul class="funcion-puntos">
+                <li><i class="pi pi-check" aria-hidden="true"></i><span>Llegadas, salidas y habitaciones en casa en una sola pantalla</span></li>
+                <li><i class="pi pi-check" aria-hidden="true"></i><span>Aviso inmediato cuando una salida tiene saldo pendiente</span></li>
+              </ul>
+            </div>
+            <div class="funcion-muestra" aria-label="Ejemplo de alerta de salida con saldo">
+              <div class="lista-fila lista-fila--alerta" style="margin: 0;">
+                <div class="lista-fila-info">
+                  <span class="llavero-mini llavero-mini--doble">304</span>
+                  <div class="lista-fila-texto">
+                    <strong>Kevin Andrés Iguarán</strong>
+                    <span class="saldo-alerta">Sale hoy 12:00 · Saldo $ 186.000</span>
+                  </div>
+                </div>
+                <a href="facturacion.html#registrar-pago" class="btn btn--sm btn--alerta">Cobrar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="funcion-fila funcion-fila--invertida">
+            <div class="funcion-texto">
+              <h3>Cuadro de ocupación y cruce de temporadas</h3>
+              <p>Visualiza 14 días de ocupación por habitación y calcula automáticamente el valor por noche cuando una estadía cruza de temporada media a temporada alta.</p>
+              <ul class="funcion-puntos">
+                <li><i class="pi pi-check" aria-hidden="true"></i><span>Desglose transparente noche a noche más consumos y anticipos</span></li>
+                <li><i class="pi pi-check" aria-hidden="true"></i><span>Bloqueos de mantenimiento visibles sin perder el historial</span></li>
+              </ul>
+            </div>
+            <div class="funcion-muestra" aria-label="Ejemplo de cálculo entre temporadas">
+              <div class="totales-caja" style="border-top: none; padding: 2px 0;">
+                <div class="totales-linea"><span>#R-2041 · Hab. 205 Familiar (12–17 dic)</span><strong>5 noches</strong></div>
+                <div class="totales-linea"><span>3 noches temporada media ($ 320.000)</span><strong class="num">$ 960.000</strong></div>
+                <div class="totales-linea"><span>2 noches temporada alta ($ 416.000)</span><strong class="num">$ 832.000</strong></div>
+                <div class="totales-linea"><span>Servicios (desayunos y lavandería)</span><strong class="num">$ 188.000</strong></div>
+                <div class="totales-linea totales-linea--saldo"><span>Total estadía</span><strong class="num" style="color: var(--texto);">$ 1.980.000</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="funcion-fila">
+            <div class="funcion-texto">
+              <h3>Control de pagos por método y cierre del mes</h3>
+              <p>Registra abonos en efectivo, tarjeta o transferencia sin dejar exceder el saldo pendiente de la reserva y consulta el acumulado del mes en tiempo real.</p>
+              <ul class="funcion-puntos">
+                <li><i class="pi pi-check" aria-hidden="true"></i><span>Totales discriminados por transferencia, tarjeta y efectivo</span></li>
+                <li><i class="pi pi-check" aria-hidden="true"></i><span>Directorio de huéspedes y catálogo de tarifas por hotel</span></li>
+              </ul>
+            </div>
+            <div class="funcion-muestra" aria-label="Resumen de caja por método">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Método</th>
+                    <th class="num">Pagos</th>
+                    <th class="num">Recaudado dic.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Transferencia</td><td class="num">14</td><td class="num">$ 8.920.000</td></tr>
+                  <tr><td>Tarjeta</td><td class="num">11</td><td class="num">$ 6.480.000</td></tr>
+                  <tr><td>Efectivo</td><td class="num">9</td><td class="num">$ 3.240.000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="web-footer">
+    <div class="web-container web-footer-inner">
+      <span>Posada · Sistema abierto de recepción hotelera (Licencia MIT)</span>
+      <div class="toolbar-grupo">
+        <a href="hoy.html">Probar la demo</a>
+        <a href="index.html">Índice de pantallas</a>
+        <a href="https://github.com/y0ner/hotel-and-reservations">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huéspedes · Posada · Hotel Los Almendros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../frontend-Hotel/node_modules/primeicons/primeicons.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-marca">
+        <a href="hoy.html" class="marca-link">
+          <span class="marca-icono" aria-hidden="true"><i class="pi pi-key"></i></span>
+          <span class="marca-nombre">Posada</span>
+        </a>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="topbar-hotel">
+          <strong>Hotel Los Almendros</strong>
+          <span>Riohacha, La Guajira · Demo</span>
+        </div>
+      </div>
+      <div class="topbar-acciones">
+        <span class="topbar-fecha">
+          <i class="pi pi-calendar" aria-hidden="true"></i>
+          <span>Viernes 4 de diciembre de 2026</span>
+        </span>
+        <a href="reservas.html#detalle-reserva" class="btn btn--primario">
+          <i class="pi pi-plus" aria-hidden="true"></i>
+          <span>Nueva reserva</span>
+        </a>
+      </div>
+    </header>
+
+    <aside class="nav-rail" aria-label="Navegación principal">
+      <nav class="nav-list">
+        <a href="hoy.html" class="nav-item">
+          <i class="pi pi-home" aria-hidden="true"></i>
+          <span>Hoy</span>
+        </a>
+        <a href="reservas.html" class="nav-item">
+          <i class="pi pi-calendar" aria-hidden="true"></i>
+          <span>Reservas</span>
+        </a>
+        <a href="habitaciones.html" class="nav-item">
+          <i class="pi pi-key" aria-hidden="true"></i>
+          <span>Habitaciones</span>
+        </a>
+        <a href="huespedes.html" class="nav-item nav-item--activo" aria-current="page">
+          <i class="pi pi-users" aria-hidden="true"></i>
+          <span>Huéspedes</span>
+        </a>
+        <a href="facturacion.html" class="nav-item">
+          <i class="pi pi-receipt" aria-hidden="true"></i>
+          <span>Facturación</span>
+        </a>
+      </nav>
+
+      <div>
+        <nav class="nav-rail-bottom" aria-label="Configuración del hotel">
+          <a href="habitaciones.html#catalogo" class="nav-item">
+            <i class="pi pi-tags" aria-hidden="true"></i>
+            <span>Catálogo</span>
+          </a>
+          <a href="hoy.html#turno" class="nav-item">
+            <i class="pi pi-shield" aria-hidden="true"></i>
+            <span>Usuarios</span>
+          </a>
+        </nav>
+        <div class="nav-rail-meta">
+          <div><a href="index.html">Ver índice</a> · <a href="web.html">Web pública</a></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="page-header">
+        <h1 class="page-title">Huéspedes</h1>
+        <div class="resumen-linea">
+          <div class="resumen-dato"><strong class="num">148</strong><span>registrados</span></div>
+          <span class="resumen-sep" aria-hidden="true"></span>
+          <div class="resumen-dato"><strong class="num">20</strong><span>con estadía activa hoy</span></div>
+          <span class="resumen-sep" aria-hidden="true"></span>
+          <div class="resumen-dato"><strong class="num">34 %</strong><span>huéspedes recurrentes</span></div>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="titulo-directorio">
+        <div class="toolbar">
+          <div class="toolbar-grupo" style="flex: 1 1 320px;">
+            <div class="buscador" style="flex: 1 1 280px; max-width: 380px;">
+              <i class="pi pi-search" aria-hidden="true"></i>
+              <label for="buscar-huesped" class="sr-only">Buscar huésped por nombre, documento o teléfono</label>
+              <input id="buscar-huesped" type="search" class="input" placeholder="Buscar por nombre, documento o teléfono…">
+            </div>
+            <label for="filtro-nacionalidad" class="sr-only">Filtrar por nacionalidad</label>
+            <select id="filtro-nacionalidad" class="select" style="width: auto;">
+              <option value="todas">Todas las nacionalidades</option>
+              <option value="CO">Colombia</option>
+              <option value="DE">Alemania</option>
+              <option value="FR">Francia</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn--secundario">
+            <i class="pi pi-user-plus" aria-hidden="true"></i>
+            <span>Registrar huésped</span>
+          </button>
+        </div>
+
+        <h2 id="titulo-directorio" class="sr-only">Directorio de huéspedes</h2>
+
+        <div class="tabla-wrap">
+          <table class="tabla tabla--responsiva">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Documento</th>
+                <th>Nacionalidad</th>
+                <th>Teléfono</th>
+                <th class="num">Estancias</th>
+                <th>Última visita</th>
+                <th>Estado / Hab.</th>
+                <th class="num">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Nombre"><strong>Ana Lucía Barros</strong></td>
+                <td data-label="Documento" class="num">CC 1.118.542.910</td>
+                <td data-label="Nacionalidad">Colombia</td>
+                <td data-label="Teléfono" class="num">+57 314 555 0142</td>
+                <td data-label="Estancias" class="num">4</td>
+                <td data-label="Última visita" class="fecha">12 dic 2026 (Próx.)</td>
+                <td data-label="Estado"><span class="badge badge--confirmada">#R-2041 · Hab. 205</span></td>
+                <td data-label="Acción" class="num"><a href="reservas.html#detalle-reserva" class="btn btn--sm btn--secundario">Ver reserva</a></td>
+              </tr>
+              <tr class="fila--resaltada">
+                <td data-label="Nombre"><strong>Kevin Andrés Iguarán</strong></td>
+                <td data-label="Documento" class="num">CC 1.118.309.481</td>
+                <td data-label="Nacionalidad">Colombia</td>
+                <td data-label="Teléfono" class="num">+57 300 555 0198</td>
+                <td data-label="Estancias" class="num">2</td>
+                <td data-label="Última visita" class="fecha">04 dic 2026</td>
+                <td data-label="Estado"><span class="badge badge--sale">Sale hoy · Hab. 304</span></td>
+                <td data-label="Acción" class="num"><a href="facturacion.html#registrar-pago" class="btn btn--sm btn--alerta">Cobrar</a></td>
+              </tr>
+              <tr>
+                <td data-label="Nombre"><strong>Mariana Pacheco Ríos</strong></td>
+                <td data-label="Documento" class="num">CC 1.118.774.215</td>
+                <td data-label="Nacionalidad">Colombia</td>
+                <td data-label="Teléfono" class="num">+57 315 555 0114</td>
+                <td data-label="Estancias" class="num">3</td>
+                <td data-label="Última visita" class="fecha">04 dic 2026</td>
+                <td data-label="Estado"><span class="badge badge--llega">Llega hoy · Hab. 102</span></td>
+                <td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--primario">Check-in</a></td>
+              </tr>
+              <tr>
+                <td data-label="Nombre"><strong>Hans Becker</strong></td>
+                <td data-label="Documento" class="num">Pas. DE C4F89210K</td>
+                <td data-label="Nacionalidad">Alemania</td>
+                <td data-label="Teléfono" class="num">+49 170 555 0133</td>
+                <td data-label="Estancias" class="num">1</td>
+                <td data-label="Última visita" class="fecha">04 dic 2026</td>
+                <td data-label="Estado"><span class="badge badge--llega">Llega hoy · Hab. 206</span></td>
+                <td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--primario">Check-in</a></td>
+              </tr>
+              <tr>
+                <td data-label="Nombre"><strong>Camille Durand</strong></td>
+                <td data-label="Documento" class="num">Pas. FR 21AF90421</td>
+                <td data-label="Nacionalidad">Francia</td>
+                <td data-label="Teléfono" class="num">+33 6 55 50 18 44</td>
+                <td data-label="Estancias" class="num">2</td>
+                <td data-label="Última visita" class="fecha">04 dic 2026</td>
+                <td data-label="Estado"><span class="badge badge--llega">Llega hoy · Hab. 208</span></td>
+                <td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--primario">Check-in</a></td>
+              </tr>
+              <tr>
+                <td data-label="Nombre"><strong>Julián Ospina</strong></td>
+                <td data-label="Documento" class="num">CC 1.045.221.874</td>
+                <td data-label="Nacionalidad">Colombia</td>
+                <td data-label="Teléfono" class="num">+57 311 555 0167</td>
+                <td data-label="Estancias" class="num">5</td>
+                <td data-label="Última visita" class="fecha">02 dic 2026</td>
+                <td data-label="Estado"><span class="badge badge--ocupada">En casa · Hab. 105</span></td>
+                <td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td>
+              </tr>
+              <tr>
+                <td data-label="Nombre"><strong>Sofía Arregocés</strong></td>
+                <td data-label="Documento" class="num">CC 1.118.610.339</td>
+                <td data-label="Nacionalidad">Colombia</td>
+                <td data-label="Teléfono" class="num">+57 301 555 0185</td>
+                <td data-label="Estancias" class="num">6</td>
+                <td data-label="Última visita" class="fecha">04 dic 2026</td>
+                <td data-label="Estado"><span class="badge badge--sale">Sale hoy · Hab. 104</span></td>
+                <td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td>
+              </tr>
+              <tr>
+                <td data-label="Nombre"><strong>Luis Felipe Brito</strong></td>
+                <td data-label="Documento" class="num">CC 1.118.419.602</td>
+                <td data-label="Nacionalidad">Colombia</td>
+                <td data-label="Teléfono" class="num">+57 312 555 0129</td>
+                <td data-label="Estancias" class="num">2</td>
+                <td data-label="Última visita" class="fecha">01 dic 2026</td>
+                <td data-label="Estado"><span class="badge badge--ocupada">En casa · Hab. 103</span></td>
+                <td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td>
+              </tr>
+              <tr>
+                <td data-label="Nombre"><strong>Óscar Pimienta</strong></td>
+                <td data-label="Documento" class="num">CC 1.118.288.745</td>
+                <td data-label="Nacionalidad">Colombia</td>
+                <td data-label="Teléfono" class="num">+57 316 555 0171</td>
+                <td data-label="Estancias" class="num">3</td>
+                <td data-label="Última visita" class="fecha">04 dic 2026</td>
+                <td data-label="Estado"><span class="badge badge--sale">Sale hoy · Hab. 203</span></td>
+                <td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td>
+              </tr>
+              <tr>
+                <td data-label="Nombre"><strong>Rafael Epiayú</strong></td>
+                <td data-label="Documento" class="num">CC 1.118.905.114</td>
+                <td data-label="Nacionalidad">Colombia</td>
+                <td data-label="Teléfono" class="num">+57 318 555 0156</td>
+                <td data-label="Estancias" class="num">4</td>
+                <td data-label="Última visita" class="fecha">04 dic 2026</td>
+                <td data-label="Estado"><span class="badge badge--llega">Llega hoy · Hab. 104</span></td>
+                <td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td>
+              </tr>
+              <tr>
+                <td data-label="Nombre"><strong>Daniela Mejía Zuleta</strong></td>
+                <td data-label="Documento" class="num">CC 1.118.663.028</td>
+                <td data-label="Nacionalidad">Colombia</td>
+                <td data-label="Teléfono" class="num">+57 304 555 0103</td>
+                <td data-label="Estancias" class="num">1</td>
+                <td data-label="Última visita" class="fecha">04 dic 2026</td>
+                <td data-label="Estado"><span class="badge badge--llega">Llega hoy · Hab. 305</span></td>
+                <td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td>
+              </tr>
+              <tr>
+                <td data-label="Nombre"><strong>Claudia Fernández</strong></td>
+                <td data-label="Documento" class="num">CC 1.065.812.490</td>
+                <td data-label="Nacionalidad">Colombia</td>
+                <td data-label="Teléfono" class="num">+57 310 555 0190</td>
+                <td data-label="Estancias" class="num">2</td>
+                <td data-label="Última visita" class="fecha">19 nov 2026</td>
+                <td data-label="Estado"><span class="badge badge--libre">Salió · Sin reserva</span></td>
+                <td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Nueva</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="paginacion">
+          <span>Mostrando 1–12 de 148 huéspedes</span>
+          <div class="toolbar-grupo">
+            <button type="button" class="btn btn--sm btn--secundario" disabled>
+              <i class="pi pi-chevron-left" aria-hidden="true"></i>
+              <span>Anterior</span>
+            </button>
+            <button type="button" class="btn btn--sm btn--secundario">
+              <span>Siguiente</span>
+              <i class="pi pi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

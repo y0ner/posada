@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas · Posada · Hotel Los Almendros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../frontend-Hotel/node_modules/primeicons/primeicons.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-marca">
+        <a href="hoy.html" class="marca-link">
+          <span class="marca-icono" aria-hidden="true"><i class="pi pi-key"></i></span>
+          <span class="marca-nombre">Posada</span>
+        </a>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="topbar-hotel">
+          <strong>Hotel Los Almendros</strong>
+          <span>Riohacha, La Guajira · Demo</span>
+        </div>
+      </div>
+      <div class="topbar-acciones">
+        <span class="topbar-fecha">
+          <i class="pi pi-calendar" aria-hidden="true"></i>
+          <span>Viernes 4 de diciembre de 2026</span>
+        </span>
+        <a href="#detalle-reserva" class="btn btn--primario">
+          <i class="pi pi-plus" aria-hidden="true"></i>
+          <span>Nueva reserva</span>
+        </a>
+      </div>
+    </header>
+
+    <aside class="nav-rail" aria-label="Navegación principal">
+      <nav class="nav-list">
+        <a href="hoy.html" class="nav-item">
+          <i class="pi pi-home" aria-hidden="true"></i>
+          <span>Hoy</span>
+        </a>
+        <a href="reservas.html" class="nav-item nav-item--activo" aria-current="page">
+          <i class="pi pi-calendar" aria-hidden="true"></i>
+          <span>Reservas</span>
+        </a>
+        <a href="habitaciones.html" class="nav-item">
+          <i class="pi pi-key" aria-hidden="true"></i>
+          <span>Habitaciones</span>
+        </a>
+        <a href="huespedes.html" class="nav-item">
+          <i class="pi pi-users" aria-hidden="true"></i>
+          <span>Huéspedes</span>
+        </a>
+        <a href="facturacion.html" class="nav-item">
+          <i class="pi pi-receipt" aria-hidden="true"></i>
+          <span>Facturación</span>
+        </a>
+      </nav>
+
+      <div>
+        <nav class="nav-rail-bottom" aria-label="Configuración del hotel">
+          <a href="habitaciones.html#catalogo" class="nav-item">
+            <i class="pi pi-tags" aria-hidden="true"></i>
+            <span>Catálogo</span>
+          </a>
+          <a href="hoy.html#turno" class="nav-item">
+            <i class="pi pi-shield" aria-hidden="true"></i>
+            <span>Usuarios</span>
+          </a>
+        </nav>
+        <div class="nav-rail-meta">
+          <div><a href="index.html">Ver índice</a> · <a href="web.html">Web pública</a></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="page-header">
+        <h1 class="page-title">Reservas</h1>
+        <div class="toolbar-grupo">
+          <div class="buscador">
+            <i class="pi pi-search" aria-hidden="true"></i>
+            <label for="buscar-reserva" class="sr-only">Buscar reserva o huésped</label>
+            <input id="buscar-reserva" type="search" class="input" placeholder="Buscar reserva (#R-2041) o huésped…">
+          </div>
+          <label for="filtro-estado-res" class="sr-only">Filtrar por estado</label>
+          <select id="filtro-estado-res" class="select" style="width: auto;">
+            <option value="todas">Todos los estados</option>
+            <option value="confirmada">Confirmada</option>
+            <option value="en-casa">En casa</option>
+            <option value="pendiente">Pendiente</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cuadro de ocupación de 14 días -->
+      <section class="panel" aria-labelledby="titulo-cuadro">
+        <div class="panel-header">
+          <h2 id="titulo-cuadro" class="panel-title">
+            <i class="pi pi-calendar" aria-hidden="true"></i>
+            <span>Cuadro de ocupación (14 días)</span>
+            <span class="conteo">4 – 17 dic 2026</span>
+          </h2>
+          <div class="toolbar-grupo">
+            <button type="button" class="btn btn--sm btn--secundario" aria-label="Quincena anterior">
+              <i class="pi pi-chevron-left" aria-hidden="true"></i>
+              <span>Anterior</span>
+            </button>
+            <button type="button" class="btn btn--sm btn--secundario">Hoy (4 dic)</button>
+            <button type="button" class="btn btn--sm btn--secundario" aria-label="Quincena siguiente">
+              <span>Siguiente</span>
+              <i class="pi pi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="gantt-wrap">
+          <table class="gantt-tabla">
+            <thead>
+              <tr>
+                <th class="gantt-col-hab" rowspan="2">Habitación</th>
+                <th colspan="11" class="gantt-dia-th" style="border-bottom: 1px solid var(--borde);">Temporada media (tarifa base)</th>
+                <th colspan="3" class="gantt-dia-th gantt-dia-th--alta gantt-dia-alta-borde" style="border-bottom: 1px solid var(--borde);">Temporada alta de fin de año (+30 %)</th>
+              </tr>
+              <tr>
+                <th class="gantt-dia-th gantt-dia-th--hoy"><span>Vie</span><strong>4</strong></th>
+                <th class="gantt-dia-th"><span>Sáb</span><strong>5</strong></th>
+                <th class="gantt-dia-th"><span>Dom</span><strong>6</strong></th>
+                <th class="gantt-dia-th"><span>Lun</span><strong>7</strong></th>
+                <th class="gantt-dia-th"><span>Mar</span><strong>8</strong></th>
+                <th class="gantt-dia-th"><span>Mié</span><strong>9</strong></th>
+                <th class="gantt-dia-th"><span>Jue</span><strong>10</strong></th>
+                <th class="gantt-dia-th"><span>Vie</span><strong>11</strong></th>
+                <th class="gantt-dia-th"><span>Sáb</span><strong>12</strong></th>
+                <th class="gantt-dia-th"><span>Dom</span><strong>13</strong></th>
+                <th class="gantt-dia-th"><span>Lun</span><strong>14</strong></th>
+                <th class="gantt-dia-th gantt-dia-th--alta gantt-dia-alta-borde"><span>Mar</span><strong>15</strong></th>
+                <th class="gantt-dia-th gantt-dia-th--alta"><span>Mié</span><strong>16</strong></th>
+                <th class="gantt-dia-th gantt-dia-th--alta"><span>Jue</span><strong>17</strong></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Piso 1 -->
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--sencilla">101</span><span class="gantt-hab-tipo">Sencilla</span></div></th>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Lucía Vargas</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Pedro Salazar</a></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--sencilla">102</span><span class="gantt-hab-tipo">Sencilla</span></div></th>
+                <td class="gantt-celda" colspan="3"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Mariana Pacheco</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Carlos Mendoza</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--sencilla">103</span><span class="gantt-hab-tipo">Sencilla</span></div></th>
+                <td class="gantt-celda" colspan="2"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Luis F. Brito</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Marta Torres</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--sencilla">104</span><span class="gantt-hab-tipo">Sencilla</span></div></th>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Rafael Epiayú</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Sara León</a></td>
+                <td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">105</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda" colspan="3"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Julián Ospina</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Andrés Córdoba</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">106</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Valeria Mendoza</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Laura Serrano</a></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">107</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda" colspan="2"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Carlos Díaz</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Esteban Navarro</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">108</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">E. Morales</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Felipe Blanco</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="3"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Jorge Ibarra</a></td>
+              </tr>
+
+              <!-- Piso 2 -->
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">201</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda" colspan="3"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Andrés Villalba</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Rosa Pardo</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">202</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda" colspan="2"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">N. Quintero</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Diego Rueda</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">203</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda" colspan="3"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Paola Cotes</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Karina Suárez</a></td>
+                <td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">204</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Mateo Restrepo</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Gabriel Molina</a></td>
+              </tr>
+              <tr class="gantt-fila" style="background: var(--laton-suave);">
+                <th class="gantt-col-hab" style="background: var(--laton-suave);"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--familiar">205</span><span class="gantt-hab-tipo">Familiar</span></div></th>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Laura P. Gómez</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--seleccionada">#R-2041 · Ana Lucía Barros (5 n.)</a></td>
+                <td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--familiar">206</span><span class="gantt-hab-tipo">Familiar</span></div></th>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Hans Becker</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Tatiana Rojas</a></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--familiar">207</span><span class="gantt-hab-tipo">Familiar</span></div></th>
+                <td class="gantt-celda" colspan="3"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Ricardo Solano</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Pablo Niño</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--suite">208</span><span class="gantt-hab-tipo">Suite</span></div></th>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Camille Durand</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="6"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Mónica Bernal</a></td>
+              </tr>
+
+              <!-- Piso 3 -->
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">301</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Sergio Correa</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Héctor Gil</a></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">302</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda" colspan="2"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Gabriel Uribe</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Natalia Zapata</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">303</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Diana C. Pérez</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Camilo Vélez</a></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--doble">304</span><span class="gantt-hab-tipo">Doble</span></div></th>
+                <td class="gantt-celda"><a href="facturacion.html#registrar-pago" class="gantt-barra gantt-barra--sale" title="Sale hoy con saldo $ 186.000">Sale</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Lorena Lozano</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--familiar">305</span><span class="gantt-hab-tipo">Familiar</span></div></th>
+                <td class="gantt-celda" colspan="4"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Daniela Mejía Z.</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Eduardo Guerra</a></td>
+                <td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--fuera">306</span><span class="gantt-hab-tipo">Familiar</span></div></th>
+                <td class="gantt-celda" colspan="3"><span class="gantt-barra gantt-barra--fuera">Fuera de servicio</span></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Juan Quimbayo</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--suite">307</span><span class="gantt-hab-tipo">Suite</span></div></th>
+                <td class="gantt-celda" colspan="3"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Beatriz E. Ruiz</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Mónica Andrade</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+              </tr>
+              <tr class="gantt-fila">
+                <th class="gantt-col-hab"><div class="gantt-hab-celda"><span class="llavero-mini llavero-mini--suite">308</span><span class="gantt-hab-tipo">Suite</span></div></th>
+                <td class="gantt-celda" colspan="6"><a href="#detalle-reserva" class="gantt-barra gantt-barra--encasa">Santiago Hoyos</a></td>
+                <td class="gantt-celda"></td><td class="gantt-celda"></td><td class="gantt-celda"></td>
+                <td class="gantt-celda" colspan="5"><a href="#detalle-reserva" class="gantt-barra gantt-barra--confirmada">Andrea Salgado</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gantt-leyenda">
+          <div class="leyenda-grupo">
+            <span class="leyenda-item"><span class="punto punto--ocupada"></span>En casa</span>
+            <span class="leyenda-item"><span class="punto punto--sencilla"></span>Confirmada</span>
+            <span class="leyenda-item"><span class="punto punto--llega"></span>Seleccionada (#R-2041)</span>
+            <span class="leyenda-item"><span class="punto punto--sale"></span>Sale hoy con saldo</span>
+            <span class="leyenda-item"><span class="punto punto--fuera"></span>Fuera de servicio</span>
+          </div>
+          <span>Desliza horizontalmente en pantallas estrechas; la columna de llaves permanece fija.</span>
+        </div>
+      </section>
+
+      <!-- Detalle de la reserva seleccionada: #R-2041 -->
+      <section id="detalle-reserva" class="panel" style="margin-top: 16px;" aria-labelledby="titulo-detalle-reserva">
+        <div class="panel-header">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <span class="llavero-mini llavero-mini--familiar">205</span>
+            <h2 id="titulo-detalle-reserva" class="panel-title">Reserva #R-2041 · Ana Lucía Barros</h2>
+            <span class="badge badge--confirmada">Confirmada</span>
+            <span class="badge badge--parcial">Pago parcial</span>
+          </div>
+          <div class="toolbar-grupo">
+            <button type="button" class="btn btn--sm btn--secundario" disabled title="Disponible desde el 12 de diciembre">
+              <i class="pi pi-sign-in" aria-hidden="true"></i>
+              <span>Check-in</span>
+            </button>
+            <a href="facturacion.html#registrar-pago" class="btn btn--sm btn--primario">
+              <i class="pi pi-wallet" aria-hidden="true"></i>
+              <span>Registrar pago</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ficha-meta">
+          <div>
+            <span>Habitación asignada</span>
+            <strong>205 · Familiar</strong>
+          </div>
+          <div>
+            <span>Estancia</span>
+            <strong>12 al 17 dic 2026 (5 noches)</strong>
+          </div>
+          <div>
+            <span>Huéspedes</span>
+            <strong>3 personas (CC 1.118.542.910)</strong>
+          </div>
+          <div>
+            <span>Temporadas cruzadas</span>
+            <strong>Media (3 n.) + Alta (2 n.)</strong>
+          </div>
+        </div>
+
+        <div class="reserva-detalle-grid">
+          <!-- Desglose noche a noche -->
+          <div>
+            <h3 class="subtitulo-bloque" style="margin-top: 0;">Desglose por noche</h3>
+            <div class="tabla-wrap">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Noche</th>
+                    <th>Temporada aplicada</th>
+                    <th class="num">Tarifa noche</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fecha">Sáb 12 dic 2026</td>
+                    <td>Temporada media (1 nov – 14 dic)</td>
+                    <td class="num">$ 320.000</td>
+                  </tr>
+                  <tr>
+                    <td class="fecha">Dom 13 dic 2026</td>
+                    <td>Temporada media (1 nov – 14 dic)</td>
+                    <td class="num">$ 320.000</td>
+                  </tr>
+                  <tr>
+                    <td class="fecha">Lun 14 dic 2026</td>
+                    <td>Temporada media (1 nov – 14 dic)</td>
+                    <td class="num">$ 320.000</td>
+                  </tr>
+                  <tr>
+                    <td class="fecha">Mar 15 dic 2026</td>
+                    <td><span class="badge badge--llega">Temporada alta de fin de año</span></td>
+                    <td class="num">$ 416.000</td>
+                  </tr>
+                  <tr>
+                    <td class="fecha">Mié 16 dic 2026</td>
+                    <td><span class="badge badge--llega">Temporada alta de fin de año</span></td>
+                    <td class="num">$ 416.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Servicios, pagos y saldo -->
+          <div>
+            <h3 class="subtitulo-bloque" style="margin-top: 0;">Servicios de la reserva</h3>
+            <div class="tabla-wrap">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Servicio</th>
+                    <th class="num">Cant.</th>
+                    <th class="num">Unitario</th>
+                    <th class="num">Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Desayuno costeño</td>
+                    <td class="num">6</td>
+                    <td class="num">$ 25.000</td>
+                    <td class="num">$ 150.000</td>
+                  </tr>
+                  <tr>
+                    <td>Lavandería</td>
+                    <td class="num">1</td>
+                    <td class="num">$ 38.000</td>
+                    <td class="num">$ 38.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="subtitulo-bloque">Pagos y saldo</h3>
+            <div class="totales-caja">
+              <div class="totales-linea">
+                <span>Alojamiento (3 × $ 320.000 + 2 × $ 416.000)</span>
+                <strong>$ 1.792.000</strong>
+              </div>
+              <div class="totales-linea">
+                <span>Servicios adicionales</span>
+                <strong>$ 188.000</strong>
+              </div>
+              <div class="totales-linea">
+                <span>Total de la reserva</span>
+                <strong>$ 1.980.000</strong>
+              </div>
+              <div class="totales-linea">
+                <span>Pagado · Anticipo por Transferencia (2 dic)</span>
+                <strong>− $ 900.000</strong>
+              </div>
+              <div class="totales-linea totales-linea--saldo">
+                <span>Saldo pendiente</span>
+                <strong class="num">$ 1.080.000</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

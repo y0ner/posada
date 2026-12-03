@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facturación · Posada · Hotel Los Almendros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../frontend-Hotel/node_modules/primeicons/primeicons.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-marca">
+        <a href="hoy.html" class="marca-link">
+          <span class="marca-icono" aria-hidden="true"><i class="pi pi-key"></i></span>
+          <span class="marca-nombre">Posada</span>
+        </a>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="topbar-hotel">
+          <strong>Hotel Los Almendros</strong>
+          <span>Riohacha, La Guajira · Demo</span>
+        </div>
+      </div>
+      <div class="topbar-acciones">
+        <span class="topbar-fecha">
+          <i class="pi pi-calendar" aria-hidden="true"></i>
+          <span>Viernes 4 de diciembre de 2026</span>
+        </span>
+        <a href="reservas.html#detalle-reserva" class="btn btn--primario">
+          <i class="pi pi-plus" aria-hidden="true"></i>
+          <span>Nueva reserva</span>
+        </a>
+      </div>
+    </header>
+
+    <aside class="nav-rail" aria-label="Navegación principal">
+      <nav class="nav-list">
+        <a href="hoy.html" class="nav-item">
+          <i class="pi pi-home" aria-hidden="true"></i>
+          <span>Hoy</span>
+        </a>
+        <a href="reservas.html" class="nav-item">
+          <i class="pi pi-calendar" aria-hidden="true"></i>
+          <span>Reservas</span>
+        </a>
+        <a href="habitaciones.html" class="nav-item">
+          <i class="pi pi-key" aria-hidden="true"></i>
+          <span>Habitaciones</span>
+        </a>
+        <a href="huespedes.html" class="nav-item">
+          <i class="pi pi-users" aria-hidden="true"></i>
+          <span>Huéspedes</span>
+        </a>
+        <a href="facturacion.html" class="nav-item nav-item--activo" aria-current="page">
+          <i class="pi pi-receipt" aria-hidden="true"></i>
+          <span>Facturación</span>
+        </a>
+      </nav>
+
+      <div>
+        <nav class="nav-rail-bottom" aria-label="Configuración del hotel">
+          <a href="habitaciones.html#catalogo" class="nav-item">
+            <i class="pi pi-tags" aria-hidden="true"></i>
+            <span>Catálogo</span>
+          </a>
+          <a href="hoy.html#turno" class="nav-item">
+            <i class="pi pi-shield" aria-hidden="true"></i>
+            <span>Usuarios</span>
+          </a>
+        </nav>
+        <div class="nav-rail-meta">
+          <div><a href="index.html">Ver índice</a> · <a href="web.html">Web pública</a></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="page-header">
+        <h1 class="page-title">Facturación</h1>
+        <div class="toolbar-grupo">
+          <label for="mes-facturacion" class="sr-only">Mes de facturación</label>
+          <select id="mes-facturacion" class="select" style="width: auto;">
+            <option value="2026-12" selected>Diciembre 2026 (al 4 dic)</option>
+            <option value="2026-11">Noviembre 2026 ($ 61.230.000)</option>
+          </select>
+          <button type="button" class="btn btn--secundario">
+            <i class="pi pi-print" aria-hidden="true"></i>
+            <span>Cierre de caja</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Totales por método de pago (diciembre a la fecha) -->
+      <div class="metodos-barra" aria-label="Totales por método de pago en diciembre">
+        <div class="metodo-celda">
+          <div>
+            <span>Transferencia (14 pagos)</span>
+            <strong class="num">$ 8.920.000</strong>
+          </div>
+          <i class="pi pi-building-columns" aria-hidden="true"></i>
+        </div>
+        <div class="metodo-celda">
+          <div>
+            <span>Tarjeta (11 pagos)</span>
+            <strong class="num">$ 6.480.000</strong>
+          </div>
+          <i class="pi pi-credit-card" aria-hidden="true"></i>
+        </div>
+        <div class="metodo-celda">
+          <div>
+            <span>Efectivo (9 pagos)</span>
+            <strong class="num">$ 3.240.000</strong>
+          </div>
+          <i class="pi pi-money-bill" aria-hidden="true"></i>
+        </div>
+        <div class="metodo-celda metodo-celda--total">
+          <div>
+            <span>Total diciembre (Nov: $ 61.230.000)</span>
+            <strong class="num">$ 18.640.000</strong>
+          </div>
+          <i class="pi pi-receipt" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="facturacion-grid">
+        <!-- Pagos del mes -->
+        <section class="panel" aria-labelledby="titulo-pagos">
+          <div class="panel-header">
+            <h2 id="titulo-pagos" class="panel-title">
+              <i class="pi pi-list" aria-hidden="true"></i>
+              <span>Pagos del mes</span>
+              <span class="conteo">(Diciembre 2026)</span>
+            </h2>
+            <div class="filtros-pills" role="group" aria-label="Filtrar pagos por método">
+              <a href="#titulo-pagos" class="filtro-pill filtro-pill--activo">Todos</a>
+              <a href="#titulo-pagos" class="filtro-pill">Transferencia</a>
+              <a href="#titulo-pagos" class="filtro-pill">Tarjeta</a>
+              <a href="#titulo-pagos" class="filtro-pill">Efectivo</a>
+            </div>
+          </div>
+
+          <div class="tabla-wrap">
+            <table class="tabla tabla--responsiva">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Reserva</th>
+                  <th>Huésped</th>
+                  <th>Método</th>
+                  <th class="num">Monto</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="fila--resaltada">
+                  <td data-label="Fecha" class="fecha">04 dic 2026</td>
+                  <td data-label="Reserva" class="num"><a href="#registrar-pago"><strong>#R-2016</strong> · 304</a></td>
+                  <td data-label="Huésped">Kevin Andrés Iguarán</td>
+                  <td data-label="Método">Efectivo</td>
+                  <td data-label="Monto" class="num">$ 294.000</td>
+                  <td data-label="Estado"><span class="badge badge--parcial">Parcial (saldo $ 186.000)</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Fecha" class="fecha">04 dic 2026</td>
+                  <td data-label="Reserva" class="num"><a href="reservas.html">#R-2035 · 102</a></td>
+                  <td data-label="Huésped">Mariana Pacheco Ríos</td>
+                  <td data-label="Método">Transferencia</td>
+                  <td data-label="Monto" class="num">$ 540.000</td>
+                  <td data-label="Estado"><span class="badge badge--pagada">Pagada</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Fecha" class="fecha">04 dic 2026</td>
+                  <td data-label="Reserva" class="num"><a href="reservas.html">#R-2036 · 206</a></td>
+                  <td data-label="Huésped">Hans Becker</td>
+                  <td data-label="Método">Tarjeta</td>
+                  <td data-label="Monto" class="num">$ 800.000</td>
+                  <td data-label="Estado"><span class="badge badge--parcial">Parcial</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Fecha" class="fecha">03 dic 2026</td>
+                  <td data-label="Reserva" class="num"><a href="reservas.html">#R-2027 · 204</a></td>
+                  <td data-label="Huésped">Mateo Restrepo</td>
+                  <td data-label="Método">Tarjeta</td>
+                  <td data-label="Monto" class="num">$ 1.440.000</td>
+                  <td data-label="Estado"><span class="badge badge--pagada">Pagada</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Fecha" class="fecha">03 dic 2026</td>
+                  <td data-label="Reserva" class="num"><a href="reservas.html">#R-2033 · 308</a></td>
+                  <td data-label="Huésped">Santiago Hoyos</td>
+                  <td data-label="Método">Transferencia</td>
+                  <td data-label="Monto" class="num">$ 1.800.000</td>
+                  <td data-label="Estado"><span class="badge badge--parcial">Parcial</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Fecha" class="fecha">02 dic 2026</td>
+                  <td data-label="Reserva" class="num"><a href="reservas.html#detalle-reserva">#R-2041 · 205</a></td>
+                  <td data-label="Huésped">Ana Lucía Barros</td>
+                  <td data-label="Método">Transferencia</td>
+                  <td data-label="Monto" class="num">$ 900.000</td>
+                  <td data-label="Estado"><span class="badge badge--parcial">Parcial (saldo $ 1.080.000)</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Fecha" class="fecha">02 dic 2026</td>
+                  <td data-label="Reserva" class="num"><a href="reservas.html">#R-2029 · 207</a></td>
+                  <td data-label="Huésped">Ricardo Solano</td>
+                  <td data-label="Método">Efectivo</td>
+                  <td data-label="Monto" class="num">$ 960.000</td>
+                  <td data-label="Estado"><span class="badge badge--parcial">Parcial</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Fecha" class="fecha">01 dic 2026</td>
+                  <td data-label="Reserva" class="num"><a href="reservas.html">#R-2032 · 307</a></td>
+                  <td data-label="Huésped">Beatriz Elena Ruiz</td>
+                  <td data-label="Método">Tarjeta</td>
+                  <td data-label="Monto" class="num">$ 2.700.000</td>
+                  <td data-label="Estado"><span class="badge badge--pagada">Pagada</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Fecha" class="fecha">01 dic 2026</td>
+                  <td data-label="Reserva" class="num"><a href="reservas.html">#R-2019 · 103</a></td>
+                  <td data-label="Huésped">Luis Felipe Brito</td>
+                  <td data-label="Método">Efectivo</td>
+                  <td data-label="Monto" class="num">$ 900.000</td>
+                  <td data-label="Estado"><span class="badge badge--pagada">Pagada</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty-state">
+            <i class="pi pi-check-circle" aria-hidden="true"></i>
+            <span>Anulaciones y reembolsos del mes: sin pagos anulados en diciembre.</span>
+          </div>
+        </section>
+
+        <!-- Formulario Registrar pago (reserva con saldo y error de validación visible) -->
+        <section id="registrar-pago" class="panel" aria-labelledby="titulo-registrar-pago">
+          <div class="panel-header">
+            <h2 id="titulo-registrar-pago" class="panel-title">
+              <i class="pi pi-wallet" aria-hidden="true"></i>
+              <span>Registrar pago</span>
+            </h2>
+            <span class="badge badge--sale">Saldo pendiente</span>
+          </div>
+
+          <div class="pago-resumen">
+            <div class="pago-resumen-fila">
+              <span>Reserva seleccionada</span>
+              <strong>#R-2016 · Hab. 304</strong>
+            </div>
+            <div class="pago-resumen-fila">
+              <span>Huésped (sale hoy 12:00)</span>
+              <strong>Kevin Andrés Iguarán</strong>
+            </div>
+            <div class="pago-resumen-fila">
+              <span>Total estadía + consumos</span>
+              <span>$ 480.000</span>
+            </div>
+            <div class="pago-resumen-fila">
+              <span>Abonado previamente</span>
+              <span>$ 294.000</span>
+            </div>
+            <div class="pago-resumen-fila" style="padding-top: 4px; border-top: 1px solid var(--borde);">
+              <strong>Saldo por cobrar</strong>
+              <strong style="color: var(--estado-sale-texto);">$ 186.000</strong>
+            </div>
+          </div>
+
+          <form class="form-grid" action="#" method="post">
+            <div class="campo">
+              <label for="pago-reserva">Reserva con saldo</label>
+              <select id="pago-reserva" class="select">
+                <option value="R-2016" selected>#R-2016 · Hab. 304 — Kevin A. Iguarán ($ 186.000 · Parcial)</option>
+                <option value="R-2041">#R-2041 · Hab. 205 — Ana Lucía Barros ($ 1.080.000 · Parcial)</option>
+                <option value="R-2040">#R-2040 · Hab. 203 — Paola Cotes ($ 720.000 · Sin pago)</option>
+                <option value="R-2033">#R-2033 · Hab. 308 — Santiago Hoyos ($ 1.350.000 · Parcial)</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="pago-metodo">Método de pago</label>
+              <select id="pago-metodo" class="select">
+                <option value="Efectivo">Efectivo</option>
+                <option value="Tarjeta" selected>Tarjeta</option>
+                <option value="Transferencia">Transferencia</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="pago-monto">Monto a recibir (COP)</label>
+              <input
+                id="pago-monto"
+                type="number"
+                class="input input--error"
+                value="250000"
+                min="1000"
+                max="186000"
+                step="1000"
+                aria-invalid="true"
+                aria-describedby="error-monto"
+              >
+              <div id="error-monto" class="mensaje-error" role="alert">
+                <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+                <span>El monto ($ 250.000) supera el saldo pendiente de $ 186.000.</span>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="pago-referencia">Referencia / Observación</label>
+              <input id="pago-referencia" type="text" class="input" placeholder="Ej. Aprobación datáfono #4419">
+            </div>
+
+            <div class="toolbar-grupo" style="justify-content: flex-end; margin-top: 4px;">
+              <a href="hoy.html" class="btn btn--secundario">Volver a Hoy</a>
+              <button type="submit" class="btn btn--primario" disabled title="Corrige el monto antes de registrar el pago">
+                <i class="pi pi-check" aria-hidden="true"></i>
+                <span>Registrar pago</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

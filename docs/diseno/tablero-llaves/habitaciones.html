@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habitaciones · Posada · Hotel Los Almendros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../frontend-Hotel/node_modules/primeicons/primeicons.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-marca">
+        <a href="hoy.html" class="marca-link">
+          <span class="marca-icono" aria-hidden="true"><i class="pi pi-key"></i></span>
+          <span class="marca-nombre">Posada</span>
+        </a>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="topbar-hotel">
+          <strong>Hotel Los Almendros</strong>
+          <span>Riohacha, La Guajira · Demo</span>
+        </div>
+      </div>
+      <div class="topbar-acciones">
+        <span class="topbar-fecha">
+          <i class="pi pi-calendar" aria-hidden="true"></i>
+          <span>Viernes 4 de diciembre de 2026</span>
+        </span>
+        <a href="reservas.html#detalle-reserva" class="btn btn--primario">
+          <i class="pi pi-plus" aria-hidden="true"></i>
+          <span>Nueva reserva</span>
+        </a>
+      </div>
+    </header>
+
+    <aside class="nav-rail" aria-label="Navegación principal">
+      <nav class="nav-list">
+        <a href="hoy.html" class="nav-item">
+          <i class="pi pi-home" aria-hidden="true"></i>
+          <span>Hoy</span>
+        </a>
+        <a href="reservas.html" class="nav-item">
+          <i class="pi pi-calendar" aria-hidden="true"></i>
+          <span>Reservas</span>
+        </a>
+        <a href="habitaciones.html" class="nav-item nav-item--activo" aria-current="page">
+          <i class="pi pi-key" aria-hidden="true"></i>
+          <span>Habitaciones</span>
+        </a>
+        <a href="huespedes.html" class="nav-item">
+          <i class="pi pi-users" aria-hidden="true"></i>
+          <span>Huéspedes</span>
+        </a>
+        <a href="facturacion.html" class="nav-item">
+          <i class="pi pi-receipt" aria-hidden="true"></i>
+          <span>Facturación</span>
+        </a>
+      </nav>
+
+      <div>
+        <nav class="nav-rail-bottom" aria-label="Configuración del hotel">
+          <a href="habitaciones.html#catalogo" class="nav-item">
+            <i class="pi pi-tags" aria-hidden="true"></i>
+            <span>Catálogo</span>
+          </a>
+          <a href="hoy.html#turno" class="nav-item">
+            <i class="pi pi-shield" aria-hidden="true"></i>
+            <span>Usuarios</span>
+          </a>
+        </nav>
+        <div class="nav-rail-meta">
+          <div><a href="index.html">Ver índice</a> · <a href="web.html">Web pública</a></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="page-header">
+        <h1 class="page-title">Habitaciones</h1>
+        <div class="filtros-pills" role="group" aria-label="Filtrar por estado">
+          <a href="#tablero-pisos" class="filtro-pill filtro-pill--activo">Todas (24)</a>
+          <a href="#hab-101" class="filtro-pill"><span class="punto punto--libre"></span>Libres (2)</a>
+          <a href="#hab-103" class="filtro-pill"><span class="punto punto--ocupada"></span>Ocupadas (14)</a>
+          <a href="#hab-102" class="filtro-pill"><span class="punto punto--llega"></span>Llegan hoy (3)</a>
+          <a href="#hab-304" class="filtro-pill"><span class="punto punto--sale"></span>Salen hoy (4)</a>
+          <a href="#hab-306" class="filtro-pill"><span class="punto punto--fuera"></span>Fuera de servicio (1)</a>
+        </div>
+      </div>
+
+      <!-- Tablero completo de los 24 ganchos por piso -->
+      <section id="tablero-pisos" class="panel" aria-labelledby="titulo-tablero-hab">
+        <div class="panel-header">
+          <h2 id="titulo-tablero-hab" class="panel-title">
+            <i class="pi pi-key" aria-hidden="true"></i>
+            <span>Ganchos por piso</span>
+            <span class="conteo">(3 pisos · 24 habitaciones)</span>
+          </h2>
+          <a href="#catalogo" class="btn btn--sm btn--secundario">
+            <i class="pi pi-tags" aria-hidden="true"></i>
+            <span>Tarifas y temporadas</span>
+          </a>
+        </div>
+
+        <div class="pisos-lista">
+          <div class="piso-fila">
+            <div class="piso-cabecera">
+              <strong>Piso 1 · Sencillas (101–104) y Dobles (105–108)</strong>
+              <span>8 habitaciones</span>
+            </div>
+            <div class="ganchos-grid">
+              <a href="#hab-101" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-oval llavero-oval--sencilla"><span class="llavero-ojete"></span><span class="llavero-num">101</span><span class="llavero-tipo">Sen</span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">1–2 pers.</span><span class="llavero-meta llavero-meta--libre">Libre · $ 180.000</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>101 · Sencilla</strong><span>1–2 personas · $ 180.000</span><span>Disponible hoy</span></span>
+              </a>
+              <a href="#hab-102" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-oval llavero-oval--sencilla"><span class="llavero-ojete"></span><span class="llavero-num">102</span><span class="llavero-tipo">Sen</span></span><span class="llavero-etiqueta-laton">Llega hoy</span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Pacheco</span><span class="llavero-meta">1–2 pers. · 14:00</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>102 · Sencilla</strong><span>Mariana Pacheco Ríos</span><span>Llega hoy 14:00</span></span>
+              </a>
+              <a href="#hab-103" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">103</span><span class="punto punto--sencilla"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Brito</span><span class="llavero-meta">1–2 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>103 · Sencilla</strong><span>Luis Felipe Brito</span><span>Sale 6 dic</span></span>
+              </a>
+              <a href="#hab-104" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno llavero-contorno--sale"><span class="llavero-ojete"></span><span class="llavero-num">104</span><span class="punto punto--sencilla"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Arregocés</span><span class="llavero-meta llavero-meta--sale">Sale 11:00</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>104 · Sencilla</strong><span>Sofía Arregocés</span><span>Sale hoy 11:00</span></span>
+              </a>
+              <a href="#hab-105" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">105</span><span class="punto punto--doble"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Ospina</span><span class="llavero-meta">2–3 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>105 · Doble</strong><span>Julián Ospina</span><span>Sale 7 dic</span></span>
+              </a>
+              <a href="#hab-106" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">106</span><span class="punto punto--doble"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Mendoza</span><span class="llavero-meta">2–3 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>106 · Doble</strong><span>Valeria Mendoza</span><span>Sale 8 dic</span></span>
+              </a>
+              <a href="#hab-107" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">107</span><span class="punto punto--doble"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Díaz</span><span class="llavero-meta">2–3 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>107 · Doble</strong><span>Carlos Mario Díaz</span><span>Sale 6 dic</span></span>
+              </a>
+              <a href="#hab-108" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">108</span><span class="punto punto--doble"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Morales</span><span class="llavero-meta">2–3 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>108 · Doble</strong><span>Elena Morales</span><span>Sale 5 dic</span></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="piso-fila">
+            <div class="piso-cabecera">
+              <strong>Piso 2 · Dobles (201–204), Familiares (205–207) y Suite (208)</strong>
+              <span>8 habitaciones</span>
+            </div>
+            <div class="ganchos-grid">
+              <a href="#hab-201" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">201</span><span class="punto punto--doble"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Villalba</span><span class="llavero-meta">2–3 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>201 · Doble</strong><span>Andrés Villalba</span><span>Sale 7 dic</span></span>
+              </a>
+              <a href="#hab-202" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">202</span><span class="punto punto--doble"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Quintero</span><span class="llavero-meta">2–3 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>202 · Doble</strong><span>Natalia Quintero</span><span>Sale 6 dic</span></span>
+              </a>
+              <a href="#hab-203" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno llavero-contorno--sale"><span class="llavero-ojete"></span><span class="llavero-num">203</span><span class="punto punto--doble"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Pimienta</span><span class="llavero-meta llavero-meta--sale">Sale 11:30</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>203 · Doble</strong><span>Óscar Pimienta</span><span>Sale hoy 11:30</span></span>
+              </a>
+              <a href="#hab-204" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">204</span><span class="punto punto--doble"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Restrepo</span><span class="llavero-meta">2–3 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>204 · Doble</strong><span>Mateo Restrepo</span><span>Sale 9 dic</span></span>
+              </a>
+              <a href="#hab-205" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">205</span><span class="punto punto--familiar"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Gómez</span><span class="llavero-meta">4–5 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>205 · Familiar</strong><span>Laura Patricia Gómez</span><span>Próx. #R-2041 (12 dic)</span></span>
+              </a>
+              <a href="#hab-206" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-oval llavero-oval--familiar"><span class="llavero-ojete"></span><span class="llavero-num">206</span><span class="llavero-tipo">Fam</span></span><span class="llavero-etiqueta-laton">Llega hoy</span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Becker</span><span class="llavero-meta">4–5 pers. · 15:00</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>206 · Familiar</strong><span>Hans Becker</span><span>Llega hoy 15:00</span></span>
+              </a>
+              <a href="#hab-207" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">207</span><span class="punto punto--familiar"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Solano</span><span class="llavero-meta">4–5 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>207 · Familiar</strong><span>Ricardo Solano</span><span>Sale 7 dic</span></span>
+              </a>
+              <a href="#hab-208" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-oval llavero-oval--suite"><span class="llavero-ojete"></span><span class="llavero-num">208</span><span class="llavero-tipo">Sui</span></span><span class="llavero-etiqueta-laton">Llega hoy</span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Durand</span><span class="llavero-meta">2 pers. · 14:30</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>208 · Suite</strong><span>Camille Durand</span><span>Llega hoy 14:30</span></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="piso-fila">
+            <div class="piso-cabecera">
+              <strong>Piso 3 · Dobles (301–304), Familiares (305–306) y Suites (307–308)</strong>
+              <span>8 habitaciones</span>
+            </div>
+            <div class="ganchos-grid">
+              <a href="#hab-301" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-oval llavero-oval--doble"><span class="llavero-ojete"></span><span class="llavero-num">301</span><span class="llavero-tipo">Dob</span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">2–3 pers.</span><span class="llavero-meta llavero-meta--libre">Libre · $ 240.000</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>301 · Doble</strong><span>2–3 personas · $ 240.000</span><span>Disponible hoy</span></span>
+              </a>
+              <a href="#hab-302" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">302</span><span class="punto punto--doble"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Uribe</span><span class="llavero-meta">2–3 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>302 · Doble</strong><span>Gabriel Uribe</span><span>Sale 6 dic</span></span>
+              </a>
+              <a href="#hab-303" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">303</span><span class="punto punto--doble"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Pérez</span><span class="llavero-meta">2–3 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>303 · Doble</strong><span>Diana Carolina Pérez</span><span>Sale 8 dic</span></span>
+              </a>
+              <a href="#hab-304" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno llavero-contorno--sale llavero-contorno--alerta"><span class="llavero-ojete"></span><span class="llavero-num">304</span><span class="punto punto--doble"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Iguarán</span><span class="llavero-meta llavero-meta--sale num">Saldo $ 186.000</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>304 · Doble</strong><span>Kevin Andrés Iguarán</span><span>Sale hoy · Saldo $ 186.000</span></span>
+              </a>
+              <a href="#hab-305" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno llavero-contorno--sale"><span class="llavero-ojete"></span><span class="llavero-num">305</span><span class="punto punto--familiar"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Castaño</span><span class="llavero-meta llavero-meta--sale">Sale 12:00</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>305 · Familiar</strong><span>Fernando Castaño</span><span>Sale hoy 12:00</span></span>
+              </a>
+              <a href="#hab-306" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-fuera"><span class="llavero-ojete"></span><span class="llavero-num">306</span><span class="llavero-tipo">Mant.</span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">4–5 pers.</span><span class="llavero-meta">Fuera de servicio</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>306 · Familiar</strong><span>Fuera de servicio</span><span>Cambio de compresor A/C</span></span>
+              </a>
+              <a href="#hab-307" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">307</span><span class="punto punto--suite"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Ruiz</span><span class="llavero-meta">2 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>307 · Suite</strong><span>Beatriz Elena Ruiz</span><span>Sale 7 dic</span></span>
+              </a>
+              <a href="#hab-308" class="gancho-slot">
+                <span class="gancho-aro" aria-hidden="true"></span>
+                <span class="llavero-colgante"><span class="llavero-contorno"><span class="llavero-ojete"></span><span class="llavero-num">308</span><span class="punto punto--suite"></span></span></span>
+                <span class="llavero-pie"><span class="llavero-huesped">Hoyos</span><span class="llavero-meta">2 pers. · Ocupada</span></span>
+                <span class="llavero-detalle" role="tooltip"><strong>308 · Suite</strong><span>Santiago Hoyos</span><span>Sale 10 dic</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabla completa de las 24 habitaciones -->
+      <section class="panel" style="margin-top: 16px;" aria-labelledby="titulo-detalle-habs">
+        <div class="panel-header">
+          <h2 id="titulo-detalle-habs" class="panel-title">
+            <i class="pi pi-list" aria-hidden="true"></i>
+            <span>Detalle de las 24 habitaciones</span>
+          </h2>
+        </div>
+        <div class="tabla-wrap">
+          <table class="tabla tabla--responsiva">
+            <thead>
+              <tr>
+                <th>Habitación</th>
+                <th>Piso</th>
+                <th>Tipo</th>
+                <th>Capacidad</th>
+                <th class="num">Tarifa base</th>
+                <th>Estado hoy</th>
+                <th>Huésped / Nota</th>
+                <th class="num">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="hab-101"><td data-label="Habitación"><span class="llavero-mini llavero-mini--sencilla">101</span></td><td data-label="Piso">Piso 1</td><td data-label="Tipo">Sencilla</td><td data-label="Capacidad">1–2 pers.</td><td data-label="Tarifa" class="num">$ 180.000</td><td data-label="Estado"><span class="badge badge--libre">Libre</span></td><td data-label="Huésped">Limpia y lista</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--primario">Reservar</a></td></tr>
+              <tr id="hab-102"><td data-label="Habitación"><span class="llavero-mini llavero-mini--sencilla">102</span></td><td data-label="Piso">Piso 1</td><td data-label="Tipo">Sencilla</td><td data-label="Capacidad">1–2 pers.</td><td data-label="Tarifa" class="num">$ 180.000</td><td data-label="Estado"><span class="badge badge--llega">Llega hoy</span></td><td data-label="Huésped">Mariana Pacheco Ríos · 14:00</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--primario">Check-in</a></td></tr>
+              <tr id="hab-103"><td data-label="Habitación"><span class="llavero-mini llavero-mini--sencilla">103</span></td><td data-label="Piso">Piso 1</td><td data-label="Tipo">Sencilla</td><td data-label="Capacidad">1–2 pers.</td><td data-label="Tarifa" class="num">$ 180.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Luis Felipe Brito · hasta 6 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-104"><td data-label="Habitación"><span class="llavero-mini llavero-mini--sencilla">104</span></td><td data-label="Piso">Piso 1</td><td data-label="Tipo">Sencilla</td><td data-label="Capacidad">1–2 pers.</td><td data-label="Tarifa" class="num">$ 180.000</td><td data-label="Estado"><span class="badge badge--sale">Sale hoy</span></td><td data-label="Huésped">Sofía Arregocés · sale 11:00</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Salida</a></td></tr>
+              <tr id="hab-105"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">105</span></td><td data-label="Piso">Piso 1</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Julián Ospina · hasta 7 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-106"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">106</span></td><td data-label="Piso">Piso 1</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Valeria Mendoza · hasta 8 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-107"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">107</span></td><td data-label="Piso">Piso 1</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Carlos Mario Díaz · hasta 6 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-108"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">108</span></td><td data-label="Piso">Piso 1</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Elena Morales · hasta 5 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+
+              <tr id="hab-201"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">201</span></td><td data-label="Piso">Piso 2</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Andrés Villalba · hasta 7 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-202"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">202</span></td><td data-label="Piso">Piso 2</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Natalia Quintero · hasta 6 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-203"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">203</span></td><td data-label="Piso">Piso 2</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--sale">Sale hoy</span></td><td data-label="Huésped">Óscar Pimienta · sale 11:30</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Salida</a></td></tr>
+              <tr id="hab-204"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">204</span></td><td data-label="Piso">Piso 2</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Mateo Restrepo · hasta 9 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-205"><td data-label="Habitación"><span class="llavero-mini llavero-mini--familiar">205</span></td><td data-label="Piso">Piso 2</td><td data-label="Tipo">Familiar</td><td data-label="Capacidad">4–5 pers.</td><td data-label="Tarifa" class="num">$ 320.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Laura P. Gómez · Próx. #R-2041</td><td data-label="Acción" class="num"><a href="reservas.html#detalle-reserva" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-206"><td data-label="Habitación"><span class="llavero-mini llavero-mini--familiar">206</span></td><td data-label="Piso">Piso 2</td><td data-label="Tipo">Familiar</td><td data-label="Capacidad">4–5 pers.</td><td data-label="Tarifa" class="num">$ 320.000</td><td data-label="Estado"><span class="badge badge--llega">Llega hoy</span></td><td data-label="Huésped">Hans Becker · 15:00</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--primario">Check-in</a></td></tr>
+              <tr id="hab-207"><td data-label="Habitación"><span class="llavero-mini llavero-mini--familiar">207</span></td><td data-label="Piso">Piso 2</td><td data-label="Tipo">Familiar</td><td data-label="Capacidad">4–5 pers.</td><td data-label="Tarifa" class="num">$ 320.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Ricardo Solano · hasta 7 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-208"><td data-label="Habitación"><span class="llavero-mini llavero-mini--suite">208</span></td><td data-label="Piso">Piso 2</td><td data-label="Tipo">Suite</td><td data-label="Capacidad">2 pers.</td><td data-label="Tarifa" class="num">$ 450.000</td><td data-label="Estado"><span class="badge badge--llega">Llega hoy</span></td><td data-label="Huésped">Camille Durand · 14:30</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--primario">Check-in</a></td></tr>
+
+              <tr id="hab-301"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">301</span></td><td data-label="Piso">Piso 3</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--libre">Libre</span></td><td data-label="Huésped">Limpia y lista</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--primario">Reservar</a></td></tr>
+              <tr id="hab-302"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">302</span></td><td data-label="Piso">Piso 3</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Gabriel Uribe · hasta 6 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-303"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">303</span></td><td data-label="Piso">Piso 3</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Diana Carolina Pérez · hasta 8 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-304" class="fila--resaltada"><td data-label="Habitación"><span class="llavero-mini llavero-mini--doble">304</span></td><td data-label="Piso">Piso 3</td><td data-label="Tipo">Doble</td><td data-label="Capacidad">2–3 pers.</td><td data-label="Tarifa" class="num">$ 240.000</td><td data-label="Estado"><span class="badge badge--sale">Sale hoy</span></td><td data-label="Huésped">Kevin A. Iguarán · Saldo $ 186.000</td><td data-label="Acción" class="num"><a href="facturacion.html#registrar-pago" class="btn btn--sm btn--alerta">Cobrar</a></td></tr>
+              <tr id="hab-305"><td data-label="Habitación"><span class="llavero-mini llavero-mini--familiar">305</span></td><td data-label="Piso">Piso 3</td><td data-label="Tipo">Familiar</td><td data-label="Capacidad">4–5 pers.</td><td data-label="Tarifa" class="num">$ 320.000</td><td data-label="Estado"><span class="badge badge--sale">Sale hoy</span></td><td data-label="Huésped">Fernando Castaño · sale 12:00</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Salida</a></td></tr>
+              <tr id="hab-306"><td data-label="Habitación"><span class="llavero-mini llavero-mini--fuera">306</span></td><td data-label="Piso">Piso 3</td><td data-label="Tipo">Familiar</td><td data-label="Capacidad">4–5 pers.</td><td data-label="Tarifa" class="num">$ 320.000</td><td data-label="Estado"><span class="badge badge--fuera">Fuera de servicio</span></td><td data-label="Huésped">Cambio de compresor A/C (hasta 6 dic)</td><td data-label="Acción" class="num"><button type="button" class="btn btn--sm btn--secundario" disabled>En mant.</button></td></tr>
+              <tr id="hab-307"><td data-label="Habitación"><span class="llavero-mini llavero-mini--suite">307</span></td><td data-label="Piso">Piso 3</td><td data-label="Tipo">Suite</td><td data-label="Capacidad">2 pers.</td><td data-label="Tarifa" class="num">$ 450.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Beatriz Elena Ruiz · hasta 7 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+              <tr id="hab-308"><td data-label="Habitación"><span class="llavero-mini llavero-mini--suite">308</span></td><td data-label="Piso">Piso 3</td><td data-label="Tipo">Suite</td><td data-label="Capacidad">2 pers.</td><td data-label="Tarifa" class="num">$ 450.000</td><td data-label="Estado"><span class="badge badge--ocupada">Ocupada</span></td><td data-label="Huésped">Santiago Hoyos · hasta 10 dic</td><td data-label="Acción" class="num"><a href="reservas.html" class="btn btn--sm btn--secundario">Ver</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Catálogo de tipos y temporadas -->
+      <section id="catalogo" class="panel" style="margin-top: 16px;" aria-labelledby="titulo-catalogo">
+        <div class="panel-header">
+          <h2 id="titulo-catalogo" class="panel-title">
+            <i class="pi pi-tags" aria-hidden="true"></i>
+            <span>Catálogo de tipos y tarifas por temporada</span>
+          </h2>
+          <span class="badge badge--llega">Temporada alta inicia 15 dic</span>
+        </div>
+        <div class="tabla-wrap">
+          <table class="tabla tabla--responsiva">
+            <thead>
+              <tr>
+                <th>Esmalte y tipo</th>
+                <th>Habitaciones</th>
+                <th>Capacidad</th>
+                <th class="num">Temporada media (1 nov – 14 dic)</th>
+                <th class="num">Temporada alta (15 dic – 15 ene)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Tipo"><span class="leyenda-item"><span class="punto punto--sencilla"></span><strong>Sencilla</strong></span></td>
+                <td data-label="Habitaciones">101–104 (4)</td>
+                <td data-label="Capacidad">1–2 personas</td>
+                <td data-label="Temp. media" class="num">$ 180.000</td>
+                <td data-label="Temp. alta" class="num">$ 234.000</td>
+              </tr>
+              <tr>
+                <td data-label="Tipo"><span class="leyenda-item"><span class="punto punto--doble"></span><strong>Doble</strong></span></td>
+                <td data-label="Habitaciones">105–108, 201–204, 301–304 (12)</td>
+                <td data-label="Capacidad">2–3 personas</td>
+                <td data-label="Temp. media" class="num">$ 240.000</td>
+                <td data-label="Temp. alta" class="num">$ 312.000</td>
+              </tr>
+              <tr>
+                <td data-label="Tipo"><span class="leyenda-item"><span class="punto punto--familiar"></span><strong>Familiar</strong></span></td>
+                <td data-label="Habitaciones">205–207, 305–306 (5)</td>
+                <td data-label="Capacidad">4–5 personas</td>
+                <td data-label="Temp. media" class="num">$ 320.000</td>
+                <td data-label="Temp. alta" class="num">$ 416.000</td>
+              </tr>
+              <tr>
+                <td data-label="Tipo"><span class="leyenda-item"><span class="punto punto--suite"></span><strong>Suite</strong></span></td>
+                <td data-label="Habitaciones">208, 307–308 (3)</td>
+                <td data-label="Capacidad">2 personas</td>
+                <td data-label="Temp. media" class="num">$ 450.000</td>
+                <td data-label="Temp. alta" class="num">$ 585.000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

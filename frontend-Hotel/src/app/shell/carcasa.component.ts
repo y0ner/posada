@@ -115,13 +115,36 @@ export class CarcasaComponent implements OnInit {
 
   protected readonly hotelActivoCiudad = computed(() => this.hotelActivo()?.city ?? '');
 
-  protected readonly elementosMenuUsuario = computed<MenuItem[]>(() => [
-    {
+  protected readonly elementosMenuUsuario = computed<MenuItem[]>(() => {
+    const items: MenuItem[] = [];
+
+    if (this.esAdmin() && this.hoteles().length > 0) {
+      const activoId = this.hotelActivoId();
+      items.push(
+        {
+          label: 'Hotel activo',
+          items: this.hoteles().map((hotel) => ({
+            label: hotel.name,
+            icon: hotel.id === activoId ? 'pi pi-check' : 'pi pi-building',
+            command: () => {
+              if (hotel.id !== undefined) {
+                this.cambiarHotel(hotel.id);
+              }
+            }
+          }))
+        },
+        { separator: true }
+      );
+    }
+
+    items.push({
       label: 'Cerrar sesión',
       icon: 'pi pi-sign-out',
       command: () => this.cerrarSesion()
-    }
-  ]);
+    });
+
+    return items;
+  });
 
   ngOnInit(): void {
     this.hotelService

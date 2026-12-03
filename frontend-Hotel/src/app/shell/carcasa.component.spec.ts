@@ -160,4 +160,30 @@ describe('CarcasaComponent', () => {
     expect(confirmSpy).toHaveBeenCalled();
     expect(reiniciarSpy).toHaveBeenCalledTimes(1);
   });
+
+  it('incluye el menú inferior en el DOM con las 5 entradas principales', () => {
+    const fixture = configurar({ roles: ['admin'], esDemo: false });
+    const host = fixture.nativeElement as HTMLElement;
+    const menuInferior = host.querySelector('nav.nav-inferior');
+
+    expect(menuInferior).not.toBeNull();
+
+    const enlaces = Array.from(menuInferior?.querySelectorAll('.nav-inferior-item') ?? []).map(
+      (el) => ({
+        etiqueta: el.textContent?.trim(),
+        ruta: el.getAttribute('href')
+      })
+    );
+
+    expect(enlaces).toEqual([
+      { etiqueta: 'Hoy', ruta: '/hoy' },
+      { etiqueta: 'Reservas', ruta: '/reservas' },
+      { etiqueta: 'Habitaciones', ruta: '/habitaciones' },
+      { etiqueta: 'Huéspedes', ruta: '/huespedes' },
+      { etiqueta: 'Facturación', ruta: '/facturacion' }
+    ]);
+    expect(host.querySelector('.topbar-nueva-reserva')?.getAttribute('aria-label')).toBe(
+      'Nueva reserva'
+    );
+  });
 });

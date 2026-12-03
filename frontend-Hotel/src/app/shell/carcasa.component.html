@@ -22,8 +22,11 @@
                 <option [ngValue]="hotel.id">{{ hotel.name }}</option>
               }
             </select>
+            <strong class="topbar-hotel-nombre topbar-hotel-nombre--movil">
+              {{ hotelActivoNombre() }}
+            </strong>
           } @else {
-            <strong>{{ hotelActivoNombre() }}</strong>
+            <strong class="topbar-hotel-nombre">{{ hotelActivoNombre() }}</strong>
           }
           @if (hotelActivoCiudad()) {
             <span>{{ hotelActivoCiudad() }}</span>
@@ -37,7 +40,11 @@
           <span>{{ hoy | fechaLarga }}</span>
         </span>
 
-        <a routerLink="/reservas/nueva" class="btn btn--primario">
+        <a
+          routerLink="/reservas/nueva"
+          class="btn btn--primario topbar-nueva-reserva"
+          aria-label="Nueva reserva"
+        >
           <i class="pi pi-plus" aria-hidden="true"></i>
           <span>Nueva reserva</span>
         </a>
@@ -122,6 +129,21 @@
     </footer>
   </main>
 </div>
+
+<nav class="nav-inferior" aria-label="Navegación móvil">
+  @for (enlace of enlacesPrincipales; track enlace.ruta) {
+    <a
+      [routerLink]="enlace.ruta"
+      routerLinkActive="nav-inferior-item--activo"
+      #rlaMovil="routerLinkActive"
+      [attr.aria-current]="rlaMovil.isActive ? 'page' : null"
+      class="nav-inferior-item"
+    >
+      <i [class]="'pi ' + enlace.icono" aria-hidden="true"></i>
+      <span>{{ enlace.etiqueta }}</span>
+    </a>
+  }
+</nav>
 
 <p-menu #menuUsuario [model]="elementosMenuUsuario()" [popup]="true" appendTo="body">
   <ng-template #start>

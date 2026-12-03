@@ -1,0 +1,78 @@
+.huesped-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.huesped-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.huesped-form-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--borde);
+}
+
+.estado-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--estado-sale);
+  border-radius: var(--radio-control);
+  background: var(--superficie-error);
+}
+
+.esqueleto-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.esqueleto-campo {
+  display: block;
+  height: 36px;
+  border-radius: var(--radio-control);
+  background: var(--borde);
+  animation: pulso-esqueleto 1.2s ease-in-out infinite;
+}
+
+@keyframes pulso-esqueleto {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (max-width: 720px) {
+  .huesped-form-grid,
+  .esqueleto-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .huesped-form .input,
+  .huesped-form .btn,
+  .form-acciones-top .btn {
+    min-height: 44px;
+  }
+
+  .huesped-form-pie,
+  .huesped-form-pie .toolbar-grupo,
+  .huesped-form-pie .btn {
+    width: 100%;
+  }
+}

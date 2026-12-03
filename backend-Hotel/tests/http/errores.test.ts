@@ -44,10 +44,7 @@ describe("HTTP Manejo de errores", () => {
     expect(res.text).not.toContain("stack");
   });
 
-  // BUG en src/middleware/errores.ts: express.json({ limit: "100kb" }) lanza un error
-  // con type="entity.too.large" y status=413 que no se maneja antes del fallback 500.
-  // Respuesta real observada: status=500, body={"error":"Error interno del servidor"}.
-  it.skip("BUG: cuerpo > 100kb devuelve 500 en lugar de 413", async () => {
+  it("responde 413 con { error } cuando el cuerpo supera 100kb", async () => {
     const { accessToken } = await crearAdminInicial();
     const relleno = "a".repeat(120 * 1024);
 
@@ -63,7 +60,10 @@ describe("HTTP Manejo de errores", () => {
       });
 
     expect(res.status).toBe(413);
-    expect(res.body.error).toEqual(expect.any(String));
+    expect(res.headers["content-type"]).toMatch(/application\/json/);
+    expect(res.body).toEqual({
+      error: "El cuerpo de la petición es demasiado grande",
+    });
     expect(res.text).not.toContain("stack");
   });
 

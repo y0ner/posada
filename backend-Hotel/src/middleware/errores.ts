@@ -3,13 +3,17 @@ import { UniqueConstraintError, ValidationError } from "sequelize";
 import { env } from "../config/env";
 import { HttpError } from "../http/errores";
 
-function isMalformedJsonError(value: unknown): boolean {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    "type" in value &&
-    (value as { type?: unknown }).type === "entity.parse.failed"
-  );
+const BODY_PARSER_ERRORS = new Map<string, { status: number; error: string }>([
+  ["entity.parse.failed", { status: 400, error: "JSON inválido" }],
+  ["entity.too.large", { status: 413, error: "El cuerpo de la petición es demasiado grande" }],
+]);
+
+function getBodyParserError(value: unknown): { status: number; error: string } | undefined {
+  if (typeof value !== "object" || value === null || !("type" in value)) {
+    return undefined;
+  }
+  const type = (value as { type?: unknown }).type;
+  return typeof type === "string" ? BODY_PARSER_ERRORS.get(type) : undefined;
 }
 
 function extractSequelizeFields(validationError: ValidationError): Record<string, string> {
@@ -60,8 +64,9 @@ export function manejadorDeErrores(
     return;
   }
 
-  if (isMalformedJsonError(err)) {
-    res.status(400).json({ error: "JSON inválido" });
+  const bodyParserError = getBodyParserError(err);
+  if (bodyParserError) {
+    res.status(bodyParserError.status).json({ error: bodyParserError.error });
     return;
   }
 

@@ -18,6 +18,7 @@ el código o se cambia este documento en el mismo PR, nunca en silencio.
   (`fields` solo en validación). Códigos: `400` validación, `401` sin sesión o token
   inválido/vencido, `403` sin permiso, `404` no existe (o es de otro hotel), `409`
   regla de negocio, `429` demasiados intentos, `500` genérico **sin detalles internos**.
+- Cuerpos JSON de más de 100 kB → `413`.
 - Autenticación: `Authorization: Bearer <accessToken>` en todo salvo `POST /api/auth/login`,
   `POST /api/auth/refresh` y `GET /api/health`.
 - Hotel activo (`src/http/sesion.ts`): los recursos con `hotel_id` se filtran por el

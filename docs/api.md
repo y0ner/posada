@@ -139,3 +139,63 @@ ser el de llegada de otra). La habitación debe estar `ACTIVE`.
 - `POST /api/payments` `{ reservation_id, amount (>0), method: 'CASH'|'CARD'|'TRANSFER', reference?, payment_date? }`
   → `201`. `409` si `amount > balance` o si la reserva está `CANCELLED`.
 - `POST /api/payments/:id/void` → anula (`status = 'CANCELLED'`); el saldo vuelve a subir.
+
+
+## Tablero (Hoy)
+
+- `GET /api/dashboard?date=YYYY-MM-DD[&hotel_id]` (por defecto, hoy en la zona del servidor) →
+  ```json
+  {
+    "date": "2026-12-04",
+    "rooms_total": 24, "occupied": 18, "out_of_service": 1, "occupancy_rate": 0.75,
+    "arrivals":   [ <reserva resumida> ],
+    "departures": [ <reserva resumida> ],
+    "in_house":   [ <reserva resumida> ],
+    "revenue": { "month": 18640000, "previous_month": 61230000,
+                 "by_method": { "CASH": 0, "CARD": 0, "TRANSFER": 0 } },
+    "upcoming": [ { "date": "2026-12-05", "arrivals": 3, "departures": 2 } ],
+    "alerts": [ { "type": "DEPARTURE_WITH_BALANCE", "reservation_id": 1, "room_number": "304",
+                  "guest": "Nombre Apellido", "balance": 186000 } ]
+  }
+  ```
+  `<reserva resumida>` = `{ id, room: { id, number, floor, roomtype: { name } }, client: { id, first_name, last_name }, start_date, end_date, nights, number_of_guests, status, total_amount, balance, payment_status }`.
+  - Llegadas: `start_date = date` y estado `PENDING|CONFIRMED|CHECKED_IN`.
+  - Salidas: `end_date = date` y estado `CHECKED_IN|CHECKED_OUT`.
+  - En casa: `CHECKED_IN` con `start_date ≤ date < end_date`.
+  - Ocupadas: habitaciones con una reserva `CONFIRMED|CHECKED_IN` que cubre la noche `date`.
+  - Fuera de servicio: habitaciones `ACTIVE` con `available = false`.
+  - Ingresos: pagos `ACTIVE` por `payment_date` del mes de `date` y del mes anterior.
+  - `upcoming`: los 7 días siguientes.
+  Roles: `admin` y `recepcion`.
+
+## Semilla de la demo (`frontend-Hotel/src/app/demo/semilla.json`)
+
+La genera `npm run demo:export` en el backend a partir de la misma semilla ficticia
+de `npm run db:seed`. El modo demo del navegador la carga en `localStorage` y desplaza
+todas las fechas para que `reference_date` sea el día de hoy del visitante.
+
+```json
+{
+  "version": 1,
+  "reference_date": "2026-12-04",
+  "credentials": [ { "email": "admin@posada.demo", "password": "demo-admin", "role": "admin" },
+                   { "email": "recepcion@posada.demo", "password": "demo-recepcion", "role": "recepcion" } ],
+  "tables": {
+    "hotels": [], "room_types": [], "rooms": [], "seasons": [], "rates": [],
+    "services": [], "clients": [], "users": [], "reservations": [],
+    "reservation_services": [], "payments": [], "checkins": [], "checkouts": []
+  }
+}
+```
+Cada tabla guarda filas planas con los campos de los modelos (sin campos calculados,
+sin contraseñas: `users` lleva `roles: string[]`). Fechas `YYYY-MM-DD` y marcas ISO.
+
+## Base de datos y scripts del backend
+
+- El esquema se crea con migraciones (`umzug`) en `backend-Hotel/src/database/migrations/`.
+  `DB_SYNC` queda solo para pruebas; en producción se usa `npm run db:migrate`.
+- `npm run db:migrate` aplica las migraciones pendientes; `npm run db:migrate:down` revierte la última.
+- `npm run db:seed` crea los roles `admin` y `recepcion` y el administrador de
+  `ADMIN_EMAIL`/`ADMIN_PASSWORD` (obligatorios). Con `SEED_DEMO=true` añade el hotel
+  ficticio de la demo (semilla `faker` fija: siempre los mismos datos).
+- `npm run demo:export` escribe `frontend-Hotel/src/app/demo/semilla.json` con esos datos.

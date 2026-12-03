@@ -44,7 +44,7 @@ export class Delete implements OnInit {
         setTimeout(() => this.router.navigate(['/Tarifa']), 1500);
       },
       error: (error: any) => {
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.message || 'Error al eliminar el Rate' });
+        this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.error || error.error?.message || 'Error al eliminar el Rate' });
         this.loading = false;
         setTimeout(() => this.router.navigate(['/Tarifa']), 2000);
       }

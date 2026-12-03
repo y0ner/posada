@@ -32,12 +32,11 @@ export class Manage implements OnInit {
   reservationId!: number;
   reservationStatus: string = '';
   isPaid: boolean = false;
-  
+
   allServices: ServiceResponseI[] = [];
   sourceServices: ServiceResponseI[] = [];
   targetServices: ServiceResponseI[] = [];
 
-  // Mapa para rastrear los IDs de ReservationService para los servicios en la lista de destino
   private targetReservationServiceIds = new Map<number, number>();
 
   constructor(
@@ -61,104 +60,122 @@ export class Manage implements OnInit {
     forkJoin({
       reservation: this.reservationService.getById(this.reservationId),
       allServices: this.serviceService.getAll(),
-      assignedReservationServices: this.reservationServiceService.getAll()
+      assignedReservationServices: this.reservationServiceService.getServicesByReservation(
+        this.reservationId
+      )
     }).subscribe({
       next: ({ reservation, allServices, assignedReservationServices }) => {
         this.reservationStatus = reservation.status;
-        this.isPaid = reservation.status === 'PAID';
+        this.isPaid =
+          reservation.status === 'CANCELLED' ||
+          reservation.status === 'CHECKED_OUT';
 
         if (this.isPaid) {
-          this.messageService.add({ 
-            severity: 'warn', 
-            summary: 'Reserva Pagada', 
-            detail: 'No se pueden agregar o eliminar servicios a una reserva pagada.' 
+          this.messageService.add({
+            severity: 'warn',
+            summary: 'Servicios bloqueados',
+            detail: 'No se pueden agregar o eliminar servicios en una reserva cancelada o con check-out.'
           });
         }
 
         this.allServices = allServices;
-        
-        const assignedForThisReservation = assignedReservationServices.filter(
-          (rs: ReservationServiceResponseI) => rs.reservation_id === this.reservationId
-        );
 
         const assignedServiceIds = new Set<number>();
         this.targetReservationServiceIds.clear();
 
-        this.targetServices = assignedForThisReservation.map((rs: ReservationServiceResponseI) => {
-          const service = this.allServices.find(s => s.id === rs.service_id);
-          assignedServiceIds.add(rs.service_id);
-          this.targetReservationServiceIds.set(rs.service_id, rs.id!);
-          return service;
-        }).filter((s?: ServiceResponseI): s is ServiceResponseI => !!s);
+        this.targetServices = assignedReservationServices
+          .map((rs: ReservationServiceResponseI) => {
+            const service = this.allServices.find((s) => s.id === rs.service_id);
+            assignedServiceIds.add(rs.service_id);
+            this.targetReservationServiceIds.set(rs.service_id, rs.id);
+            return service;
+          })
+          .filter((s?: ServiceResponseI): s is ServiceResponseI => !!s);
 
-        this.sourceServices = this.allServices.filter(s => !assignedServiceIds.has(s.id!));
-        
+        this.sourceServices = this.allServices.filter((s) => !assignedServiceIds.has(s.id!));
+
         this.loading = false;
       },
       error: () => {
         this.loading = false;
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudieron cargar los datos' });
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'No se pudieron cargar los datos'
+        });
       }
     });
   }
 
   onMoveToTarget(event: { items: ServiceResponseI[] }): void {
     if (this.isPaid) {
-      this.messageService.add({ 
-        severity: 'error', 
-        summary: 'Operación no permitida', 
-        detail: 'No se pueden agregar servicios a una reserva pagada.' 
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Operación no permitida',
+        detail: 'No se pueden agregar servicios a esta reserva.'
       });
       return;
     }
 
-    event.items.forEach(service => {
-      const reservationService = {
-        reservation_id: this.reservationId,
-        service_id: service.id!,
-        quantity: 1, // Cantidad por defecto
-        status: 'ACTIVE' as const
-      };
-      this.reservationServiceService.create(reservationService).subscribe({
-        next: (createdRs: ReservationServiceResponseI) => {
-          this.targetReservationServiceIds.set(service.id!, createdRs.id!);
-          this.messageService.add({ severity: 'success', summary: 'Éxito', detail: `Servicio '${service.name}' añadido.` });
-        },
-        error: () => {
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: `No se pudo añadir el servicio '${service.name}'.` });
-          // Revertir el movimiento en la UI
-          this.sourceServices.push(service);
-          this.targetServices = this.targetServices.filter(s => s.id !== service.id);
-        }
-      });
+    event.items.forEach((service) => {
+      this.reservationServiceService
+        .addServiceToReservation(this.reservationId, service.id!, 1)
+        .subscribe({
+          next: (createdRs) => {
+            this.targetReservationServiceIds.set(service.id!, createdRs.id);
+            this.messageService.add({
+              severity: 'success',
+              summary: 'Éxito',
+              detail: `Servicio '${service.name}' añadido.`
+            });
+          },
+          error: (err) => {
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: err.error?.error || `No se pudo añadir el servicio '${service.name}'.`
+            });
+            this.sourceServices.push(service);
+            this.targetServices = this.targetServices.filter((s) => s.id !== service.id);
+          }
+        });
     });
   }
 
   onMoveToSource(event: { items: ServiceResponseI[] }): void {
     if (this.isPaid) {
-      this.messageService.add({ 
-        severity: 'error', 
-        summary: 'Operación no permitida', 
-        detail: 'No se pueden eliminar servicios de una reserva pagada.' 
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Operación no permitida',
+        detail: 'No se pueden eliminar servicios de esta reserva.'
       });
       return;
     }
 
-    event.items.forEach(service => {
+    event.items.forEach((service) => {
       const reservationServiceId = this.targetReservationServiceIds.get(service.id!);
       if (reservationServiceId) {
-        this.reservationServiceService.delete(reservationServiceId).subscribe({
-          next: () => {
-            this.targetReservationServiceIds.delete(service.id!);
-            this.messageService.add({ severity: 'success', summary: 'Éxito', detail: `Servicio '${service.name}' eliminado.` });
-          },
-          error: () => {
-            this.messageService.add({ severity: 'error', summary: 'Error', detail: `No se pudo eliminar el servicio '${service.name}'.` });
-            // Revertir el movimiento en la UI
-            this.targetServices.push(service);
-            this.sourceServices = this.sourceServices.filter(s => s.id !== service.id);
-          }
-        });
+        this.reservationServiceService
+          .removeServiceFromReservation(this.reservationId, reservationServiceId)
+          .subscribe({
+            next: () => {
+              this.targetReservationServiceIds.delete(service.id!);
+              this.messageService.add({
+                severity: 'success',
+                summary: 'Éxito',
+                detail: `Servicio '${service.name}' eliminado.`
+              });
+            },
+            error: (err) => {
+              this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: err.error?.error || `No se pudo eliminar el servicio '${service.name}'.`
+              });
+              this.targetServices.push(service);
+              this.sourceServices = this.sourceServices.filter((s) => s.id !== service.id);
+            }
+          });
       }
     });
   }

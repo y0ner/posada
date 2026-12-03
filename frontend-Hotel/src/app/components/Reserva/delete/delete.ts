@@ -38,13 +38,13 @@ export class Delete implements OnInit {
   }
 
   private deleteEntity(): void {
-    this.reservationService.delete(this.entityId).subscribe({
+    this.reservationService.cancel(this.entityId).subscribe({
       next: () => {
-        this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Reservation eliminado correctamente' });
+        this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Reserva cancelada correctamente' });
         setTimeout(() => this.router.navigate(['/Reserva']), 1500);
       },
       error: (error: any) => {
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.message || 'Error al eliminar el Reservation' });
+        this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.error || error.error?.message || 'Error al cancelar la reserva' });
         this.loading = false;
         setTimeout(() => this.router.navigate(['/Reserva']), 2000);
       }

@@ -6,9 +6,8 @@ export interface HotelI {
   country: string;
   phone: string;
   stars: number;
-  status: "ACTIVE" | "INACTIVE";
+  status?: 'ACTIVE' | 'INACTIVE';
 }
-
 
 export interface HotelResponseI {
   id?: number;
@@ -18,5 +17,5 @@ export interface HotelResponseI {
   country: string;
   phone: string;
   stars: number;
-
+  status: 'ACTIVE' | 'INACTIVE';
 }

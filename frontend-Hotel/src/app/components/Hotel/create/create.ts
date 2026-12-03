@@ -46,7 +46,10 @@ export class Create {
   submit(): void {
     if (this.form.valid) {
       this.loading = true;
-      const formData = this.form.value;
+      const formData = {
+        ...this.form.value,
+        stars: Number(this.form.value.stars)
+      };
 
       this.HotelService.create(formData).subscribe({
         next: (response) => {
@@ -58,11 +61,10 @@ export class Create {
           this.router.navigate(['/Hotel']);
         },
         error: (error) => {
-          console.error('Error creating Hotel:', error);
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: error.error?.message || 'Error al crear el Hotel'
+            detail: error.error?.error || error.error?.message || 'Error al crear el Hotel'
           });
           this.loading = false;
         }

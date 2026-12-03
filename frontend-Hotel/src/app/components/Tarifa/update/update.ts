@@ -124,8 +124,8 @@ export class Update implements OnInit {
           this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Tarifa actualizada correctamente' });
           setTimeout(() => this.router.navigate(['/Tarifa']), 1000);
         },
-        error: (any) => {
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Error al actualizar la tarifa' });
+        error: (error: any) => {
+          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.error || error.error?.message || 'Error al actualizar la tarifa' });
           this.loading = false;
         }
       });

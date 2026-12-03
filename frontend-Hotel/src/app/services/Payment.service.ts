@@ -1,104 +1,69 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, BehaviorSubject, tap, catchError, throwError } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { formatDateOnly } from '../core/utils/fecha';
 import { PaymentI, PaymentResponseI } from '../models/Payment';
-import { AuthService } from './auth.service';
+import { HotelContextService } from './hotel-context.service';
 
-// Interfaz para la respuesta del backend (espera un objeto con una propiedad que es el array)
-interface PaymentApiResponse {
-  payments: PaymentResponseI[];
+export interface PaymentFilterI {
+  hotel_id?: number;
+  reservation_id?: number;
+  from?: string | Date;
+  to?: string | Date;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class PaymentService {
-  private baseUrl = 'http://localhost:4000/api/Payments';
+  private readonly baseUrl = `${environment.apiUrl}/payments`;
   private PaymentSubject = new BehaviorSubject<PaymentResponseI[]>([]);
   public Payment$ = this.PaymentSubject.asObservable();
 
   constructor(
     private http: HttpClient,
-    private authService: AuthService
+    private hotelContextService: HotelContextService
   ) {}
 
-  private getHeaders(): HttpHeaders {
-    let headers = new HttpHeaders();
-    const token = this.authService.getToken();
-    if (token) {
-      headers = headers.set('Authorization', `Bearer ${token}`);
+  getAll(filters?: PaymentFilterI): Observable<PaymentResponseI[]> {
+    let params = this.hotelContextService.appendHotelParam(new HttpParams(), filters?.hotel_id);
+    if (filters?.reservation_id !== undefined) {
+      params = params.set('reservation_id', filters.reservation_id.toString());
     }
-    return headers;
-  }
+    if (filters?.from) {
+      params = params.set('from', formatDateOnly(filters.from));
+    }
+    if (filters?.to) {
+      params = params.set('to', formatDateOnly(filters.to));
+    }
 
-  getAll(): Observable<PaymentResponseI[]> {
-    return this.http.get<PaymentResponseI[]>(this.baseUrl, { headers: this.getHeaders() })
-      .pipe( 
-        tap(Payment => {
-          this.PaymentSubject.next(Payment);
-        }),
-        catchError(error => {
-          console.error('Error fetching Payment:', error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.get<PaymentResponseI[]>(this.baseUrl, { params }).pipe(
+      tap((payments) => this.PaymentSubject.next(payments))
+    );
   }
 
   getById(id: number): Observable<PaymentResponseI> {
-    return this.http.get<PaymentResponseI>(`${this.baseUrl}/${id}`, { headers: this.getHeaders() })
-      .pipe(
-        catchError(error => {
-          console.error(`Error fetching Payment with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.get<PaymentResponseI>(`${this.baseUrl}/${id}`);
   }
 
   create(data: PaymentI): Observable<PaymentResponseI> {
-    return this.http.post<PaymentResponseI>(this.baseUrl, data, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error('Error creating Payment:', error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.post<PaymentResponseI>(this.baseUrl, data).pipe(
+      tap(() => this.refresh())
+    );
   }
 
-  update(id: number, data: Partial<PaymentI>): Observable<PaymentResponseI> {
-    return this.http.patch<PaymentResponseI>(`${this.baseUrl}/${id}`, data, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error(`Error updating Payment with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
-  }
-
-  // Cancelar un pago (borrado lógico)
-  cancelPayment(id: number): Observable<any> {
-    return this.http.patch<any>(`${this.baseUrl}/${id}/cancel`, {}, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error(`Error cancelling Payment with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
-  }
-
-  // Nota: delete() no está permitido en pagos. Usar cancelPayment() en su lugar
-  delete(id: number): Observable<void> {
-    return throwError(() => new Error('No se permite eliminar pagos. Use cancelPayment() para anular.'));
+  void(id: number): Observable<PaymentResponseI> {
+    return this.http.post<PaymentResponseI>(`${this.baseUrl}/${id}/void`, {}).pipe(
+      tap(() => this.refresh())
+    );
   }
 
   refresh(): void {
-    this.getAll().subscribe();
+    this.getAll().subscribe({ error: () => {} });
   }
 
-  updateLocalData(Payment: PaymentResponseI[]): void {
-    this.PaymentSubject.next(Payment);
+  updateLocalData(payments: PaymentResponseI[]): void {
+    this.PaymentSubject.next(payments);
   }
 }

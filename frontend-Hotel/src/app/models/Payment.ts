@@ -1,21 +1,21 @@
+export type PaymentMethod = 'CASH' | 'CARD' | 'TRANSFER';
+
 export interface PaymentI {
   id?: number;
-  amount: number;
-  method: string;
-  currency: string;
-  payment_date: Date;
-  reference: string;
   reservation_id: number;
-  status?: "ACTIVE" | "CANCELLED";
+  amount: number;
+  method: PaymentMethod;
+  reference?: string;
+  payment_date?: string | Date;
 }
 
 export interface PaymentResponseI {
-  id?: number;
-  amount: number;
-  method: string;
-  currency: string;
-  payment_date: Date;
-  reference: string;
+  id: number;
   reservation_id: number;
-  status?: "ACTIVE" | "CANCELLED";
+  amount: number;
+  method: PaymentMethod;
+  currency?: string;
+  payment_date: string | Date;
+  reference?: string | null;
+  status: 'ACTIVE' | 'CANCELLED';
 }

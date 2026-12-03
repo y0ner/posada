@@ -77,7 +77,7 @@ export class Update implements OnInit {
           setTimeout(() => this.router.navigate(['/Cliente']), 1000);
         },
         error: (error: any) => {
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.message || 'Error al actualizar el cliente' });
+          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.error || error.error?.message || 'Error al actualizar el cliente' });
           this.loading = false;
         }
       });

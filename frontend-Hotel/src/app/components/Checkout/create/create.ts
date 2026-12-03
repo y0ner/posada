@@ -5,7 +5,6 @@ import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { ToastModule } from 'primeng/toast';
-import { CheckOutService } from '../../../services/Checkout.service';
 import { ReservationService } from '../../../services/Reservation.service';
 import { ReservationResponseI } from '../../../models/Reservation';
 import { TextareaModule } from 'primeng/textarea';
@@ -34,7 +33,6 @@ export class Create implements OnInit {
   observation: string = '';
 
   constructor(
-    private checkoutService: CheckOutService,
     private reservationService: ReservationService,
     private route: ActivatedRoute,
     private router: Router,
@@ -57,7 +55,11 @@ export class Create implements OnInit {
       },
       error: () => {
         this.loading = false;
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudo cargar la reserva' });
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'No se pudo cargar la reserva'
+        });
       }
     });
   }
@@ -66,22 +68,29 @@ export class Create implements OnInit {
     if (!this.reservationId) return;
 
     this.loading = true;
-    const checkoutData = {
-      reservation_id: this.reservationId,
-      time: new Date(),
-      observation: this.observation
-    };
-
-    this.checkoutService.create(checkoutData).subscribe({
-      next: () => {
-        this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Check-out realizado correctamente' });
-        setTimeout(() => this.router.navigate(['/Reserva']), 1500);
-      },
-      error: (err) => {
-        this.loading = false;
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudo realizar el check-out' });
-      }
-    });
+    this.reservationService
+      .checkOut(this.reservationId, {
+        time: new Date().toISOString(),
+        observation: this.observation
+      })
+      .subscribe({
+        next: () => {
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Éxito',
+            detail: 'Check-out realizado correctamente'
+          });
+          setTimeout(() => this.router.navigate(['/Reserva']), 1500);
+        },
+        error: (err) => {
+          this.loading = false;
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: err.error?.error || 'No se pudo realizar el check-out'
+          });
+        }
+      });
   }
 
   cancel(): void {

@@ -9,6 +9,7 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { CardModule } from 'primeng/card';
+import { parseDateOnly } from '../../../core/utils/fecha';
 import { SeasonService } from '../../../services/Season.service';
 import { SeasonResponseI } from '../../../models/Season';
 
@@ -66,19 +67,16 @@ export class Update implements OnInit {
     this.loading = true;
     this.seasonService.getById(this.entityId).subscribe({
       next: (data: SeasonResponseI) => {
-        console.log('Datos cargados:', data);
         // PrimeNG datepicker expects Date objects
         const seasonData = {
             ...data,
-            start_date: new Date(data.start_date),
-            end_date: new Date(data.end_date)
+            start_date: parseDateOnly(data.start_date),
+            end_date: parseDateOnly(data.end_date)
         };
-        console.log('Datos formateados:', seasonData);
         this.form.patchValue(seasonData);
         this.loading = false;
       },
-      error: (error: any) => {
-        console.error('Error loading season:', error);
+      error: () => {
         this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudieron cargar los datos de la temporada' });
         this.loading = false;
       }
@@ -96,7 +94,7 @@ export class Update implements OnInit {
           setTimeout(() => this.router.navigate(['/Temporada']), 1000);
         },
         error: (error: any) => {
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.message || 'Error al actualizar la temporada' });
+          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.error || error.error?.message || 'Error al actualizar la temporada' });
           this.loading = false;
         }
       });

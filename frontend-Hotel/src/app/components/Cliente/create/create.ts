@@ -70,11 +70,10 @@ export class Create {
           this.router.navigate(['/Cliente']);
         },
         error: (error) => {
-          console.error('Error creating Client:', error);
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: error.error?.message || 'Error al crear el Cliente'
+            detail: error.error?.error || error.error?.message || 'Error al crear el Cliente'
           });
           this.loading = false;
         }

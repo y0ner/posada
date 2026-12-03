@@ -16,7 +16,6 @@ import { ClienteService } from '../../../services/Client.service';
 import { ClientResponseI } from '../../../models/Client';
 import { RoomService } from '../../../services/Room.service';
 import { RoomResponseI } from '../../../models/Room';
-import { CheckInService } from '../../../services/Checkin.service';
 import { ReservationServiceModal } from '../../ReservationService/modal/modal';
 
 @Component({
@@ -41,14 +40,12 @@ export class Getall implements OnInit, OnDestroy {
   clients: ClientResponseI[] = [];
   rooms: RoomResponseI[] = [];
   loading: boolean = false;
-  checkinMap: Map<number, boolean> = new Map(); // Map para almacenar si existe checkin por reservation_id
   private subscription = new Subscription();
 
   constructor(
     private reservationService: ReservationService,
     private clienteService: ClienteService,
     private roomService: RoomService,
-    private checkInService: CheckInService,
     private confirmationService: ConfirmationService,
     private messageService: MessageService,
     private dialogService: DialogService
@@ -68,22 +65,15 @@ export class Getall implements OnInit, OnDestroy {
       forkJoin({
         reservations: this.reservationService.getAll(),
         clients: this.clienteService.getAll(),
-        rooms: this.roomService.getAll(),
-        checkins: this.checkInService.getAll()
+        rooms: this.roomService.getAll()
       }).subscribe({
         next: (data) => {
           this.reservations = data.reservations;
           this.clients = data.clients;
           this.rooms = data.rooms;
-          
-          // Construir mapa de checkins por reservation_id
-          data.checkins.forEach((checkin: any) => {
-            this.checkinMap.set(checkin.reservation_id, true);
-          });
-          
           this.loading = false;
         },
-        error: (error) => {
+        error: () => {
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
@@ -99,11 +89,11 @@ export class Getall implements OnInit, OnDestroy {
     this.loading = true;
     this.subscription.add(
       this.reservationService.getAll().subscribe({
-        next: (data: any) => {
+        next: (data) => {
           this.reservations = data;
           this.loading = false;
         },
-        error: (error: any) => {
+        error: () => {
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
@@ -116,17 +106,17 @@ export class Getall implements OnInit, OnDestroy {
   }
 
   getClientName(clientId: number): string {
-    const client = this.clients.find(c => c.id === clientId);
+    const client = this.clients.find((c) => c.id === clientId);
     return client ? `${client.first_name} ${client.last_name}` : 'Desconocido';
   }
 
   getRoomNumber(roomId: number): string {
-    const room = this.rooms.find(r => r.id === roomId);
+    const room = this.rooms.find((r) => r.id === roomId);
     return room ? `N° ${room.number}` : 'Desconocida';
   }
 
-  hasCheckin(reservationId: number): boolean {
-    return this.checkinMap.has(reservationId) && this.checkinMap.get(reservationId) === true;
+  isPaid(reservation: ReservationResponseI): boolean {
+    return reservation.payment_status === "PAID" || reservation.balance <= 0;
   }
 
   showServicesModal(reservation: ReservationResponseI): void {
@@ -137,40 +127,40 @@ export class Getall implements OnInit, OnDestroy {
     });
 
     ref?.onClose.subscribe(() => {
-      this.loadData(); // Recargar los datos cuando se cierra el modal
+      this.loadData();
     });
   }
 
   confirmDelete(item: ReservationResponseI): void {
     this.confirmationService.confirm({
-      message: `¿Está seguro de que desea eliminar el registro ${item.id}?`,
-      header: 'Confirmar Eliminación',
+      message: `¿Está seguro de que desea cancelar la reserva ${item.id}?`,
+      header: 'Confirmar Cancelación',
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel: 'Sí, eliminar',
-      rejectLabel: 'Cancelar',
+      acceptLabel: 'Sí, cancelar',
+      rejectLabel: 'Volver',
       acceptButtonStyleClass: 'p-button-danger',
       accept: () => {
-        this.deleteItem(item.id!);
+        this.deleteItem(item.id);
       }
     });
   }
 
   deleteItem(id: number): void {
     this.subscription.add(
-      this.reservationService.deleteLogic(id).subscribe({
+      this.reservationService.cancel(id).subscribe({
         next: () => {
           this.messageService.add({
             severity: 'success',
             summary: 'Éxito',
-            detail: 'Registro eliminado correctamente'
+            detail: 'Reserva cancelada correctamente'
           });
-          this.loadData(); // Recargar datos después de eliminar
+          this.loadData();
         },
-        error: (error: any) => {
+        error: (error) => {
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: 'No se pudo eliminar el registro'
+            detail: error.error?.error || 'No se pudo cancelar la reserva'
           });
         }
       })

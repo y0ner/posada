@@ -71,13 +71,13 @@ export class Getall implements OnInit {
   }
 
   cancelPayment(id: number): void {
-    this.paymentService.cancelPayment(id).subscribe({
+    this.paymentService.void(id).subscribe({
       next: () => {
         this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Pago anulado correctamente' });
         this.loadPayments();
       },
       error: (err) => {
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudo anular el pago' });
+        this.messageService.add({ severity: 'error', summary: 'Error', detail: err.error?.error || 'No se pudo anular el pago' });
       }
     });
   }

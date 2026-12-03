@@ -1,99 +1,52 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, BehaviorSubject, tap, catchError, throwError } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { HotelI, HotelResponseI } from '../models/Hotel';
-import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class HotelService {
-  private baseUrl = 'http://localhost:4000/api/Hotels';
+  private readonly baseUrl = `${environment.apiUrl}/hotels`;
   private HotelSubject = new BehaviorSubject<HotelResponseI[]>([]);
   public Hotel$ = this.HotelSubject.asObservable();
 
-  constructor(
-    private http: HttpClient,
-    private authService: AuthService
-  ) {}
+  constructor(private http: HttpClient) {}
 
-  private getHeaders(): HttpHeaders {
-    let headers = new HttpHeaders();
-    const token = this.authService.getToken();
-    if (token) {
-      headers = headers.set('Authorization', `Bearer ${token}`);
-    }
-    return headers;
-  }
-
- 
- getAll(): Observable<HotelResponseI[]> {
-    return this.http.get<HotelResponseI[]>(this.baseUrl, { headers: this.getHeaders() })
-      .pipe(
-        tap(Hotel => {
-          this.HotelSubject.next(Hotel);
-        }),
-        catchError(error => {
-          console.error('Error fetching Hotel:', error);
-          return throwError(() => error);
-        })
-      );
+  getAll(): Observable<HotelResponseI[]> {
+    return this.http.get<HotelResponseI[]>(this.baseUrl).pipe(
+      tap((hotels) => this.HotelSubject.next(hotels))
+    );
   }
 
   getById(id: number): Observable<HotelResponseI> {
-    return this.http.get<HotelResponseI>(`${this.baseUrl}/${id}`, { headers: this.getHeaders() })
-      .pipe(
-        catchError(error => {
-          console.error(`Error fetching Hotel with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.get<HotelResponseI>(`${this.baseUrl}/${id}`);
   }
 
   create(data: HotelI): Observable<HotelResponseI> {
-    return this.http.post<HotelResponseI>(this.baseUrl, data, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error('Error creating Hotel:', error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.post<HotelResponseI>(this.baseUrl, data).pipe(
+      tap(() => this.refresh())
+    );
   }
 
   update(id: number, data: Partial<HotelI>): Observable<HotelResponseI> {
-    return this.http.patch<HotelResponseI>(`${this.baseUrl}/${id}`, data, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error(`Error updating Hotel with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.patch<HotelResponseI>(`${this.baseUrl}/${id}`, data).pipe(
+      tap(() => this.refresh())
+    );
   }
 
   delete(id: number): Observable<void> {
-    // Redirigir al borrado lógico que es el que espera el backend
-    return this.deleteLogic(id);
-  }
-
-  deleteLogic(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}/logic`, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error(`Error logic-deleting Hotel with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.delete<void>(`${this.baseUrl}/${id}`).pipe(
+      tap(() => this.refresh())
+    );
   }
 
   refresh(): void {
-    this.getAll().subscribe();
+    this.getAll().subscribe({ error: () => {} });
   }
 
-  updateLocalData(Hotel: HotelResponseI[]): void {
-    this.HotelSubject.next(Hotel);
+  updateLocalData(hotels: HotelResponseI[]): void {
+    this.HotelSubject.next(hotels);
   }
 }

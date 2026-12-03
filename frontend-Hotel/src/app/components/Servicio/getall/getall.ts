@@ -83,7 +83,7 @@ export class Getall implements OnInit, OnDestroy {
 
   deleteItem(id: number): void {
     this.subscription.add(
-      this.serviceService.deleteLogic(id).subscribe({
+      this.serviceService.delete(id).subscribe({
         next: () => {
           this.messageService.add({
             severity: 'success',

@@ -6,10 +6,9 @@ export interface ClientI {
   phone: string;
   email: string;
   nationality: string;
-  hotel_id: number;
-  status: "ACTIVE" | "INACTIVE";
+  hotel_id?: number;
+  status?: 'ACTIVE' | 'INACTIVE';
 }
-
 
 export interface ClientResponseI {
   id?: number;
@@ -20,5 +19,5 @@ export interface ClientResponseI {
   email: string;
   nationality: string;
   hotel_id: number;
-  status: "ACTIVE" | "INACTIVE";
+  status: 'ACTIVE' | 'INACTIVE';
 }

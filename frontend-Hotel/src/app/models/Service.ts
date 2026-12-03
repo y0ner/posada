@@ -3,16 +3,15 @@ export interface ServiceI {
   name: string;
   description: string;
   price: number;
-  category: string;
-  status: "ACTIVE" | "INACTIVE";
+  category?: string;
+  status?: 'ACTIVE' | 'INACTIVE';
 }
-
 
 export interface ServiceResponseI {
   id?: number;
   name: string;
   description: string;
   price: number;
-  category: string;
-
+  category?: string;
+  status: 'ACTIVE' | 'INACTIVE';
 }

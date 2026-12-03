@@ -1,116 +1,70 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, BehaviorSubject, tap, catchError, throwError } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { ClientI, ClientResponseI } from '../models/Client';
-import { AuthService } from './auth.service';
 import { HotelContextService } from './hotel-context.service';
+
+export interface ClientFilterI {
+  hotel_id?: number;
+  q?: string;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class ClienteService {
-  private baseUrl = 'http://localhost:4000/api/Clients'; // Corregido: plural
+  private readonly baseUrl = `${environment.apiUrl}/clients`;
   private ClientSubject = new BehaviorSubject<ClientResponseI[]>([]);
   public Client$ = this.ClientSubject.asObservable();
 
   constructor(
     private http: HttpClient,
-    private authService: AuthService,
     private hotelContextService: HotelContextService
   ) {}
 
-  private getHeaders(): HttpHeaders {
-    let headers = new HttpHeaders();
-    const token = this.authService.getToken();
-    if (token) {
-      headers = headers.set('Authorization', `Bearer ${token}`);
+  getAll(filters?: ClientFilterI): Observable<ClientResponseI[]> {
+    let params = this.hotelContextService.appendHotelParam(new HttpParams(), filters?.hotel_id);
+    if (filters?.q) {
+      params = params.set('q', filters.q);
     }
-    return headers;
-  }
 
-  getAll(): Observable<ClientResponseI[]> {
-    return this.http.get<ClientResponseI[]>(this.baseUrl, { headers: this.getHeaders() }) // Corregido: no se necesita ClientApiResponse
-      .pipe(
-        tap(Client => {
-          this.ClientSubject.next(Client);
-        }),
-        catchError(error => {
-          console.error('Error fetching Client:', error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.get<ClientResponseI[]>(this.baseUrl, { params }).pipe(
+      tap((clients) => this.ClientSubject.next(clients))
+    );
   }
 
   getAllByHotel(hotelId?: number): Observable<ClientResponseI[]> {
-    const hotel = hotelId || this.hotelContextService.getCurrentHotelId();
-    if (!hotel) {
-      return throwError(() => new Error('No hotel selected'));
-    }
-    return this.http.get<ClientResponseI[]>(`${this.baseUrl}/hotel/${hotel}`, { headers: this.getHeaders() })
-      .pipe(
-        tap(Client => {
-          this.ClientSubject.next(Client);
-        }),
-        catchError(error => {
-          console.error('Error fetching Client by hotel:', error);
-          return throwError(() => error);
-        })
-      );
+    return this.getAll({ hotel_id: hotelId });
   }
 
   getById(id: number): Observable<ClientResponseI> {
-    return this.http.get<ClientResponseI>(`${this.baseUrl}/${id}`, { headers: this.getHeaders() })
-      .pipe(
-        catchError(error => {
-          console.error(`Error fetching Client with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.get<ClientResponseI>(`${this.baseUrl}/${id}`);
   }
 
   create(data: ClientI): Observable<ClientResponseI> {
-    return this.http.post<ClientResponseI>(this.baseUrl, data, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error('Error creating Client:', error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.post<ClientResponseI>(this.baseUrl, data).pipe(
+      tap(() => this.refresh())
+    );
   }
 
   update(id: number, data: Partial<ClientI>): Observable<ClientResponseI> {
-    return this.http.patch<ClientResponseI>(`${this.baseUrl}/${id}`, data, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error(`Error updating Client with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.patch<ClientResponseI>(`${this.baseUrl}/${id}`, data).pipe(
+      tap(() => this.refresh())
+    );
   }
 
   delete(id: number): Observable<void> {
-    return this.deleteLogic(id); // Corregido: usar borrado lógico
-  }
-
-  deleteLogic(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}/logic`, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error(`Error logic-deleting Client with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.delete<void>(`${this.baseUrl}/${id}`).pipe(
+      tap(() => this.refresh())
+    );
   }
 
   refresh(): void {
-    this.getAllByHotel().subscribe();
+    this.getAll().subscribe({ error: () => {} });
   }
 
-  updateLocalData(Client: ClientResponseI[]): void {
-    this.ClientSubject.next(Client);
+  updateLocalData(clients: ClientResponseI[]): void {
+    this.ClientSubject.next(clients);
   }
 }

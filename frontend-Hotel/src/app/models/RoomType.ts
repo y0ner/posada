@@ -4,9 +4,8 @@ export interface RoomTypeI {
   description: string;
   max_people: number;
   includes_breakfast: boolean;
-  status: "ACTIVE" | "INACTIVE";
+  status?: 'ACTIVE' | 'INACTIVE';
 }
-
 
 export interface RoomTypeResponseI {
   id?: number;
@@ -14,5 +13,5 @@ export interface RoomTypeResponseI {
   description: string;
   max_people: number;
   includes_breakfast: boolean;
-
+  status: 'ACTIVE' | 'INACTIVE';
 }

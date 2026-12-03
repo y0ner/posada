@@ -1,97 +1,52 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, BehaviorSubject, tap, catchError, throwError } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { RoomTypeI, RoomTypeResponseI } from '../models/RoomType';
-import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RoomTypeService {
-  private baseUrl = 'http://localhost:4000/api/RoomTypes'; // Corregido: plural
+  private readonly baseUrl = `${environment.apiUrl}/room-types`;
   private RoomTypeSubject = new BehaviorSubject<RoomTypeResponseI[]>([]);
   public RoomType$ = this.RoomTypeSubject.asObservable();
 
-  constructor(
-    private http: HttpClient,
-    private authService: AuthService
-  ) {}
-
-  private getHeaders(): HttpHeaders {
-    let headers = new HttpHeaders();
-    const token = this.authService.getToken();
-    if (token) {
-      headers = headers.set('Authorization', `Bearer ${token}`);
-    }
-    return headers;
-  }
+  constructor(private http: HttpClient) {}
 
   getAll(): Observable<RoomTypeResponseI[]> {
-    return this.http.get<RoomTypeResponseI[]>(this.baseUrl, { headers: this.getHeaders() }) // Corregido: no se necesita RoomTypeApiResponse
-      .pipe(
-        tap(RoomType => {
-          this.RoomTypeSubject.next(RoomType);
-        }),
-        catchError(error => {
-          console.error('Error fetching RoomType:', error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.get<RoomTypeResponseI[]>(this.baseUrl).pipe(
+      tap((roomTypes) => this.RoomTypeSubject.next(roomTypes))
+    );
   }
 
   getById(id: number): Observable<RoomTypeResponseI> {
-    return this.http.get<RoomTypeResponseI>(`${this.baseUrl}/${id}`, { headers: this.getHeaders() })
-      .pipe(
-        catchError(error => {
-          console.error(`Error fetching RoomType with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.get<RoomTypeResponseI>(`${this.baseUrl}/${id}`);
   }
 
   create(data: RoomTypeI): Observable<RoomTypeResponseI> {
-    return this.http.post<RoomTypeResponseI>(this.baseUrl, data, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error('Error creating RoomType:', error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.post<RoomTypeResponseI>(this.baseUrl, data).pipe(
+      tap(() => this.refresh())
+    );
   }
 
   update(id: number, data: Partial<RoomTypeI>): Observable<RoomTypeResponseI> {
-    return this.http.patch<RoomTypeResponseI>(`${this.baseUrl}/${id}`, data, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error(`Error updating RoomType with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.patch<RoomTypeResponseI>(`${this.baseUrl}/${id}`, data).pipe(
+      tap(() => this.refresh())
+    );
   }
 
   delete(id: number): Observable<void> {
-    return this.deleteLogic(id); // Corregido: usar borrado lógico
-  }
-
-  deleteLogic(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}/logic`, { headers: this.getHeaders() })
-      .pipe(
-        tap(() => this.refresh()),
-        catchError(error => {
-          console.error(`Error logic-deleting RoomType with id ${id}:`, error);
-          return throwError(() => error);
-        })
-      );
+    return this.http.delete<void>(`${this.baseUrl}/${id}`).pipe(
+      tap(() => this.refresh())
+    );
   }
 
   refresh(): void {
-    this.getAll().subscribe();
+    this.getAll().subscribe({ error: () => {} });
   }
 
-  updateLocalData(RoomType: RoomTypeResponseI[]): void {
-    this.RoomTypeSubject.next(RoomType);
+  updateLocalData(roomTypes: RoomTypeResponseI[]): void {
+    this.RoomTypeSubject.next(roomTypes);
   }
 }

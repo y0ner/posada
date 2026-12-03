@@ -1,92 +1,70 @@
-import { Request, Response, NextFunction } from 'express';
-import jwt from 'jsonwebtoken';
-import { User } from '../models/authorization/User';
-import { Role } from '../models/authorization/Role';
-import { ResourceRole } from '../models/authorization/ResourceRole';
-import { Resource } from '../models/authorization/Resource';
-import { RoleUser } from '../models/authorization/RoleUser';
-import { pathToRegexp } from 'path-to-regexp'; // Importar path-to-regexp
+import { Request, Response, NextFunction } from "express";
+import { verificarAccessToken } from "../auth/tokens";
+import { puedeAcceder } from "../auth/permisos";
+import { HttpError } from "../http/errores";
+import { Role } from "../models/authorization/Role";
+import { User } from "../models/authorization/User";
 
-export const authMiddleware = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-  const token = req.header('Authorization')?.replace('Bearer ', '');
-  const currentRoute = req.originalUrl;
-  const currentMethod = req.method;
+function extractBearerToken(headerValue: string | undefined): string | null {
+  if (!headerValue) return null;
+  const match = /^Bearer\s+(\S+)$/i.exec(headerValue.trim());
+  return match ? match[1] : null;
+}
 
-  if (!token) {
-    res.status(401).json({ error: 'Acceso denegado: No se proporcionó el token principal.' });
-    return;
-  }
-
+export const authMiddleware = async (
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+): Promise<void> => {
   try {
-    // Verificar si el token principal es válido
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret') as jwt.JwtPayload;
-
-    // Buscar el usuario en la base de datos
-    const user: User | null = await User.findOne({ where: { id: decoded.id, is_active: 'ACTIVE' } });
-    if (!user) {
-      res.status(401).json({ error: 'Usuario no encontrado o inactivo.' });
-      return;
+    const token = extractBearerToken(req.header("Authorization"));
+    if (!token) {
+      return next(new HttpError(401, "Sesión requerida"));
     }
 
-    // Validar autorización
-    const isAuthorized = await validateAuthorization(decoded.id, currentRoute, currentMethod);
-    if (!isAuthorized) {
-      res.status(403).json({ error: 'No está autorizado para ejecutar esta petición.' });
-      return;
-    }
+    const { id } = verificarAccessToken(token);
 
-    // Continuar con la solicitud
-    next();
-  } catch (error: any) {
-    if (error.name === 'TokenExpiredError') {
-      res.status(401).json({ error: 'El token principal ha expirado.' });
-    } else if (error.name === 'JsonWebTokenError') {
-      res.status(401).json({ error: 'Token inválido.' });
-    } else {
-      res.status(500).json({ error: 'Error interno del servidor.', details: error.message });
-    }
-  }
-};
-
-export const validateAuthorization = async (userId: number, resourcePath: string, resourceMethod: string): Promise<boolean> => {
-  try {
-    // Obtener todos los recursos activos que coincidan con el método
-    const resources = await Resource.findAll({
-      where: { method: resourceMethod, is_active: "ACTIVE" },
-    });
-
-    // Convertir las rutas dinámicas a expresiones regulares y buscar coincidencias
-    const matchingResource = resources.find((resource) => {
-      // Replace :paramName with a catch-all segment for a simple regex check
-      const regexPath = resource.path.replace(/:[^/]+/g, '[^/]+');
-      const regex = new RegExp(`^${regexPath}$`);
-      return regex.test(resourcePath);
-    });
-
-    if (!matchingResource) {
-      return false; // No hay coincidencias para la ruta y el método
-    }
-
-    // Verificar si existe una relación válida entre el usuario, su rol y el recurso solicitado
-    const resourceRole = await ResourceRole.findOne({
+    const user = await User.findOne({
+      where: { id, status: "ACTIVE" },
       include: [
         {
           model: Role,
-          include: [
-            {
-              model: RoleUser,
-              where: { user_id: userId, is_active: "ACTIVE" }, // Validar que el usuario esté asociado al rol
-            },
-          ],
-          where: { is_active: "ACTIVE" }, // Validar que el rol esté activo
+          where: { is_active: "ACTIVE" },
+          required: false,
+          through: {
+            where: { is_active: "ACTIVE" },
+            attributes: [],
+          },
         },
       ],
-      where: { resource_id: matchingResource.id, is_active: "ACTIVE" }, // Validar que la relación resource_role esté activa
     });
 
-    return !!resourceRole; // Retorna true si se encuentra un registro coincidente
+    if (!user) {
+      return next(new HttpError(401, "Usuario no encontrado o inactivo"));
+    }
+
+    const roles = (user.Roles ?? [])
+      .filter((role) => role.is_active === "ACTIVE")
+      .map((role) => role.name);
+
+    req.user = {
+      id: user.id,
+      hotel_id: user.hotel_id,
+      roles,
+    };
+
+    const routePath = req.route?.path;
+    if (typeof routePath !== "string") {
+      return next(new HttpError(403, "No tienes permiso para acceder a este recurso"));
+    }
+
+    const ruta = `${req.baseUrl}${routePath}`;
+    if (!puedeAcceder(req.user.roles, req.method, ruta)) {
+      return next(new HttpError(403, "No tienes permiso para acceder a este recurso"));
+    }
+
+    next();
   } catch (error) {
-    console.error('Error al validar la autorización:', error);
-    return false;
+    next(error);
   }
 };

@@ -11,6 +11,7 @@ import { RoomRoutes } from "./Room.Routes";
 import { PaymentRoutes } from "./Payment.Routes";
 import { ClientRoutes } from "./Client.Routes";
 import { CheckinRoutes } from "./Checkin.Routes";
+import { DashboardRoutes } from "./Dashboard.Routes";
 
 import { UserRoutes } from "./authorization/user";
 import { RoleRoutes } from "./authorization/role";
@@ -29,6 +30,7 @@ export class Routes {
     public paymentRoutes: PaymentRoutes = new PaymentRoutes();
     public clientRoutes: ClientRoutes = new ClientRoutes();
     public checkinRoutes: CheckinRoutes = new CheckinRoutes();
+    public dashboardRoutes: DashboardRoutes = new DashboardRoutes();
 
     // --- Authorization Routes ---
     public userRoutes: UserRoutes = new UserRoutes();

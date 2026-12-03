@@ -1,0 +1,69 @@
+@if (tamano() === 'compacto') {
+  <span class="llavero-compacto" [attr.data-estado]="estado()" [attr.data-tipo]="tipo()">
+    <span [class]="claseMini()">{{ numero() }}</span>
+    @if (etiqueta() || subtitulo()) {
+      <span class="llavero-compacto-texto">
+        @if (etiqueta()) {
+          <span class="llavero-huesped">{{ etiqueta() }}</span>
+        }
+        @if (subtitulo()) {
+          <span
+            class="llavero-meta"
+            [class.llavero-meta--libre]="estado() === 'libre'"
+            [class.llavero-meta--sale]="estado() === 'sale'"
+          >
+            {{ subtitulo() }}
+          </span>
+        }
+      </span>
+    }
+  </span>
+} @else {
+  <div [class]="'gancho-slot gancho-slot--' + estado() + ' gancho-slot--' + tipo()">
+    <span class="gancho-aro" aria-hidden="true"></span>
+    <span class="llavero-colgante">
+      @if (esOval()) {
+        <span [class]="'llavero-oval llavero-oval--' + tipo()">
+          <span class="llavero-ojete" aria-hidden="true"></span>
+          <span class="llavero-num">{{ numero() }}</span>
+          <span class="llavero-tipo">{{ abreviaturaTipo() }}</span>
+        </span>
+        @if (estado() === 'llega') {
+          <span class="llavero-etiqueta-laton">{{ etiquetaEstado() }}</span>
+        }
+      } @else if (esContorno()) {
+        <span
+          class="llavero-contorno"
+          [class.llavero-contorno--sale]="estado() === 'sale'"
+          [class.llavero-contorno--alerta]="alerta()"
+        >
+          <span class="llavero-ojete" aria-hidden="true"></span>
+          <span class="llavero-num">{{ numero() }}</span>
+          <span [class]="'punto punto--' + tipo()" aria-hidden="true"></span>
+        </span>
+      } @else {
+        <span class="llavero-fuera">
+          <span class="llavero-ojete" aria-hidden="true"></span>
+          <span class="llavero-num">{{ numero() }}</span>
+          <span class="llavero-tipo">Mant.</span>
+        </span>
+      }
+    </span>
+    @if (etiqueta() || subtitulo()) {
+      <span class="llavero-pie">
+        @if (etiqueta()) {
+          <span class="llavero-huesped">{{ etiqueta() }}</span>
+        }
+        @if (subtitulo()) {
+          <span
+            class="llavero-meta"
+            [class.llavero-meta--libre]="estado() === 'libre'"
+            [class.llavero-meta--sale]="estado() === 'sale'"
+          >
+            {{ subtitulo() }}
+          </span>
+        }
+      </span>
+    }
+  </div>
+}

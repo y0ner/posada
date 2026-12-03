@@ -1,0 +1,312 @@
+:host {
+  display: inline-flex;
+  min-width: 0;
+}
+
+.gancho-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 6px 4px;
+  border-radius: var(--radio-control);
+  color: var(--texto);
+  transition: background-color 140ms ease;
+}
+
+.gancho-slot:hover,
+.gancho-slot:focus-within {
+  background: rgba(184, 138, 62, 0.12);
+}
+
+.gancho-aro {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid var(--laton);
+  background: var(--superficie);
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.gancho-aro::after {
+  content: '';
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  background: var(--laton);
+}
+
+.llavero-colgante {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -3px;
+  transform-origin: 50% 2px;
+}
+
+@keyframes balanceo-llavero {
+  0% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(3deg);
+  }
+  75% {
+    transform: rotate(-1.2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.gancho-slot:hover .llavero-colgante,
+.gancho-slot:focus-within .llavero-colgante {
+  animation: balanceo-llavero 400ms ease-out 1;
+}
+
+.llavero-oval {
+  width: 56px;
+  height: 70px;
+  border-radius: 999px;
+  padding: 7px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--texto-en-esmalte);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 2px 4px rgba(33, 27, 23, 0.15);
+  position: relative;
+}
+
+.llavero-oval--sencilla {
+  background: var(--esmalte-sencilla);
+}
+
+.llavero-oval--doble {
+  background: var(--esmalte-doble);
+}
+
+.llavero-oval--familiar {
+  background: var(--esmalte-familiar);
+}
+
+.llavero-oval--suite {
+  background: var(--esmalte-suite);
+}
+
+.llavero-ojete {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--superficie-tenue);
+  border: 1.5px solid var(--laton-brillo);
+  flex-shrink: 0;
+}
+
+.llavero-num {
+  font-family: var(--fuente-numero);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.llavero-tipo {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  line-height: 1;
+}
+
+.llavero-etiqueta-laton {
+  margin-top: -8px;
+  position: relative;
+  z-index: 3;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--laton);
+  color: var(--texto);
+  border: 1px solid var(--laton-borde-etiqueta);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.llavero-contorno {
+  width: 56px;
+  height: 70px;
+  border-radius: 999px;
+  padding: 7px 4px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border: 1.5px dashed var(--estado-ocupada);
+  background: rgba(58, 42, 33, 0.04);
+  color: var(--texto);
+}
+
+.llavero-contorno--sale {
+  border-color: var(--estado-sale);
+  background: var(--estado-sale-suave);
+  color: var(--estado-sale-texto);
+}
+
+.llavero-contorno--alerta {
+  border-width: 2px;
+  box-shadow: 0 0 0 2px rgba(177, 70, 46, 0.22);
+}
+
+.llavero-contorno .llavero-ojete {
+  border-color: var(--borde-fuerte);
+}
+
+.llavero-fuera {
+  width: 56px;
+  height: 70px;
+  border-radius: 999px;
+  padding: 7px 4px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--estado-fuera);
+  color: var(--texto);
+  border: 1px solid var(--fuera-borde);
+}
+
+.llavero-fuera .llavero-ojete {
+  border-color: var(--fuera-ojete-borde);
+}
+
+.llavero-pie {
+  margin-top: 5px;
+  text-align: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.llavero-huesped {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.llavero-meta {
+  display: block;
+  font-size: 11px;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.llavero-meta--libre {
+  color: var(--estado-libre-texto);
+  font-weight: 600;
+}
+
+.llavero-meta--sale {
+  color: var(--estado-sale-texto);
+  font-weight: 600;
+}
+
+.llavero-compacto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.llavero-compacto-texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.llavero-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px 0 6px;
+  border-radius: 999px;
+  color: var(--texto-en-esmalte);
+  font-family: var(--fuente-numero);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transform-origin: 8px 50%;
+  flex-shrink: 0;
+}
+
+.llavero-mini::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--superficie-tenue);
+  border: 1.5px solid var(--laton-brillo);
+}
+
+.llavero-mini--sencilla {
+  background: var(--esmalte-sencilla);
+}
+
+.llavero-mini--doble {
+  background: var(--esmalte-doble);
+}
+
+.llavero-mini--familiar {
+  background: var(--esmalte-familiar);
+}
+
+.llavero-mini--suite {
+  background: var(--esmalte-suite);
+}
+
+.llavero-mini--fuera {
+  background: var(--estado-fuera);
+  color: var(--texto);
+}
+
+.llavero-mini--fuera::before {
+  border-color: var(--fuera-ojete-borde);
+}
+
+.llavero-compacto:hover .llavero-mini {
+  animation: balanceo-llavero 400ms ease-out 1;
+}
+
+@media (max-width: 560px) {
+  .llavero-oval,
+  .llavero-contorno,
+  .llavero-fuera {
+    width: 48px;
+    height: 62px;
+    padding: 5px 3px 6px;
+  }
+
+  .llavero-num {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gancho-slot:hover .llavero-colgante,
+  .gancho-slot:focus-within .llavero-colgante,
+  .llavero-compacto:hover .llavero-mini {
+    animation: none;
+  }
+}

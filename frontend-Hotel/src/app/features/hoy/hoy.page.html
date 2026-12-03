@@ -1,0 +1,487 @@
+<ui-encabezado-pagina
+  titulo="Hoy"
+  [resumen]="resumenEncabezado()"
+  etiquetaResumen="Resumen de ocupación del día"
+>
+  <div class="hoy-fecha-control" acciones>
+    <label for="hoy-fecha-selector" class="hoy-fecha-etiqueta">Fecha</label>
+    <input
+      id="hoy-fecha-selector"
+      type="date"
+      class="input hoy-fecha-input"
+      [value]="fechaSeleccionada()"
+      (change)="cambiarFecha($event)"
+    />
+    @if (!esHoy()) {
+      <button type="button" class="btn btn--sm btn--secundario hoy-accion-btn" (click)="irAHoy()">
+        Hoy
+      </button>
+    }
+  </div>
+</ui-encabezado-pagina>
+
+@if (cargando()) {
+  <div class="hoy-esqueleto" aria-busy="true" aria-label="Cargando tablero del día">
+    <div class="esqueleto-panel">
+      <div class="esqueleto-linea esqueleto-linea--titulo"></div>
+      <div class="esqueleto-ganchos">
+        @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+          <div class="esqueleto-gancho"></div>
+        }
+      </div>
+    </div>
+    <div class="hoy-columnas">
+      @for (col of [1, 2, 3]; track col) {
+        <div class="esqueleto-panel">
+          <div class="esqueleto-linea esqueleto-linea--titulo"></div>
+          <div class="esqueleto-linea"></div>
+          <div class="esqueleto-linea"></div>
+          <div class="esqueleto-linea"></div>
+        </div>
+      }
+    </div>
+  </div>
+} @else if (errorCarga()) {
+  <section class="panel hoy-error-panel" role="alert">
+    <div class="hoy-error-contenido">
+      <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+      <div>
+        <strong>No se pudo cargar el tablero</strong>
+        <p>{{ errorCarga() }}</p>
+      </div>
+    </div>
+    <button type="button" class="btn btn--secundario hoy-accion-btn" (click)="cargarDatos()">
+      <i class="pi pi-refresh" aria-hidden="true"></i>
+      <span>Reintentar</span>
+    </button>
+  </section>
+} @else if (habitaciones().length === 0) {
+  <ui-panel titulo="Tablero de llaves" icono="pi-key" tituloId="titulo-tablero-vacio">
+    <ui-vacio mensaje="No hay habitaciones activas configuradas en este hotel." />
+  </ui-panel>
+} @else {
+  <div class="hoy-secciones">
+    <div class="hoy-bloque--tablero">
+      <ui-panel
+        titulo="Tablero de llaves"
+        icono="pi-key"
+        [conteo]="'(' + habitaciones().length + ' ganchos)'"
+        tituloId="titulo-tablero"
+      >
+        <div class="tablero-leyenda" acciones>
+          <div class="leyenda-grupo" aria-label="Estados del gancho">
+            <span class="leyenda-item">
+              <span class="punto punto--libre" aria-hidden="true"></span>
+              Libre ({{ conteoEstados().libre }})
+            </span>
+            <span class="leyenda-item">
+              <span class="punto punto--ocupada" aria-hidden="true"></span>
+              Ocupada ({{ conteoEstados().ocupada }})
+            </span>
+            <span class="leyenda-item">
+              <span class="punto punto--llega" aria-hidden="true"></span>
+              Llega hoy ({{ conteoEstados().llega }})
+            </span>
+            <span class="leyenda-item">
+              <span class="punto punto--sale" aria-hidden="true"></span>
+              Sale hoy ({{ conteoEstados().sale }})
+            </span>
+            <span class="leyenda-item">
+              <span class="punto punto--fuera" aria-hidden="true"></span>
+              Fuera de servicio ({{ conteoEstados().fuera }})
+            </span>
+          </div>
+          <span class="resumen-sep" aria-hidden="true"></span>
+          <div class="leyenda-grupo" aria-label="Esmaltes por tipo">
+            @for (tipoItem of tiposLeyenda(); track tipoItem.tipo) {
+              <span class="leyenda-item">
+                <span [class]="'punto punto--' + tipoItem.tipo" aria-hidden="true"></span>
+                {{ tipoItem.nombre }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="pisos-lista">
+          @for (piso of pisos(); track piso.piso) {
+            <div class="piso-fila">
+              <div class="piso-cabecera">
+                <strong>{{ piso.etiquetaPiso }} · {{ piso.rango }}</strong>
+                <span>{{ piso.resumen }}</span>
+              </div>
+              <div class="ganchos-grid">
+                @for (gancho of piso.ganchos; track gancho.habitacion.id ?? gancho.numero) {
+                  <a
+                    class="gancho-enlace"
+                    [routerLink]="gancho.ruta"
+                    [queryParams]="gancho.queryParams ?? null"
+                    [attr.aria-label]="gancho.tituloDetalle + ' · ' + gancho.etiquetaEstado + ' · ' + gancho.etiqueta"
+                  >
+                    <ui-llavero
+                      [numero]="gancho.numero"
+                      [tipo]="gancho.tipo"
+                      [estado]="gancho.estado"
+                      [etiqueta]="gancho.etiqueta"
+                      [subtitulo]="gancho.subtitulo"
+                      [alerta]="gancho.alerta"
+                      [etiquetaEstado]="gancho.etiquetaEstado"
+                    />
+                    <span class="llavero-detalle" role="tooltip">
+                      <strong>{{ gancho.tituloDetalle }}</strong>
+                      <span>{{ gancho.lineaDetalle1 }}</span>
+                      <span>{{ gancho.lineaDetalle2 }}</span>
+                    </span>
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </ui-panel>
+    </div>
+
+    <div class="hoy-columnas">
+      <div class="hoy-bloque--llegadas">
+        <ui-panel
+          titulo="Llegadas"
+          icono="pi-sign-in"
+          [conteo]="'(' + llegadas().length + ')'"
+          tituloId="titulo-llegadas"
+        >
+          <ui-insignia
+            acciones
+            estado="llega"
+            [texto]="esHoy() ? 'Hoy' : (fechaSeleccionada() | fechaCorta)"
+          />
+
+          @if (llegadas().length === 0) {
+            <ui-vacio mensaje="Sin llegadas programadas para este día." />
+          } @else {
+            <div class="lista-operativa">
+              @for (r of llegadas(); track r.id) {
+                <div class="lista-fila">
+                  <div class="lista-fila-info">
+                    <ui-llavero
+                      [numero]="r.room.number"
+                      [tipo]="tipoDe(r.room.roomtype.name)"
+                      tamano="compacto"
+                    />
+                    <div class="lista-fila-texto">
+                      <a class="lista-enlace" [routerLink]="['/reservas', r.id]">
+                        <strong>{{ r.client.first_name }} {{ r.client.last_name }}</strong>
+                      </a>
+                      <span>
+                        {{ r.nights }} {{ r.nights === 1 ? 'noche' : 'noches' }} ·
+                        {{ r.balance > 0 ? ('Saldo ' + (r.balance | dinero)) : 'Pagada' }}@if (r.status !== 'CHECKED_IN' && habitacionOcupadaPorSalida(r.room.id)) { · Tras salida {{ r.room.number }} }
+                      </span>
+                    </div>
+                  </div>
+                  <div class="lista-fila-acciones">
+                    <ui-insignia [estado]="r.payment_status" />
+                    @if (r.status === 'CHECKED_IN') {
+                      <ui-insignia estado="CHECKED_IN" texto="En casa" />
+                    } @else {
+                      <button
+                        type="button"
+                        class="btn btn--sm btn--primario hoy-accion-btn"
+                        [disabled]="habitacionOcupadaPorSalida(r.room.id) || accionEnCurso() === r.id"
+                        [attr.title]="habitacionOcupadaPorSalida(r.room.id) ? 'La habitación ' + r.room.number + ' aún tiene salida pendiente' : null"
+                        (click)="confirmarCheckIn(r)"
+                      >
+                        Check-in
+                      </button>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </ui-panel>
+      </div>
+
+      <div class="hoy-columna-salidas">
+        @if (alertas().length > 0) {
+          <section class="panel hoy-bloque--alertas hoy-alertas-panel" aria-labelledby="titulo-alertas">
+            <div class="panel-header hoy-alertas-cabecera">
+              <h2 id="titulo-alertas" class="panel-title">
+                <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+                <span>Salidas con saldo pendiente</span>
+                <span class="conteo">({{ alertas().length }})</span>
+              </h2>
+              <ui-insignia estado="sale" texto="Atención" />
+            </div>
+            <div class="lista-operativa">
+              @for (alerta of alertas(); track alerta.reservation_id) {
+                <div class="lista-fila lista-fila--alerta">
+                  <div class="lista-fila-info">
+                    <span class="llavero-mini llavero-mini--alerta">{{ alerta.room_number }}</span>
+                    <div class="lista-fila-texto">
+                      <a class="lista-enlace" [routerLink]="['/reservas', alerta.reservation_id]">
+                        <strong>{{ alerta.guest }}</strong>
+                      </a>
+                      <span class="saldo-alerta">Saldo {{ alerta.balance | dinero }}</span>
+                    </div>
+                  </div>
+                  <a
+                    [routerLink]="['/reservas', alerta.reservation_id]"
+                    [queryParams]="{ accion: 'cobrar' }"
+                    class="btn btn--sm btn--alerta hoy-accion-btn"
+                  >
+                    <i class="pi pi-wallet" aria-hidden="true"></i>
+                    <span>Cobrar</span>
+                  </a>
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+        <div class="hoy-bloque--salidas">
+          <ui-panel
+            titulo="Salidas"
+            icono="pi-sign-out"
+            [conteo]="'(' + salidas().length + ')'"
+            tituloId="titulo-salidas"
+          >
+            @if (salidasConSaldo() > 0) {
+              <ui-insignia acciones estado="sale" [texto]="salidasConSaldo() + ' con saldo'" />
+            } @else if (salidas().length > 0) {
+              <ui-insignia acciones estado="libre" texto="Al día" />
+            }
+
+            @if (salidas().length === 0) {
+              <ui-vacio mensaje="Sin salidas programadas para este día." />
+            } @else {
+              <div class="lista-operativa">
+                @for (r of salidas(); track r.id) {
+                  <div
+                    class="lista-fila"
+                    [class.lista-fila--alerta]="r.balance > 0 && r.status === 'CHECKED_IN'"
+                  >
+                    <div class="lista-fila-info">
+                      <ui-llavero
+                        [numero]="r.room.number"
+                        [tipo]="tipoDe(r.room.roomtype.name)"
+                        tamano="compacto"
+                      />
+                      <div class="lista-fila-texto">
+                        <a class="lista-enlace" [routerLink]="['/reservas', r.id]">
+                          <strong>{{ r.client.first_name }} {{ r.client.last_name }}</strong>
+                        </a>
+                        <span>
+                          {{ r.nights }} {{ r.nights === 1 ? 'noche' : 'noches' }} ·
+                          <span [class.saldo-alerta]="r.balance > 0">
+                            {{ r.balance > 0 ? ('Saldo ' + (r.balance | dinero)) : ('Saldo ' + (0 | dinero)) }}
+                          </span>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="lista-fila-acciones">
+                      <ui-insignia [estado]="r.payment_status" />
+                      @if (r.status === 'CHECKED_OUT' && r.balance <= 0) {
+                        <ui-insignia estado="CHECKED_OUT" texto="Salió" />
+                      } @else if (r.balance > 0) {
+                        <a
+                          [routerLink]="['/reservas', r.id]"
+                          [queryParams]="{ accion: 'cobrar' }"
+                          class="btn btn--sm btn--alerta hoy-accion-btn"
+                        >
+                          <i class="pi pi-wallet" aria-hidden="true"></i>
+                          <span>Cobrar</span>
+                        </a>
+                      } @else {
+                        <button
+                          type="button"
+                          class="btn btn--sm btn--secundario hoy-accion-btn"
+                          [disabled]="accionEnCurso() === r.id"
+                          (click)="confirmarCheckOut(r)"
+                        >
+                          Check-out
+                        </button>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </ui-panel>
+        </div>
+      </div>
+
+      <div class="hoy-bloque--encasa">
+        <ui-panel
+          titulo="En casa"
+          icono="pi-building"
+          [conteo]="'(' + enCasa().length + ')'"
+          tituloId="titulo-encasa"
+        >
+          <a routerLink="/reservas" class="btn btn--sm btn--secundario hoy-accion-btn" acciones>
+            Cuadro
+          </a>
+
+          @if (enCasa().length === 0) {
+            <ui-vacio mensaje="No hay huéspedes en casa para este día." />
+          } @else {
+            <div class="lista-operativa">
+              @for (r of enCasaPrincipales(); track r.id) {
+                <div class="lista-fila">
+                  <div class="lista-fila-info">
+                    <ui-llavero
+                      [numero]="r.room.number"
+                      [tipo]="tipoDe(r.room.roomtype.name)"
+                      tamano="compacto"
+                    />
+                    <div class="lista-fila-texto">
+                      <a class="lista-enlace" [routerLink]="['/reservas', r.id]">
+                        <strong>{{ r.client.first_name }} {{ r.client.last_name }}</strong>
+                      </a>
+                      <span>
+                        {{ r.nights }} {{ r.nights === 1 ? 'noche' : 'noches' }} ·
+                        {{ r.balance > 0 ? ('Saldo ' + (r.balance | dinero)) : ('Total ' + (r.total_amount | dinero)) }}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="lista-fila-acciones">
+                    <ui-insignia [estado]="r.payment_status" />
+                    @if (r.balance > 0) {
+                      <a
+                        [routerLink]="['/reservas', r.id]"
+                        [queryParams]="{ accion: 'cobrar' }"
+                        class="btn btn--sm btn--secundario hoy-accion-btn"
+                      >
+                        Abonar
+                      </a>
+                    } @else {
+                      <a
+                        [routerLink]="['/reservas', r.id]"
+                        class="btn btn--sm btn--secundario hoy-accion-btn"
+                      >
+                        Detalle
+                      </a>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+
+            @if (enCasaRestantes().length > 0) {
+              <details class="mas-estadias">
+                <summary>
+                  <span>Otras {{ enCasaRestantes().length }} habitaciones en casa</span>
+                  <i class="pi pi-chevron-down" aria-hidden="true"></i>
+                </summary>
+                <div class="lista-operativa">
+                  @for (r of enCasaRestantes(); track r.id) {
+                    <div class="lista-fila">
+                      <div class="lista-fila-info">
+                        <ui-llavero
+                          [numero]="r.room.number"
+                          [tipo]="tipoDe(r.room.roomtype.name)"
+                          tamano="compacto"
+                        />
+                        <div class="lista-fila-texto">
+                          <a class="lista-enlace" [routerLink]="['/reservas', r.id]">
+                            <strong>{{ r.client.first_name }} {{ r.client.last_name }}</strong>
+                          </a>
+                          <span>
+                            {{ r.nights }} {{ r.nights === 1 ? 'noche' : 'noches' }} ·
+                            {{ r.balance > 0 ? ('Saldo ' + (r.balance | dinero)) : ('Total ' + (r.total_amount | dinero)) }}
+                          </span>
+                        </div>
+                      </div>
+                      <div class="lista-fila-acciones">
+                        <ui-insignia [estado]="r.payment_status" />
+                        <a
+                          [routerLink]="['/reservas', r.id]"
+                          [queryParams]="r.balance > 0 ? { accion: 'cobrar' } : null"
+                          class="btn btn--sm btn--secundario hoy-accion-btn"
+                        >
+                          {{ r.balance > 0 ? 'Abonar' : 'Detalle' }}
+                        </a>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </details>
+            }
+          }
+        </ui-panel>
+      </div>
+    </div>
+
+    <div class="hoy-inferior">
+      <div class="hoy-bloque--ingresos">
+        <ui-panel titulo="Ingresos" icono="pi-wallet" tituloId="titulo-ingresos">
+          <a routerLink="/facturacion" class="btn btn--sm btn--secundario hoy-accion-btn" acciones>
+            Facturación
+          </a>
+
+          @if (ingresos(); as rev) {
+            <div class="ingresos-franja">
+              <div>
+                <span>Ingresos de {{ nombreMesActual() }}</span>
+                <strong class="num">{{ rev.month | dinero }}</strong>
+              </div>
+              <span>{{ nombreMesAnterior() }} completo: {{ rev.previous_month | dinero }}</span>
+            </div>
+
+            <div class="ingresos-metodos">
+              <div class="ingresos-metodo-item">
+                <span class="ingresos-metodo-nombre">
+                  <i class="pi pi-money-bill" aria-hidden="true"></i>
+                  <span>Efectivo</span>
+                </span>
+                <strong class="num">{{ rev.by_method.CASH | dinero }}</strong>
+              </div>
+              <div class="ingresos-metodo-item">
+                <span class="ingresos-metodo-nombre">
+                  <i class="pi pi-credit-card" aria-hidden="true"></i>
+                  <span>Tarjeta</span>
+                </span>
+                <strong class="num">{{ rev.by_method.CARD | dinero }}</strong>
+              </div>
+              <div class="ingresos-metodo-item">
+                <span class="ingresos-metodo-nombre">
+                  <i class="pi pi-arrow-right-arrow-left" aria-hidden="true"></i>
+                  <span>Transferencia</span>
+                </span>
+                <strong class="num">{{ rev.by_method.TRANSFER | dinero }}</strong>
+              </div>
+            </div>
+          }
+        </ui-panel>
+      </div>
+
+      <div class="hoy-bloque--proximos">
+        <ui-panel titulo="Próximos 7 días" icono="pi-calendar" tituloId="titulo-proximos">
+          @if (proximosDias().length === 0) {
+            <ui-vacio mensaje="Sin movimientos proyectados para los próximos 7 días." />
+          } @else {
+            <div class="tabla-wrap">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th scope="col">Día</th>
+                    <th scope="col" class="num">Llegadas</th>
+                    <th scope="col" class="num">Salidas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (dia of proximosDias(); track dia.date) {
+                    <tr>
+                      <td class="fecha">
+                        <strong>{{ diaSemanaCorto(dia.date) }}</strong> · {{ dia.date | fechaCorta }}
+                      </td>
+                      <td class="num">{{ dia.arrivals }}</td>
+                      <td class="num">{{ dia.departures }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </ui-panel>
+      </div>
+    </div>
+  </div>
+}

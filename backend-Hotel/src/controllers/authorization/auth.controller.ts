@@ -1,66 +1,78 @@
-import { Request, Response } from 'express';
-import { User } from '../../models/authorization/User';
-import { Hotel } from '../../models/Hotel';
+import { Request, Response } from "express";
+import { z } from "zod";
+import {
+  crearRefreshToken,
+  firmarAccessToken,
+  revocarRefreshToken,
+  rotarRefreshToken,
+} from "../../auth/tokens";
+import { HttpError } from "../../http/errores";
+import { usuarioDe } from "../../http/sesion";
+import { validar } from "../../http/validar";
+import { User } from "../../models/authorization/User";
+import { serializeUser, userRelationsInclude } from "./user.controller";
+
+const loginSchema = z.object({
+  email: z.string().trim().email("Correo electrónico inválido"),
+  password: z.string().min(1, "La contraseña es requerida"),
+});
+
+const refreshTokenSchema = z.object({
+  refreshToken: z.string().trim().min(1, "Refresh token requerido"),
+});
 
 export class AuthController {
-  public async register(req: Request, res: Response): Promise<void> {
-    try {
-      const { username, email, password, is_active, avatar, hotel_id } = req.body;
-
-      // Ensure there is a hotel_id to satisfy FK constraint on users.
-      let finalHotelId = hotel_id;
-      if (!finalHotelId) {
-        // If no hotel exists, create a default hotel and use its id.
-        const existingHotels = await (await import('../../models/Hotel')).Hotel.findAll();
-        if (!existingHotels || existingHotels.length === 0) {
-          const { Hotel } = await import('../../models/Hotel');
-          const defaultHotel = await Hotel.create({
-            name: 'Default Hotel',
-            address: 'Default Address',
-            city: 'Default City',
-            country: 'Default Country',
-            phone: '',
-            stars: 3,
-            status: 'ACTIVE'
-          } as any);
-          finalHotelId = (defaultHotel as any).id;
-        } else {
-          // use first existing hotel id
-          finalHotelId = (existingHotels[0] as any).id;
-        }
-      }
-
-      const user_interface: User = await User.create({ username, email, password, is_active, avatar, hotel_id: finalHotelId });
-      const userWithHotel = await User.findByPk(user_interface.id, {
-        include: [{ model: Hotel }]
-      });
-      const token = user_interface.generateToken();
-      res.status(201).json({ user: userWithHotel, token });
-    } catch (error) {
-      res.status(500).json({ error: 'Error al registrar el usuario' });
-    }
-  }
-
   public async login(req: Request, res: Response): Promise<void> {
-    try {
-      const { email, password } = req.body;
-      const user: User | null = await User.findOne(
-        { 
-          where: { 
-            email,
-            is_active: true 
-          },
-          include: [{ model: Hotel }]
-      });
-      if (!user || !(await user.checkPassword(password))) {
-        res.status(401).json({ error: 'Credenciales inválidas' });
-        return;
-      }
-      const token = user.generateToken();
-      res.status(200).json({ user, token });
-    } catch (error) {
-      res.status(500).json({ error: 'Error al iniciar sesión' });
+    const { email, password } = validar(loginSchema, req.body);
+
+    const user = await User.scope("conPassword").findOne({
+      where: { email, status: "ACTIVE" },
+      include: userRelationsInclude,
+    });
+
+    if (!user || !(await user.checkPassword(password))) {
+      throw new HttpError(401, "Credenciales inválidas");
     }
+
+    const accessToken = firmarAccessToken({ id: user.id });
+    const deviceInfo = req.header("user-agent") ?? undefined;
+    const refreshToken = await crearRefreshToken(user.id, deviceInfo);
+
+    res.status(200).json({
+      user: serializeUser(user),
+      accessToken,
+      refreshToken,
+    });
   }
 
+  public async refresh(req: Request, res: Response): Promise<void> {
+    const { refreshToken } = validar(refreshTokenSchema, req.body);
+    const { userId, refreshToken: nextRefreshToken } = await rotarRefreshToken(refreshToken);
+    const accessToken = firmarAccessToken({ id: userId });
+
+    res.status(200).json({
+      accessToken,
+      refreshToken: nextRefreshToken,
+    });
+  }
+
+  public async logout(req: Request, res: Response): Promise<void> {
+    const { refreshToken } = validar(refreshTokenSchema, req.body);
+    await revocarRefreshToken(refreshToken);
+    res.status(204).send();
+  }
+
+  public async me(req: Request, res: Response): Promise<void> {
+    const { id } = usuarioDe(req);
+    const user = await User.findOne({
+      where: { id, status: "ACTIVE" },
+      include: userRelationsInclude,
+    });
+
+    if (!user) {
+      throw new HttpError(401, "Sesión requerida");
+    }
+
+    res.status(200).json(serializeUser(user));
+  }
 }

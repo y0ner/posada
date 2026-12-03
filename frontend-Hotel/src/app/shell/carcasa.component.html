@@ -1,0 +1,136 @@
+<div class="app-shell" [class.app-shell--demo]="esDemo">
+  <div class="topbar-zona">
+    <header class="topbar">
+      <div class="topbar-marca">
+        <a routerLink="/hoy" class="marca-link">
+          <span class="marca-icono" aria-hidden="true"><i class="pi pi-key"></i></span>
+          <span class="marca-nombre">Posada</span>
+        </a>
+
+        <span class="topbar-sep" aria-hidden="true"></span>
+
+        <div class="topbar-hotel">
+          @if (esAdmin() && hoteles().length > 0) {
+            <label for="selector-hotel-activo" class="sr-only">Hotel activo</label>
+            <select
+              id="selector-hotel-activo"
+              class="topbar-hotel-select"
+              [ngModel]="hotelActivoId()"
+              (ngModelChange)="cambiarHotel($event)"
+            >
+              @for (hotel of hoteles(); track hotel.id ?? hotel.name) {
+                <option [ngValue]="hotel.id">{{ hotel.name }}</option>
+              }
+            </select>
+          } @else {
+            <strong>{{ hotelActivoNombre() }}</strong>
+          }
+          @if (hotelActivoCiudad()) {
+            <span>{{ hotelActivoCiudad() }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="topbar-acciones">
+        <span class="topbar-fecha">
+          <i class="pi pi-calendar" aria-hidden="true"></i>
+          <span>{{ hoy | fechaLarga }}</span>
+        </span>
+
+        <a routerLink="/reservas/nueva" class="btn btn--primario">
+          <i class="pi pi-plus" aria-hidden="true"></i>
+          <span>Nueva reserva</span>
+        </a>
+
+        <button
+          type="button"
+          class="topbar-usuario-btn"
+          aria-haspopup="menu"
+          aria-label="Menú de usuario"
+          (click)="menuUsuario.toggle($event)"
+        >
+          <span class="topbar-usuario-avatar" aria-hidden="true">
+            <i class="pi pi-user"></i>
+          </span>
+          <span class="topbar-usuario-info">
+            <strong>{{ nombreUsuario() }}</strong>
+            <span>{{ etiquetaRol() }}</span>
+          </span>
+          <i class="pi pi-chevron-down topbar-usuario-caret" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    @if (esDemo) {
+      <div class="demo-franja" role="status">
+        <div class="demo-franja-texto">
+          <i class="pi pi-info-circle" aria-hidden="true"></i>
+          <span>Demo con datos ficticios. Los cambios se guardan solo en este navegador.</span>
+        </div>
+        <button type="button" class="btn btn--sm btn--secundario" (click)="confirmarReinicioDemo()">
+          <i class="pi pi-refresh" aria-hidden="true"></i>
+          <span>Reiniciar demo</span>
+        </button>
+      </div>
+    }
+  </div>
+
+  <aside class="nav-rail" aria-label="Navegación principal">
+    <nav class="nav-list">
+      @for (enlace of enlacesPrincipales; track enlace.ruta) {
+        <a
+          [routerLink]="enlace.ruta"
+          routerLinkActive="nav-item--activo"
+          #rla="routerLinkActive"
+          [attr.aria-current]="rla.isActive ? 'page' : null"
+          class="nav-item"
+        >
+          <i [class]="'pi ' + enlace.icono" aria-hidden="true"></i>
+          <span>{{ enlace.etiqueta }}</span>
+        </a>
+      }
+    </nav>
+
+    @if (esAdmin()) {
+      <nav class="nav-rail-bottom" aria-label="Configuración del hotel">
+        @for (enlace of enlacesAdmin; track enlace.ruta) {
+          <a
+            [routerLink]="enlace.ruta"
+            routerLinkActive="nav-item--activo"
+            #rlaAdmin="routerLinkActive"
+            [attr.aria-current]="rlaAdmin.isActive ? 'page' : null"
+            class="nav-item"
+          >
+            <i [class]="'pi ' + enlace.icono" aria-hidden="true"></i>
+            <span>{{ enlace.etiqueta }}</span>
+          </a>
+        }
+      </nav>
+    }
+  </aside>
+
+  <main class="main-area">
+    <div class="main-contenido">
+      <router-outlet />
+    </div>
+
+    <footer class="shell-footer">
+      <span>Posada · Código abierto (MIT) · Hecho por Yoner Isaza</span>
+      <a href="https://github.com/y0ner/posada" target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+    </footer>
+  </main>
+</div>
+
+<p-menu #menuUsuario [model]="elementosMenuUsuario()" [popup]="true" appendTo="body">
+  <ng-template #start>
+    <div class="menu-usuario-cabecera">
+      <strong>{{ nombreUsuario() }}</strong>
+      <span>{{ etiquetaRol() }}</span>
+    </div>
+  </ng-template>
+</p-menu>
+
+<p-confirmdialog />
+<p-toast />

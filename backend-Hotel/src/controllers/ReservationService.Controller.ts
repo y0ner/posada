@@ -1,149 +1,102 @@
 import { Request, Response } from "express";
-import { ReservationService, ReservationServiceI } from "../models/ReservationService";
-import { Reservation } from "../models/Reservation";
+import { z } from "zod";
+import { sequelize } from "../database/db";
+import { redondear } from "../domain/reservas";
+import { conflicto, noEncontrado } from "../http/errores";
+import { validar } from "../http/validar";
+import { ReservationService } from "../models/ReservationService";
 import { Service } from "../models/Service";
+import {
+  leerIdParam,
+  obtenerReservaAutorizada,
+  serializarItemServicio,
+} from "../services/reservas";
+
+const agregarServicioSchema = z.object({
+  service_id: z
+    .number()
+    .int()
+    .positive("service_id debe ser un entero positivo"),
+  quantity: z.number().int().min(1, "La cantidad mínima es 1"),
+});
 
 export class ReservationServiceController {
-
-  public async getAllReservationServices(req: Request, res: Response) {
-    try {
-      const reservationservices = await ReservationService.findAll({
-        include: [
-          {
-            model: Reservation,
-            attributes: ['id', 'reservation_date', 'start_date', 'end_date']
-          },
-          {
-            model: Service,
-            attributes: ['id', 'name', 'price']
-          }
-        ]
-      });
-      res.status(200).json(reservationservices);
-    } catch (error) {
-      console.error(error);
-      res.status(500).json({ error: "Error fetching reservationservices" });
-    }
-  }
-
-  public async getReservationServiceById(req: Request, res: Response) {
-    try {
-      const { id: pk } = req.params;
-      const reservationservice = await ReservationService.findOne({ where: { id: pk, status: 'ACTIVE' } });
-      if (!reservationservice) {
-        return res.status(404).json({ error: "ReservationService not found" });
-      }
-      res.status(200).json(reservationservice);
-    } catch (error) {
-      console.error(error);
-      res.status(500).json({ error: "Error fetching reservationservice" });
-    }
-  }
-
   public async getServicesByReservation(req: Request, res: Response) {
-    try {
-      const { reservationId } = req.params;
-      const services = await ReservationService.findAll({
-        where: { reservation_id: reservationId },
-        include: [{ model: Service }]
-      });
+    const reservationId = leerIdParam(req.params.id);
+    await obtenerReservaAutorizada(reservationId, req);
 
-      if (!services || services.length === 0) {
-        return res.status(200).json([]); // Return empty array if no services found
-      }
+    const items = await ReservationService.findAll({
+      where: { reservation_id: reservationId, status: "ACTIVE" },
+      include: [{ model: Service }],
+      order: [["id", "ASC"]],
+    });
 
-      res.status(200).json(services);
-    } catch (error) {
-      console.error(error);
-      res.status(500).json({ error: "Error fetching services for reservation" });
-    }
+    res.status(200).json(items.map(serializarItemServicio));
   }
 
   public async createReservationService(req: Request, res: Response) {
-    const { reservationId } = req.params;
-    const { service_id, quantity } = req.body;
+    const reservationId = leerIdParam(req.params.id);
+    const datos = validar(agregarServicioSchema, req.body);
 
-    if (!service_id || !quantity) {
-      return res.status(400).json({ error: "service_id and quantity are required" });
-    }
-
-    try {
-      const reservation = await Reservation.findByPk(reservationId);
-      if (!reservation) {
-        return res.status(404).json({ error: "Reservation not found" });
+    const creado = await sequelize.transaction(async (transaction) => {
+      const reserva = await obtenerReservaAutorizada(reservationId, req, { transaction });
+      if (reserva.status === "CANCELLED" || reserva.status === "CHECKED_OUT") {
+        throw conflicto(
+          "No se pueden agregar servicios a una reserva cancelada o con check-out",
+        );
       }
 
-      const service = await Service.findByPk(service_id);
-      if (!service) {
-        return res.status(404).json({ error: "Service not found" });
+      const servicio = await Service.findByPk(datos.service_id, { transaction });
+      if (!servicio) {
+        throw noEncontrado("Servicio");
+      }
+      if (servicio.status !== "ACTIVE") {
+        throw conflicto("El servicio no está activo");
       }
 
-      // Check if the service is already added
-      let reservationService = await ReservationService.findOne({
-        where: { reservation_id: reservationId, service_id: service_id }
+      const item = await ReservationService.create(
+        {
+          reservation_id: reserva.id,
+          service_id: datos.service_id,
+          quantity: datos.quantity,
+          unit_price: redondear(Number(servicio.price)),
+          status: "ACTIVE",
+        },
+        { transaction },
+      );
+
+      return ReservationService.findByPk(item.id, {
+        include: [{ model: Service }],
+        transaction,
       });
+    });
 
-      if (reservationService) {
-        // If it exists, update quantity
-        reservationService.quantity += quantity;
-        await reservationService.save();
-      } else {
-        // If not, create a new one
-        reservationService = await ReservationService.create({
-          reservation_id: parseInt(reservationId, 10),
-          service_id,
-          quantity,
-          status: 'ACTIVE',
-        } as any);
-      }
-
-      // Update reservation total amount
-      const serviceCost = service.price * quantity;
-      reservation.total_amount = (reservation.total_amount || 0) + serviceCost;
-      await reservation.save();
-
-      res.status(201).json(reservationService);
-    } catch (error) {
-      console.error(error);
-      res.status(500).json({ error: "Error adding service to reservation" });
-    }
+    res.status(201).json(serializarItemServicio(creado!));
   }
 
   public async deleteReservationService(req: Request, res: Response) {
-    const { reservationId, reservationServiceId } = req.params;
+    const reservationId = leerIdParam(req.params.id);
+    const itemId = leerIdParam(req.params.itemId, "itemId");
 
-    try {
-      const reservationService = await ReservationService.findOne({
-        where: { id: reservationServiceId, reservation_id: reservationId },
-        include: [Service, Reservation]
+    await sequelize.transaction(async (transaction) => {
+      const reserva = await obtenerReservaAutorizada(reservationId, req, { transaction });
+      if (reserva.status === "CANCELLED" || reserva.status === "CHECKED_OUT") {
+        throw conflicto(
+          "No se pueden quitar servicios de una reserva cancelada o con check-out",
+        );
+      }
+
+      const item = await ReservationService.findOne({
+        where: { id: itemId, reservation_id: reserva.id, status: "ACTIVE" },
+        transaction,
       });
-
-      if (!reservationService) {
-        return res.status(404).json({ error: "ReservationService not found" });
+      if (!item) {
+        throw noEncontrado("Servicio de la reserva");
       }
 
-      const reservation = await Reservation.findByPk(reservationId);
-      if (!reservation) {
-        return res.status(404).json({ error: "Parent reservation not found" });
-      }
-      
-      const service = await Service.findByPk(reservationService.service_id);
-      if (!service) {
-        return res.status(404).json({ error: "Service not found" });
-      }
+      await item.update({ status: "INACTIVE" }, { transaction });
+    });
 
-      // Subtract the cost from the reservation's total amount
-      const serviceCost = service.price * reservationService.quantity;
-      reservation.total_amount -= serviceCost;
-      await reservation.save();
-
-      // Delete the reservation service entry
-      await reservationService.destroy();
-
-      res.status(204).send();
-    } catch (error) {
-      console.error(error);
-      res.status(500).json({ error: "Error deleting service from reservation" });
-    }
+    res.status(204).send();
   }
 }

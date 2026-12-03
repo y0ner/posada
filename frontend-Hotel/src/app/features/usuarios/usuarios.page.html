@@ -1,0 +1,374 @@
+<ui-encabezado-pagina
+  titulo="Usuarios"
+  [resumen]="resumenEncabezado()"
+  etiquetaResumen="Resumen de cuentas"
+>
+  <button
+    acciones
+    type="button"
+    class="btn btn--primario usuarios-nuevo-btn"
+    (click)="abrirCrear()"
+  >
+    <i class="pi pi-user-plus" aria-hidden="true"></i>
+    <span>Nuevo usuario</span>
+  </button>
+</ui-encabezado-pagina>
+
+<ui-panel
+  titulo="Cuentas de acceso"
+  icono="pi-shield"
+  [conteo]="'(' + usuariosFiltrados().length + ')'"
+  tituloId="titulo-cuentas-usuarios"
+>
+  <div class="toolbar">
+    <div class="toolbar-grupo usuarios-filtros-principales">
+      <div class="buscador usuarios-buscador">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <label for="buscar-usuario" class="sr-only">
+          Buscar usuario por nombre, correo u hotel
+        </label>
+        <input
+          id="buscar-usuario"
+          type="search"
+          class="input"
+          placeholder="Buscar por usuario, correo u hotel…"
+          [value]="busqueda()"
+          (input)="alEscribirBusqueda($event)"
+        />
+      </div>
+
+      <div class="filtros-pills" role="group" aria-label="Filtrar por rol">
+        <button
+          type="button"
+          class="filtro-pill"
+          [class.filtro-pill--activo]="filtroRol() === 'todos'"
+          [attr.aria-pressed]="filtroRol() === 'todos'"
+          (click)="cambiarFiltroRol('todos')"
+        >
+          Todos los roles
+        </button>
+        @for (rol of opcionesRolesFiltro(); track rol) {
+          <button
+            type="button"
+            class="filtro-pill"
+            [class.filtro-pill--activo]="filtroRol() === rol"
+            [attr.aria-pressed]="filtroRol() === rol"
+            (click)="cambiarFiltroRol(rol)"
+          >
+            {{ etiquetaRol(rol) }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="filtros-pills" role="group" aria-label="Filtrar por estado">
+      <button
+        type="button"
+        class="filtro-pill"
+        [class.filtro-pill--activo]="filtroEstado() === 'ACTIVE'"
+        [attr.aria-pressed]="filtroEstado() === 'ACTIVE'"
+        (click)="cambiarFiltroEstado('ACTIVE')"
+      >
+        Activos
+      </button>
+      <button
+        type="button"
+        class="filtro-pill"
+        [class.filtro-pill--activo]="filtroEstado() === 'INACTIVE'"
+        [attr.aria-pressed]="filtroEstado() === 'INACTIVE'"
+        (click)="cambiarFiltroEstado('INACTIVE')"
+      >
+        Inactivos
+      </button>
+      <button
+        type="button"
+        class="filtro-pill"
+        [class.filtro-pill--activo]="filtroEstado() === 'ALL'"
+        [attr.aria-pressed]="filtroEstado() === 'ALL'"
+        (click)="cambiarFiltroEstado('ALL')"
+      >
+        Todos
+      </button>
+    </div>
+  </div>
+
+  @if (cargando()) {
+    <div class="usuarios-esqueleto" role="status" aria-label="Cargando cuentas de usuario">
+      @for (fila of filasEsqueleto; track fila) {
+        <div class="usuarios-esqueleto-fila">
+          <p-skeleton width="22%" height="1.1rem" />
+          <p-skeleton width="28%" height="1rem" />
+          <p-skeleton width="16%" height="1.25rem" borderRadius="999px" />
+          <p-skeleton width="18%" height="1rem" />
+          <p-skeleton width="10%" height="1.25rem" borderRadius="999px" />
+        </div>
+      }
+    </div>
+  } @else if (errorCarga()) {
+    <div class="usuarios-error" role="alert">
+      <div class="usuarios-error-detalle">
+        <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+        <span>{{ errorCarga() }}</span>
+      </div>
+      <button type="button" class="btn btn--secundario" (click)="cargarDatosIniciales()">
+        <i class="pi pi-refresh" aria-hidden="true"></i>
+        <span>Reintentar</span>
+      </button>
+    </div>
+  } @else if (usuariosFiltrados().length === 0) {
+    <ui-vacio
+      [mensaje]="
+        hayFiltrosLocalesActivos()
+          ? 'No hay cuentas que coincidan con los filtros aplicados.'
+          : 'No hay cuentas registradas con este estado.'
+      "
+      icono="pi-users"
+    >
+      @if (hayFiltrosLocalesActivos()) {
+        <button
+          type="button"
+          class="btn btn--sm btn--secundario usuarios-limpiar-btn"
+          (click)="limpiarFiltrosLocales()"
+        >
+          Limpiar filtros
+        </button>
+      }
+    </ui-vacio>
+  } @else {
+    <div class="tabla-wrap">
+      <table class="tabla tabla--responsiva usuarios-tabla">
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Correo</th>
+            <th>Roles</th>
+            <th>Hotel</th>
+            <th>Estado</th>
+            <th class="num">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (usuario of usuariosFiltrados(); track usuario.id) {
+            <tr [class.fila--usuario-actual]="esUsuarioActual(usuario)">
+              <td data-label="Usuario">
+                <div class="usuario-celda-nombre">
+                  <strong>{{ usuario.username }}</strong>
+                  @if (esUsuarioActual(usuario)) {
+                    <span class="etiqueta-tu">Tu cuenta</span>
+                  }
+                </div>
+              </td>
+              <td data-label="Correo">
+                <span class="usuario-correo">{{ usuario.email }}</span>
+              </td>
+              <td data-label="Roles">
+                <div class="roles-grupo">
+                  @for (rol of usuario.roles; track rol) {
+                    <ui-insignia [estado]="estadoInsigniaRol(rol)" [texto]="etiquetaRol(rol)" />
+                  }
+                </div>
+              </td>
+              <td data-label="Hotel">{{ nombreHotel(usuario) }}</td>
+              <td data-label="Estado">
+                <ui-insignia
+                  [estado]="usuario.status === 'ACTIVE' ? 'libre' : 'fuera'"
+                  [texto]="usuario.status === 'ACTIVE' ? 'Activo' : 'Inactivo'"
+                  [punto]="true"
+                />
+              </td>
+              <td data-label="" class="num usuario-celda-acciones">
+                <div class="acciones-fila">
+                  <button
+                    type="button"
+                    class="btn btn--sm btn--secundario"
+                    [attr.aria-label]="'Editar a ' + usuario.username"
+                    (click)="abrirEditar(usuario)"
+                  >
+                    <i class="pi pi-pencil" aria-hidden="true"></i>
+                    <span>Editar</span>
+                  </button>
+                  @if (usuario.status === 'ACTIVE' && !esUsuarioActual(usuario)) {
+                    <button
+                      type="button"
+                      class="btn btn--sm btn--alerta"
+                      [disabled]="desactivandoId() === usuario.id"
+                      [attr.aria-label]="'Desactivar a ' + usuario.username"
+                      (click)="confirmarDesactivar(usuario)"
+                    >
+                      <i class="pi pi-ban" aria-hidden="true"></i>
+                      <span>Desactivar</span>
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</ui-panel>
+
+<p-drawer
+  [visible]="panelAbierto()"
+  (visibleChange)="alCambiarVisibilidadPanel($event)"
+  position="right"
+  [modal]="true"
+  [dismissible]="!guardando()"
+  [closeOnEscape]="!guardando()"
+  [header]="tituloPanel()"
+  ariaCloseLabel="Cerrar panel de usuario"
+  styleClass="usuarios-drawer"
+>
+  @if (errorGeneralFormulario()) {
+    <div class="usuario-form-error" role="alert">
+      <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+      <span>{{ errorGeneralFormulario() }}</span>
+    </div>
+  }
+
+  <form class="usuario-form" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+    <ui-campo
+      etiqueta="Nombre de usuario"
+      forId="usuario-username"
+      [requerido]="true"
+      [error]="errorCampo('username')"
+    >
+      <input
+        id="usuario-username"
+        type="text"
+        class="input"
+        [class.input--error]="!!errorCampo('username')"
+        formControlName="username"
+        autocomplete="username"
+        placeholder="Ej. Laura Ríos"
+      />
+    </ui-campo>
+
+    <ui-campo
+      etiqueta="Correo electrónico"
+      forId="usuario-email"
+      [requerido]="true"
+      [error]="errorCampo('email')"
+    >
+      <input
+        id="usuario-email"
+        type="email"
+        class="input"
+        [class.input--error]="!!errorCampo('email')"
+        formControlName="email"
+        autocomplete="email"
+        placeholder="cuenta@posada.com"
+      />
+    </ui-campo>
+
+    <ui-campo
+      etiqueta="Contraseña"
+      forId="usuario-password"
+      [requerido]="modoPanel() === 'crear'"
+      [ayuda]="
+        modoPanel() === 'crear'
+          ? 'Mínimo 8 caracteres.'
+          : 'Dejar vacía para no cambiarla. Mínimo 8 caracteres si la cambias.'
+      "
+      [error]="errorCampo('password')"
+    >
+      <div class="password-campo">
+        <input
+          id="usuario-password"
+          [type]="mostrarPassword() ? 'text' : 'password'"
+          class="input"
+          [class.input--error]="!!errorCampo('password')"
+          formControlName="password"
+          autocomplete="new-password"
+          [placeholder]="
+            modoPanel() === 'editar' ? 'Dejar vacía para no cambiarla' : 'Mínimo 8 caracteres'
+          "
+        />
+        <button
+          type="button"
+          class="btn btn--secundario password-toggle"
+          [attr.aria-label]="mostrarPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          [attr.aria-pressed]="mostrarPassword()"
+          (click)="alternarVisibilidadPassword()"
+        >
+          <i [class]="mostrarPassword() ? 'pi pi-eye-slash' : 'pi pi-eye'" aria-hidden="true"></i>
+        </button>
+      </div>
+    </ui-campo>
+
+    <ui-campo
+      etiqueta="Hotel"
+      forId="usuario-hotel"
+      [requerido]="true"
+      [error]="errorCampo('hotel_id')"
+    >
+      <select
+        id="usuario-hotel"
+        class="select"
+        [class.input--error]="!!errorCampo('hotel_id')"
+        formControlName="hotel_id"
+      >
+        <option [ngValue]="null">Selecciona un hotel</option>
+        @for (hotel of hoteles(); track hotel.id ?? hotel.name) {
+          <option [ngValue]="hotel.id">{{ hotel.name }}</option>
+        }
+      </select>
+    </ui-campo>
+
+    <ui-campo etiqueta="Roles" [requerido]="true" [error]="errorCampo('roles')">
+      <div class="roles-selector" role="group" aria-label="Roles del usuario">
+        @for (rol of rolesDisponibles(); track rol.id) {
+          <label class="rol-opcion" [class.rol-opcion--activa]="rolSeleccionado(rol.name)">
+            <input
+              type="checkbox"
+              class="rol-checkbox"
+              [checked]="rolSeleccionado(rol.name)"
+              (change)="alternarRol(rol.name)"
+            />
+            <span class="rol-opcion-texto">
+              <strong>{{ etiquetaRol(rol.name) }}</strong>
+              <small>{{ rol.name }}</small>
+            </span>
+          </label>
+        }
+      </div>
+    </ui-campo>
+
+    @if (modoPanel() === 'editar') {
+      <ui-campo
+        etiqueta="Estado de la cuenta"
+        forId="usuario-status"
+        [ayuda]="editandoUsuarioActual() ? 'No puedes desactivar tu propia cuenta.' : null"
+        [error]="errorCampo('status')"
+      >
+        <select
+          id="usuario-status"
+          class="select"
+          [class.input--error]="!!errorCampo('status')"
+          formControlName="status"
+        >
+          <option value="ACTIVE">Activo</option>
+          <option value="INACTIVE">Inactivo</option>
+        </select>
+      </ui-campo>
+    }
+
+    <div class="usuario-form-acciones">
+      <button
+        type="button"
+        class="btn btn--secundario"
+        [disabled]="guardando()"
+        (click)="cerrarPanel()"
+      >
+        Cancelar
+      </button>
+      <button type="submit" class="btn btn--primario" [disabled]="guardando()">
+        <i class="pi pi-check" aria-hidden="true"></i>
+        <span>
+          {{ guardando() ? 'Guardando…' : modoPanel() === 'crear' ? 'Crear usuario' : 'Guardar cambios' }}
+        </span>
+      </button>
+    </div>
+  </form>
+</p-drawer>

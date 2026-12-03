@@ -458,8 +458,13 @@ describe('HoyPage', () => {
       { error: 'Error consultando el tablero' },
       { status: 500, statusText: 'Server Error' }
     );
-    const reqRooms = httpTesting.expectOne((r) => r.url === `${environment.apiUrl}/rooms`);
-    reqRooms.flush([]);
+    const reqsRooms = httpTesting.match((r) => r.url === `${environment.apiUrl}/rooms`);
+    expect(reqsRooms.length).toBe(1);
+    for (const req of reqsRooms) {
+      if (!req.cancelled) {
+        req.flush([]);
+      }
+    }
 
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;

@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -27,6 +28,7 @@ import {
   UiVacio,
   tipoLlaveroDesdeNombre
 } from '../../ui';
+import { FilaOperativaComponent } from './fila-operativa.component';
 import { ReservaTableroResumen, RespuestaTablero, TableroApi } from './tablero.api';
 import {
   agruparGanchosPorPiso,
@@ -49,6 +51,7 @@ import {
   selector: 'app-hoy-page',
   standalone: true,
   imports: [
+    NgTemplateOutlet,
     RouterLink,
     UiEncabezadoPagina,
     UiPanel,
@@ -56,7 +59,8 @@ import {
     UiInsignia,
     UiVacio,
     DineroPipe,
-    FechaCortaPipe
+    FechaCortaPipe,
+    FilaOperativaComponent
   ],
   templateUrl: './hoy.page.html',
   styleUrl: './hoy.page.css',

@@ -17,22 +17,14 @@
   font-size: 13.5px;
 }
 
-.hoy-secciones {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* ==========================================================================
-   Esqueleto de carga y error
-   ========================================================================== */
-
+.hoy-secciones,
 .hoy-esqueleto {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+/* Esqueleto de carga y error */
 .esqueleto-panel {
   background: var(--superficie);
   border: 1px solid var(--borde);
@@ -43,11 +35,15 @@
   gap: 12px;
 }
 
-.esqueleto-linea {
-  height: 16px;
+.esqueleto-linea,
+.esqueleto-gancho {
   border-radius: var(--radio-control);
   background: var(--superficie-tenue);
   border: 1px solid var(--borde);
+}
+
+.esqueleto-linea {
+  height: 16px;
 }
 
 .esqueleto-linea--titulo {
@@ -55,17 +51,21 @@
   height: 20px;
 }
 
-.esqueleto-ganchos {
+.esqueleto-gancho {
+  height: 92px;
+}
+
+.esqueleto-ganchos,
+.ganchos-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 8px;
 }
 
-.esqueleto-gancho {
-  height: 92px;
-  border-radius: var(--radio-control);
-  background: var(--superficie-tenue);
-  border: 1px solid var(--borde);
+.hoy-error-panel,
+.hoy-alertas-panel {
+  border-color: var(--estado-sale);
+  background: var(--superficie-error);
 }
 
 .hoy-error-panel {
@@ -74,8 +74,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px 16px;
-  border-color: var(--estado-sale);
-  background: var(--superficie-error);
 }
 
 .hoy-error-contenido {
@@ -96,10 +94,7 @@
   color: var(--texto);
 }
 
-/* ==========================================================================
-   Tablero de llaves por piso
-   ========================================================================== */
-
+/* Tablero de llaves por piso */
 .tablero-leyenda {
   display: flex;
   flex-wrap: wrap;
@@ -163,12 +158,6 @@
 .piso-cabecera span {
   color: var(--texto-suave);
   font-size: 12.5px;
-}
-
-.ganchos-grid {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 8px;
 }
 
 .gancho-enlace {
@@ -243,10 +232,7 @@
   color: var(--texto-en-nogal-suave);
 }
 
-/* ==========================================================================
-   Columnas operativas (Llegadas, Alertas + Salidas, En casa)
-   ========================================================================== */
-
+/* Columnas operativas */
 .hoy-columnas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -261,11 +247,6 @@
   min-width: 0;
 }
 
-.hoy-alertas-panel {
-  border-color: var(--estado-sale);
-  background: var(--superficie-error);
-}
-
 .hoy-alertas-cabecera {
   margin-bottom: 10px;
 }
@@ -274,112 +255,9 @@
   color: var(--estado-sale-texto);
 }
 
-.llavero-mini {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 26px;
-  padding: 0 9px 0 6px;
-  border-radius: 999px;
-  color: var(--texto-en-esmalte);
-  font-family: var(--fuente-numero);
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
-}
-
-.llavero-mini::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--superficie-tenue);
-  border: 1.5px solid var(--laton-brillo);
-}
-
-.llavero-mini--alerta {
-  background: var(--estado-sale);
-}
-
 .lista-operativa {
   display: flex;
   flex-direction: column;
-}
-
-.lista-fila {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: var(--alto-fila);
-  padding: 6px 4px;
-  border-bottom: 1px solid var(--borde);
-}
-
-.lista-fila:last-child {
-  border-bottom: none;
-}
-
-.lista-fila-info {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.lista-fila-texto {
-  min-width: 0;
-}
-
-.lista-enlace {
-  display: block;
-  text-decoration: none;
-  color: var(--texto);
-}
-
-.lista-enlace:hover strong {
-  text-decoration: underline;
-  text-decoration-color: var(--laton);
-}
-
-.lista-fila-texto strong {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--texto);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.lista-fila-texto > span {
-  display: block;
-  font-size: 12px;
-  color: var(--texto-suave);
-  font-variant-numeric: tabular-nums;
-}
-
-.lista-fila-acciones {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.lista-fila--alerta {
-  margin: 4px -6px;
-  padding: 7px 10px;
-  background: var(--estado-sale-suave);
-  border: 1px solid var(--estado-sale);
-  border-radius: var(--radio-control);
-}
-
-.lista-fila--alerta .saldo-alerta {
-  color: var(--estado-sale-texto);
-  font-weight: 600;
 }
 
 .mas-estadias {
@@ -404,10 +282,7 @@
   color: var(--texto);
 }
 
-/* ==========================================================================
-   Bloque inferior: Ingresos y Próximos 7 días
-   ========================================================================== */
-
+/* Bloque inferior: Ingresos y Próximos 7 días */
 .hoy-inferior {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -486,10 +361,7 @@
   color: var(--texto);
 }
 
-/* ==========================================================================
-   Responsivo (1180 px, 820 px, 412 px móvil)
-   ========================================================================== */
-
+/* Responsivo (1180 px, 820 px, 412 px móvil) */
 @media (max-width: 1180px) {
   .ganchos-grid,
   .esqueleto-ganchos {
@@ -497,7 +369,7 @@
   }
 
   .hoy-columnas {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hoy-inferior {
@@ -516,33 +388,13 @@
     display: contents;
   }
 
-  .hoy-bloque--alertas {
-    order: 1;
-  }
-
-  .hoy-bloque--salidas {
-    order: 2;
-  }
-
-  .hoy-bloque--llegadas {
-    order: 3;
-  }
-
-  .hoy-bloque--encasa {
-    order: 4;
-  }
-
-  .hoy-bloque--tablero {
-    order: 5;
-  }
-
-  .hoy-bloque--ingresos {
-    order: 6;
-  }
-
-  .hoy-bloque--proximos {
-    order: 7;
-  }
+  .hoy-bloque--alertas { order: 1; }
+  .hoy-bloque--salidas { order: 2; }
+  .hoy-bloque--llegadas { order: 3; }
+  .hoy-bloque--encasa { order: 4; }
+  .hoy-bloque--tablero { order: 5; }
+  .hoy-bloque--ingresos { order: 6; }
+  .hoy-bloque--proximos { order: 7; }
 }
 
 @media (max-width: 560px) {
@@ -586,17 +438,6 @@
 
   .llavero-detalle {
     display: none;
-  }
-
-  .lista-fila {
-    flex-wrap: wrap;
-    align-items: center;
-    padding: 8px 2px;
-  }
-
-  .lista-fila-acciones {
-    width: 100%;
-    justify-content: space-between;
   }
 
   .ingresos-franja {

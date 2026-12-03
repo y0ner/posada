@@ -159,40 +159,40 @@
           } @else {
             <div class="lista-operativa">
               @for (r of llegadas(); track r.id) {
-                <div class="lista-fila">
-                  <div class="lista-fila-info">
-                    <ui-llavero
-                      [numero]="r.room.number"
-                      [tipo]="tipoDe(r.room.roomtype.name)"
-                      tamano="compacto"
-                    />
-                    <div class="lista-fila-texto">
-                      <a class="lista-enlace" [routerLink]="['/reservas', r.id]">
-                        <strong>{{ r.client.first_name }} {{ r.client.last_name }}</strong>
-                      </a>
-                      <span>
-                        {{ r.nights }} {{ r.nights === 1 ? 'noche' : 'noches' }} ·
-                        {{ r.balance > 0 ? ('Saldo ' + (r.balance | dinero)) : 'Pagada' }}@if (r.status !== 'CHECKED_IN' && habitacionOcupadaPorSalida(r.room.id)) { · Tras salida {{ r.room.number }} }
-                      </span>
-                    </div>
-                  </div>
-                  <div class="lista-fila-acciones">
-                    <ui-insignia [estado]="r.payment_status" />
-                    @if (r.status === 'CHECKED_IN') {
-                      <ui-insignia estado="CHECKED_IN" texto="En casa" />
-                    } @else {
-                      <button
-                        type="button"
-                        class="btn btn--sm btn--primario hoy-accion-btn"
-                        [disabled]="habitacionOcupadaPorSalida(r.room.id) || accionEnCurso() === r.id"
-                        [attr.title]="habitacionOcupadaPorSalida(r.room.id) ? 'La habitación ' + r.room.number + ' aún tiene salida pendiente' : null"
-                        (click)="confirmarCheckIn(r)"
-                      >
-                        Check-in
-                      </button>
-                    }
-                  </div>
-                </div>
+                <app-fila-operativa
+                  [numero]="r.room.number"
+                  [tipo]="tipoDe(r.room.roomtype.name)"
+                  [titulo]="r.client.first_name + ' ' + r.client.last_name"
+                  [ruta]="['/reservas', r.id]"
+                  [subtitulo]="
+                    r.nights +
+                    (r.nights === 1 ? ' noche' : ' noches') +
+                    ' · ' +
+                    (r.balance > 0 ? 'Saldo ' + (r.balance | dinero) : 'Pagada') +
+                    (r.status !== 'CHECKED_IN' && habitacionOcupadaPorSalida(r.room.id)
+                      ? ' · Tras salida ' + r.room.number
+                      : '')
+                  "
+                >
+                  <ui-insignia [estado]="r.payment_status" />
+                  @if (r.status === 'CHECKED_IN') {
+                    <ui-insignia estado="CHECKED_IN" texto="En casa" />
+                  } @else {
+                    <button
+                      type="button"
+                      class="btn btn--sm btn--primario hoy-accion-btn"
+                      [disabled]="habitacionOcupadaPorSalida(r.room.id) || accionEnCurso() === r.id"
+                      [attr.title]="
+                        habitacionOcupadaPorSalida(r.room.id)
+                          ? 'La habitación ' + r.room.number + ' aún tiene salida pendiente'
+                          : null
+                      "
+                      (click)="confirmarCheckIn(r)"
+                    >
+                      Check-in
+                    </button>
+                  }
+                </app-fila-operativa>
               }
             </div>
           }
@@ -212,16 +212,15 @@
             </div>
             <div class="lista-operativa">
               @for (alerta of alertas(); track alerta.reservation_id) {
-                <div class="lista-fila lista-fila--alerta">
-                  <div class="lista-fila-info">
-                    <span class="llavero-mini llavero-mini--alerta">{{ alerta.room_number }}</span>
-                    <div class="lista-fila-texto">
-                      <a class="lista-enlace" [routerLink]="['/reservas', alerta.reservation_id]">
-                        <strong>{{ alerta.guest }}</strong>
-                      </a>
-                      <span class="saldo-alerta">Saldo {{ alerta.balance | dinero }}</span>
-                    </div>
-                  </div>
+                <app-fila-operativa
+                  [numero]="alerta.room_number"
+                  tipo="alerta"
+                  [resaltada]="true"
+                  [titulo]="alerta.guest"
+                  [ruta]="['/reservas', alerta.reservation_id]"
+                  [subtitulo]="'Saldo ' + (alerta.balance | dinero)"
+                  [alertaSubtitulo]="true"
+                >
                   <a
                     [routerLink]="['/reservas', alerta.reservation_id]"
                     [queryParams]="{ accion: 'cobrar' }"
@@ -230,7 +229,7 @@
                     <i class="pi pi-wallet" aria-hidden="true"></i>
                     <span>Cobrar</span>
                   </a>
-                </div>
+                </app-fila-operativa>
               }
             </div>
           </section>
@@ -254,53 +253,39 @@
             } @else {
               <div class="lista-operativa">
                 @for (r of salidas(); track r.id) {
-                  <div
-                    class="lista-fila"
-                    [class.lista-fila--alerta]="r.balance > 0 && r.status === 'CHECKED_IN'"
+                  <app-fila-operativa
+                    [numero]="r.room.number"
+                    [tipo]="tipoDe(r.room.roomtype.name)"
+                    [resaltada]="r.balance > 0 && r.status === 'CHECKED_IN'"
+                    [titulo]="r.client.first_name + ' ' + r.client.last_name"
+                    [ruta]="['/reservas', r.id]"
+                    [subtitulo]="r.nights + (r.nights === 1 ? ' noche · ' : ' noches · ')"
+                    [subtituloDestacado]="'Saldo ' + ((r.balance > 0 ? r.balance : 0) | dinero)"
+                    [alertaDestacado]="r.balance > 0"
                   >
-                    <div class="lista-fila-info">
-                      <ui-llavero
-                        [numero]="r.room.number"
-                        [tipo]="tipoDe(r.room.roomtype.name)"
-                        tamano="compacto"
-                      />
-                      <div class="lista-fila-texto">
-                        <a class="lista-enlace" [routerLink]="['/reservas', r.id]">
-                          <strong>{{ r.client.first_name }} {{ r.client.last_name }}</strong>
-                        </a>
-                        <span>
-                          {{ r.nights }} {{ r.nights === 1 ? 'noche' : 'noches' }} ·
-                          <span [class.saldo-alerta]="r.balance > 0">
-                            {{ r.balance > 0 ? ('Saldo ' + (r.balance | dinero)) : ('Saldo ' + (0 | dinero)) }}
-                          </span>
-                        </span>
-                      </div>
-                    </div>
-                    <div class="lista-fila-acciones">
-                      <ui-insignia [estado]="r.payment_status" />
-                      @if (r.status === 'CHECKED_OUT' && r.balance <= 0) {
-                        <ui-insignia estado="CHECKED_OUT" texto="Salió" />
-                      } @else if (r.balance > 0) {
-                        <a
-                          [routerLink]="['/reservas', r.id]"
-                          [queryParams]="{ accion: 'cobrar' }"
-                          class="btn btn--sm btn--alerta hoy-accion-btn"
-                        >
-                          <i class="pi pi-wallet" aria-hidden="true"></i>
-                          <span>Cobrar</span>
-                        </a>
-                      } @else {
-                        <button
-                          type="button"
-                          class="btn btn--sm btn--secundario hoy-accion-btn"
-                          [disabled]="accionEnCurso() === r.id"
-                          (click)="confirmarCheckOut(r)"
-                        >
-                          Check-out
-                        </button>
-                      }
-                    </div>
-                  </div>
+                    <ui-insignia [estado]="r.payment_status" />
+                    @if (r.status === 'CHECKED_OUT' && r.balance <= 0) {
+                      <ui-insignia estado="CHECKED_OUT" texto="Salió" />
+                    } @else if (r.balance > 0) {
+                      <a
+                        [routerLink]="['/reservas', r.id]"
+                        [queryParams]="{ accion: 'cobrar' }"
+                        class="btn btn--sm btn--alerta hoy-accion-btn"
+                      >
+                        <i class="pi pi-wallet" aria-hidden="true"></i>
+                        <span>Cobrar</span>
+                      </a>
+                    } @else {
+                      <button
+                        type="button"
+                        class="btn btn--sm btn--secundario hoy-accion-btn"
+                        [disabled]="accionEnCurso() === r.id"
+                        (click)="confirmarCheckOut(r)"
+                      >
+                        Check-out
+                      </button>
+                    }
+                  </app-fila-operativa>
                 }
               </div>
             }
@@ -319,48 +304,36 @@
             Cuadro
           </a>
 
+          <ng-template #filaEnCasa let-r>
+            <app-fila-operativa
+              [numero]="r.room.number"
+              [tipo]="tipoDe(r.room.roomtype.name)"
+              [titulo]="r.client.first_name + ' ' + r.client.last_name"
+              [ruta]="['/reservas', r.id]"
+              [subtitulo]="
+                r.nights +
+                (r.nights === 1 ? ' noche' : ' noches') +
+                ' · ' +
+                (r.balance > 0 ? 'Saldo ' + (r.balance | dinero) : 'Total ' + (r.total_amount | dinero))
+              "
+            >
+              <ui-insignia [estado]="r.payment_status" />
+              <a
+                [routerLink]="['/reservas', r.id]"
+                [queryParams]="r.balance > 0 ? { accion: 'cobrar' } : null"
+                class="btn btn--sm btn--secundario hoy-accion-btn"
+              >
+                {{ r.balance > 0 ? 'Abonar' : 'Detalle' }}
+              </a>
+            </app-fila-operativa>
+          </ng-template>
+
           @if (enCasa().length === 0) {
             <ui-vacio mensaje="No hay huéspedes en casa para este día." />
           } @else {
             <div class="lista-operativa">
               @for (r of enCasaPrincipales(); track r.id) {
-                <div class="lista-fila">
-                  <div class="lista-fila-info">
-                    <ui-llavero
-                      [numero]="r.room.number"
-                      [tipo]="tipoDe(r.room.roomtype.name)"
-                      tamano="compacto"
-                    />
-                    <div class="lista-fila-texto">
-                      <a class="lista-enlace" [routerLink]="['/reservas', r.id]">
-                        <strong>{{ r.client.first_name }} {{ r.client.last_name }}</strong>
-                      </a>
-                      <span>
-                        {{ r.nights }} {{ r.nights === 1 ? 'noche' : 'noches' }} ·
-                        {{ r.balance > 0 ? ('Saldo ' + (r.balance | dinero)) : ('Total ' + (r.total_amount | dinero)) }}
-                      </span>
-                    </div>
-                  </div>
-                  <div class="lista-fila-acciones">
-                    <ui-insignia [estado]="r.payment_status" />
-                    @if (r.balance > 0) {
-                      <a
-                        [routerLink]="['/reservas', r.id]"
-                        [queryParams]="{ accion: 'cobrar' }"
-                        class="btn btn--sm btn--secundario hoy-accion-btn"
-                      >
-                        Abonar
-                      </a>
-                    } @else {
-                      <a
-                        [routerLink]="['/reservas', r.id]"
-                        class="btn btn--sm btn--secundario hoy-accion-btn"
-                      >
-                        Detalle
-                      </a>
-                    }
-                  </div>
-                </div>
+                <ng-container [ngTemplateOutlet]="filaEnCasa" [ngTemplateOutletContext]="{ $implicit: r }" />
               }
             </div>
 
@@ -372,34 +345,7 @@
                 </summary>
                 <div class="lista-operativa">
                   @for (r of enCasaRestantes(); track r.id) {
-                    <div class="lista-fila">
-                      <div class="lista-fila-info">
-                        <ui-llavero
-                          [numero]="r.room.number"
-                          [tipo]="tipoDe(r.room.roomtype.name)"
-                          tamano="compacto"
-                        />
-                        <div class="lista-fila-texto">
-                          <a class="lista-enlace" [routerLink]="['/reservas', r.id]">
-                            <strong>{{ r.client.first_name }} {{ r.client.last_name }}</strong>
-                          </a>
-                          <span>
-                            {{ r.nights }} {{ r.nights === 1 ? 'noche' : 'noches' }} ·
-                            {{ r.balance > 0 ? ('Saldo ' + (r.balance | dinero)) : ('Total ' + (r.total_amount | dinero)) }}
-                          </span>
-                        </div>
-                      </div>
-                      <div class="lista-fila-acciones">
-                        <ui-insignia [estado]="r.payment_status" />
-                        <a
-                          [routerLink]="['/reservas', r.id]"
-                          [queryParams]="r.balance > 0 ? { accion: 'cobrar' } : null"
-                          class="btn btn--sm btn--secundario hoy-accion-btn"
-                        >
-                          {{ r.balance > 0 ? 'Abonar' : 'Detalle' }}
-                        </a>
-                      </div>
-                    </div>
+                    <ng-container [ngTemplateOutlet]="filaEnCasa" [ngTemplateOutletContext]="{ $implicit: r }" />
                   }
                 </div>
               </details>

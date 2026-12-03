@@ -1,0 +1,23 @@
+<div class="lista-fila" [class.lista-fila--alerta]="resaltada()">
+  <div class="lista-fila-info">
+    @if (esAlerta()) {
+      <span class="lista-fila-llavero llavero-mini llavero-mini--alerta">{{ numero() }}</span>
+    } @else {
+      <ui-llavero
+        class="lista-fila-llavero"
+        [numero]="numero()"
+        [tipo]="tipoLlavero()"
+        tamano="compacto"
+      />
+    }
+    <div class="lista-fila-texto">
+      <a class="lista-enlace" [routerLink]="ruta()" [attr.title]="titulo()">
+        <strong>{{ titulo() }}</strong>
+      </a>
+      <span [class.saldo-alerta]="alertaSubtitulo()">{{ subtitulo() }}@if (subtituloDestacado()) {<span [class.saldo-alerta]="alertaDestacado()">{{ subtituloDestacado() }}</span>}</span>
+    </div>
+  </div>
+  <div class="lista-fila-acciones">
+    <ng-content />
+  </div>
+</div>

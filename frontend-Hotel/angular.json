@@ -30,6 +30,33 @@
           },
           "configurations": {
             "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.production.ts"
+                }
+              ],
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "demo": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.demo.ts"
+                }
+              ],
               "budgets": [
                 {
                   "type": "initial",
@@ -57,6 +84,9 @@
           "configurations": {
             "production": {
               "buildTarget": "frontend-Hotel:build:production"
+            },
+            "demo": {
+              "buildTarget": "frontend-Hotel:build:demo"
             },
             "development": {
               "buildTarget": "frontend-Hotel:build:development"

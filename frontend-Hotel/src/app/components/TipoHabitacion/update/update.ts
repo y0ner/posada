@@ -87,7 +87,7 @@ export class Update implements OnInit {
           setTimeout(() => this.router.navigate(['/TipoHabitacion']), 1000);
         },
         error: (error: any) => {
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.message || 'Error al actualizar' });
+          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.error || error.error?.message || 'Error al actualizar' });
           this.loading = false;
         }
       });

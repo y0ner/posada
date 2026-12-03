@@ -44,7 +44,7 @@ export class Delete implements OnInit {
         setTimeout(() => this.router.navigate(['/TipoHabitacion']), 1500);
       },
       error: (error: any) => {
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.message || 'Error al eliminar el RoomType' });
+        this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.error || error.error?.message || 'Error al eliminar el RoomType' });
         this.loading = false;
         setTimeout(() => this.router.navigate(['/TipoHabitacion']), 2000);
       }

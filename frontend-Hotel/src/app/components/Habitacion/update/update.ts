@@ -111,7 +111,7 @@ export class Update implements OnInit {
           setTimeout(() => this.router.navigate(['/Habitacion']), 1000);
         },
         error: (error: any) => {
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.message || 'Error al actualizar la habitación' });
+          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.error || error.error?.message || 'Error al actualizar la habitación' });
           this.loading = false;
         }
       });

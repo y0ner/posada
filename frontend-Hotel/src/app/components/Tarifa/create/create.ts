@@ -93,12 +93,9 @@ export class Create implements OnInit {
     if (this.form.valid) {
       this.loading = true;
       const formData = this.form.value;
-      
-      // Debug log para ver qué se envía
-      console.log('Form data being sent:', formData);
 
       this.rateService.create(formData).subscribe({
-        next: (response) => {
+        next: () => {
           this.messageService.add({
             severity: 'success',
             summary: 'Éxito',
@@ -109,7 +106,6 @@ export class Create implements OnInit {
           }, 1000);
         },
         error: (error) => {
-          console.error('Error creating Rate:', error);
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
@@ -120,12 +116,6 @@ export class Create implements OnInit {
       });
     } else {
       this.markFormGroupTouched();
-      console.log('Form is invalid. Controls:', Object.keys(this.form.controls).map(key => ({
-        key,
-        valid: this.form.get(key)?.valid,
-        value: this.form.get(key)?.value,
-        errors: this.form.get(key)?.errors
-      })));
       this.messageService.add({
         severity: 'warn',
         summary: 'Advertencia',

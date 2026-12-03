@@ -92,11 +92,10 @@ export class Create implements OnInit {
           }, 1000);
         },
         error: (error) => {
-          console.error('Error creating Room:', error);
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: error.error?.message || 'Error al crear la habitación'
+            detail: error.error?.error || error.error?.message || 'Error al crear la habitación'
           });
           this.loading = false;
         }

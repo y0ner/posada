@@ -40,8 +40,8 @@ export class Update implements OnInit {
   paymentId: number | null = null;
   reservations: ReservationResponseI[] = [];
   paymentMethods = [
-    { label: 'Tarjeta de Crédito', value: 'CREDIT_CARD' },
-    { label: 'Transferencia Bancaria', value: 'BANK_TRANSFER' },
+    { label: 'Tarjeta', value: 'CARD' },
+    { label: 'Transferencia Bancaria', value: 'TRANSFER' },
     { label: 'Efectivo', value: 'CASH' }
   ];
 
@@ -96,23 +96,11 @@ export class Update implements OnInit {
   }
 
   submit(): void {
-    if (this.form.valid && this.paymentId) {
-      this.loading = true;
-      this.paymentService.update(this.paymentId, this.form.value).subscribe({
-        next: () => {
-          this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Pago actualizado correctamente' });
-          setTimeout(() => {
-            this.router.navigate(['/Pago']);
-          }, 1000);
-        },
-        error: (err) => {
-          this.loading = false;
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudo actualizar el pago' });
-        }
-      });
-    } else {
-      this.form.markAllAsTouched();
-    }
+    this.messageService.add({
+      severity: 'warn',
+      summary: 'Operación no permitida',
+      detail: 'Los pagos registrados no se pueden editar; anúlelo y registre uno nuevo.'
+    });
   }
 
   cancel(): void {

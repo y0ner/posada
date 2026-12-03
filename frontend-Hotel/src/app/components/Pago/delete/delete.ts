@@ -38,13 +38,13 @@ export class Delete implements OnInit {
   }
 
   private deleteEntity(): void {
-    this.paymentService.delete(this.entityId).subscribe({
+    this.paymentService.void(this.entityId).subscribe({
       next: () => {
-        this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Payment eliminado correctamente' });
+        this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Pago anulado correctamente' });
         setTimeout(() => this.router.navigate(['/Pago']), 1500);
       },
       error: (error: any) => {
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.message || 'Error al eliminar el Payment' });
+        this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.error || error.error?.message || 'Error al anular el pago' });
         this.loading = false;
         setTimeout(() => this.router.navigate(['/Pago']), 2000);
       }

@@ -64,11 +64,10 @@ export class Create {
           }, 1000);
         },
         error: (error) => {
-          console.error('Error creating Service:', error);
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: error.error?.message || 'Error al crear el servicio'
+            detail: error.error?.error || error.error?.message || 'Error al crear el servicio'
           });
           this.loading = false;
         }

@@ -85,8 +85,8 @@ export class Update implements OnInit {
           this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Servicio actualizado correctamente' });
           setTimeout(() => this.router.navigate(['/Servicio']), 1000);
         },
-        error: (any) => {
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Error al actualizar el servicio' });
+        error: (error: any) => {
+          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.error || error.error?.message || 'Error al actualizar el servicio' });
           this.loading = false;
         }
       });

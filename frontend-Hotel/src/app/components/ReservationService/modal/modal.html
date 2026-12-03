@@ -48,10 +48,10 @@
     </ng-template>
     <ng-template pTemplate="body" let-rs>
       <tr>
-        <td>{{ rs.Service?.name }}</td>
+        <td>{{ rs.service?.name }}</td>
         <td>{{ rs.quantity }}</td>
-        <td>{{ rs.Service?.price | currency:'USD' }}</td>
-        <td>{{ (rs.Service?.price || 0) * rs.quantity | currency:'USD' }}</td>
+        <td>{{ (rs.unit_price ?? rs.service?.price ?? 0) | currency:'USD' }}</td>
+        <td>{{ (rs.unit_price ?? rs.service?.price ?? 0) * rs.quantity | currency:'USD' }}</td>
         <td class="text-center">
           <p-button icon="pi pi-trash" styleClass="p-button-rounded p-button-text p-button-danger" (click)="removeService(rs.id!)"></p-button>
         </td>

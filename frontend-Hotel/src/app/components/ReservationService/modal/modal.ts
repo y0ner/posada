@@ -11,9 +11,9 @@ import { ToastModule } from 'primeng/toast';
 
 import { ReservationServiceService } from '../../../services/ReservationService.service';
 import { ServiceService } from '../../../services/Service.service';
-import { ReservationI } from '../../../models/Reservation';
-import { ServiceI } from '../../../models/Service';
-import { ReservationServiceI } from '../../../models/ReservationService';
+import { ReservationResponseI } from '../../../models/Reservation';
+import { ServiceResponseI } from '../../../models/Service';
+import { ReservationServiceResponseI } from '../../../models/ReservationService';
 
 @Component({
   selector: 'app-reservation-service-modal',
@@ -32,13 +32,13 @@ import { ReservationServiceI } from '../../../models/ReservationService';
   providers: [MessageService]
 })
 export class ReservationServiceModal implements OnInit {
-  reservation!: ReservationI;
-  reservationServices: ReservationServiceI[] = [];
-  availableServices: any[] = [];
-  
+  reservation!: ReservationResponseI;
+  reservationServices: ReservationServiceResponseI[] = [];
+  availableServices: ServiceResponseI[] = [];
+
   selectedServiceId: number | null = null;
   quantity: number = 1;
-  
+
   loading = false;
 
   constructor(
@@ -57,13 +57,17 @@ export class ReservationServiceModal implements OnInit {
 
   loadReservationServices(): void {
     this.loading = true;
-    this.reservationServiceService.getServicesByReservation(this.reservation.id!).subscribe({
+    this.reservationServiceService.getServicesByReservation(this.reservation.id).subscribe({
       next: (data) => {
         this.reservationServices = data;
         this.loading = false;
       },
       error: () => {
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudieron cargar los servicios de la reserva' });
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'No se pudieron cargar los servicios de la reserva'
+        });
         this.loading = false;
       }
     });
@@ -75,50 +79,79 @@ export class ReservationServiceModal implements OnInit {
         this.availableServices = data;
       },
       error: () => {
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudieron cargar los servicios disponibles' });
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'No se pudieron cargar los servicios disponibles'
+        });
       }
     });
   }
 
   addService(): void {
     if (!this.selectedServiceId || this.quantity <= 0) {
-      this.messageService.add({ severity: 'warn', summary: 'Advertencia', detail: 'Seleccione un servicio y una cantidad válida' });
+      this.messageService.add({
+        severity: 'warn',
+        summary: 'Advertencia',
+        detail: 'Seleccione un servicio y una cantidad válida'
+      });
       return;
     }
 
-    this.reservationServiceService.addServiceToReservation(this.reservation.id!, this.selectedServiceId, this.quantity).subscribe({
-      next: () => {
-        this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Servicio añadido correctamente' });
-        this.loadReservationServices(); // Recargar la lista
-        this.selectedServiceId = null;
-        this.quantity = 1;
-      },
-      error: () => {
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudo añadir el servicio' });
-      }
-    });
+    this.reservationServiceService
+      .addServiceToReservation(this.reservation.id, this.selectedServiceId, this.quantity)
+      .subscribe({
+        next: () => {
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Éxito',
+            detail: 'Servicio añadido correctamente'
+          });
+          this.loadReservationServices();
+          this.selectedServiceId = null;
+          this.quantity = 1;
+        },
+        error: (err) => {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: err.error?.error || 'No se pudo añadir el servicio'
+          });
+        }
+      });
   }
 
   removeService(reservationServiceId: number): void {
-    this.reservationServiceService.removeServiceFromReservation(this.reservation.id!, reservationServiceId).subscribe({
-      next: () => {
-        this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Servicio eliminado correctamente' });
-        this.loadReservationServices(); // Recargar la lista
-      },
-      error: () => {
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No se pudo eliminar el servicio' });
-      }
-    });
+    this.reservationServiceService
+      .removeServiceFromReservation(this.reservation.id, reservationServiceId)
+      .subscribe({
+        next: () => {
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Éxito',
+            detail: 'Servicio eliminado correctamente'
+          });
+          this.loadReservationServices();
+        },
+        error: (err) => {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: err.error?.error || 'No se pudo eliminar el servicio'
+          });
+        }
+      });
   }
 
   getTotalServicesCost(): number {
     return this.reservationServices.reduce((total, rs) => {
-      const service = this.availableServices.find(s => s.id === rs.service_id);
-      return total + (service ? service.price * rs.quantity : 0);
+      const service = this.availableServices.find((s) => s.id === rs.service_id);
+      const unitPrice = rs.unit_price ?? service?.price ?? 0;
+      return total + unitPrice * rs.quantity;
     }, 0);
   }
 
-  closeDialog(data: any = null): void {
+  closeDialog(data: unknown = null): void {
     this.ref.close(data);
   }
 }

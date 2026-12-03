@@ -60,9 +60,6 @@ export class Update implements OnInit {
     this.loading = true;
     this.HotelService.getById(this.entityId).subscribe({
       next: (data: HotelResponseI) => {
-        // Excluimos la contraseña para que no se cargue en el formulario
-        // patchValue rellena los campos que coinciden. Como la respuesta no incluye la contraseña,
-        // el campo del formulario se quedará con su valor inicial (vacío).
         this.form.patchValue(data);
         this.loading = false;
       },
@@ -76,12 +73,10 @@ export class Update implements OnInit {
   submit(): void {
     if (this.form.valid) {
       this.loading = true;
-      let formData = this.form.value;
-
-      // Si el campo de contraseña está vacío, no lo enviamos en la actualización
-      if (!formData.password) {
-        delete formData.password;
-      }
+      const formData = {
+        ...this.form.value,
+        stars: Number(this.form.value.stars)
+      };
 
       this.HotelService.update(this.entityId, formData).subscribe({
         next: (response: HotelResponseI) => {
@@ -89,7 +84,7 @@ export class Update implements OnInit {
           setTimeout(() => this.router.navigate(['/Hotel']), 1000);
         },
         error: (error: any) => {
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.message || 'Error al actualizar' });
+          this.messageService.add({ severity: 'error', summary: 'Error', detail: error.error?.error || error.error?.message || 'Error al actualizar' });
           this.loading = false;
         }
       });

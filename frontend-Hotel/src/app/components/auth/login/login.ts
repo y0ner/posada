@@ -49,11 +49,10 @@ export class Login {
           this.router.navigate(['/Hotel']);
         },
         error: (error) => {
-          console.error('Error logging in:', error);
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: 'Credenciales incorrectas'
+            detail: error.error?.error || 'Credenciales incorrectas'
           });
           this.loading = false;
         }

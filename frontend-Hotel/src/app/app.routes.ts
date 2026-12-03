@@ -1,257 +1,210 @@
 import { Routes } from '@angular/router';
-import { Login } from './components/auth/login/login';
-import { Register } from './components/auth/register/register';
 import { authGuard } from './guards/authguard';
 
-// Hotel components with aliases
-import { Getall as HotelGetall } from './components/Hotel/getall/getall';
-import { Create as HotelCreate } from './components/Hotel/create/create';
-import { Update as HotelUpdate } from './components/Hotel/update/update';
-import { Delete as HotelDelete } from './components/Hotel/delete/delete';
-// RoomType components with aliases
-import { Getall as RoomTypeGetall } from './components/TipoHabitacion/getall/getall';
-import { Create as RoomTypeCreate } from './components/TipoHabitacion/create/create';
-import { Update as RoomTypeUpdate } from './components/TipoHabitacion/update/update';
-import { Delete as RoomTypeDelete } from './components/TipoHabitacion/delete/delete';
-// Room components with aliases
-import { Getall as RoomGetall } from './components/Habitacion/getall/getall';
-import { Create as RoomCreate } from './components/Habitacion/create/create';
-import { Update as RoomUpdate } from './components/Habitacion/update/update';
-import { Delete as RoomDelete } from './components/Habitacion/delete/delete';
-// Season components with aliases
-import { Getall as SeasonGetall } from './components/Temporada/getall/getall';
-import { Create as SeasonCreate } from './components/Temporada/create/create';
-import { Update as SeasonUpdate } from './components/Temporada/update/update';
-import { Delete as SeasonDelete } from './components/Temporada/delete/delete';
-// Rate components with aliases
-import { Getall as RateGetall } from './components/Tarifa/getall/getall';
-import { Create as RateCreate } from './components/Tarifa/create/create';
-import { Update as RateUpdate } from './components/Tarifa/update/update';
-import { Delete as RateDelete } from './components/Tarifa/delete/delete';
-// Client components with aliases
-import { Getall as ClientGetall } from './components/Cliente/getall/getall';
-import { Create as ClientCreate } from './components/Cliente/create/create';
-import { Update as ClientUpdate } from './components/Cliente/update/update';
-import { Delete as ClientDelete } from './components/Cliente/delete/delete';
-// Service components with aliases
-import { Getall as ServiceGetall } from './components/Servicio/getall/getall';
-import { Create as ServiceCreate } from './components/Servicio/create/create';
-import { Update as ServiceUpdate } from './components/Servicio/update/update';
-import { Delete as ServiceDelete } from './components/Servicio/delete/delete';
-// Reservation components with aliases
-import { Getall as ReservationGetall } from './components/Reserva/getall/getall';
-import { Create as ReservationCreate } from './components/Reserva/create/create';
-import { Update as ReservationUpdate } from './components/Reserva/update/update';
-import { Delete as ReservationDelete } from './components/Reserva/delete/delete';
-// Checkin components
-import { Create as CheckinCreate } from './components/Checkin/create/create';
-// Checkout components
-import { Create as CheckoutCreate } from './components/Checkout/create/create';
-// ReservationService components
-import { Manage as ReservationServiceManage } from './components/ReservationService/manage/manage';
-// Payment components with aliases
-import { Getall as PaymentGetall } from './components/Pago/getall/getall';
-import { Create as PaymentCreate } from './components/Pago/create/create';
-
 export const routes: Routes = [
-    { 
-        path: '', 
-        redirectTo: '/login', 
-        pathMatch: 'full' 
-    },
-    {
-        path: "login",
-        component: Login
-    },
-    {
-        path: "register",
-        component: Register
-    },
-    {
-        path: "Hotel",
-        component: HotelGetall,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Hotel/new",
-        component: HotelCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Hotel/edit/:id",
-        component: HotelUpdate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Hotel/delete/:id",
-        component: HotelDelete,
-        canActivate: [authGuard]
-    },    {
-        path: "TipoHabitacion",
-        component: RoomTypeGetall,
-        canActivate: [authGuard]
-    },
-    {
-        path: "TipoHabitacion/new",
-        component: RoomTypeCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "TipoHabitacion/edit/:id",
-        component: RoomTypeUpdate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "TipoHabitacion/delete/:id",
-        component: RoomTypeDelete,
-        canActivate: [authGuard]
-    },    {
-        path: "Habitacion",
-        component: RoomGetall,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Habitacion/new",
-        component: RoomCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Habitacion/edit/:id",
-        component: RoomUpdate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Habitacion/delete/:id",
-        component: RoomDelete,
-        canActivate: [authGuard]
-    },    {
-        path: "Temporada",
-        component: SeasonGetall,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Temporada/new",
-        component: SeasonCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Temporada/edit/:id",
-        component: SeasonUpdate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Temporada/delete/:id",
-        component: SeasonDelete,
-        canActivate: [authGuard]
-    },    {
-        path: "Tarifa",
-        component: RateGetall,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Tarifa/new",
-        component: RateCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Tarifa/edit/:id",
-        component: RateUpdate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Tarifa/delete/:id",
-        component: RateDelete,
-        canActivate: [authGuard]
-    },    {
-        path: "Cliente",
-        component: ClientGetall,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Cliente/new",
-        component: ClientCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Cliente/edit/:id",
-        component: ClientUpdate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Cliente/delete/:id",
-        component: ClientDelete,
-        canActivate: [authGuard]
-    },    {
-        path: "Servicio",
-        component: ServiceGetall,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Servicio/new",
-        component: ServiceCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Servicio/edit/:id",
-        component: ServiceUpdate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Servicio/delete/:id",
-        component: ServiceDelete,
-        canActivate: [authGuard]
-    },    {
-        path: "Reserva",
-        component: ReservationGetall,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Reserva/new",
-        component: ReservationCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Reserva/edit/:id",
-        component: ReservationUpdate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Reserva/:id/checkin",
-        component: CheckinCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Reserva/:id/checkout",
-        component: CheckoutCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Reserva/:id/services",
-        component: ReservationServiceManage,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Reserva/delete/:id",
-        component: ReservationDelete,
-        canActivate: [authGuard]
-    },    {
-        path: "Pago",
-        component: PaymentGetall,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Pago/new",
-        component: PaymentCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "Pago/new/:reservationId",
-        component: PaymentCreate,
-        canActivate: [authGuard]
-    },
-    {
-        path: "**",
-        redirectTo: "/login",
-        pathMatch: "full"
-    }
+  {
+    path: '',
+    redirectTo: '/login',
+    pathMatch: 'full'
+  },
+  {
+    path: 'login',
+    loadComponent: () => import('./components/auth/login/login').then((m) => m.Login)
+  },
+  {
+    path: 'Hotel',
+    loadComponent: () => import('./components/Hotel/getall/getall').then((m) => m.Getall),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Hotel/new',
+    loadComponent: () => import('./components/Hotel/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Hotel/edit/:id',
+    loadComponent: () => import('./components/Hotel/update/update').then((m) => m.Update),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Hotel/delete/:id',
+    loadComponent: () => import('./components/Hotel/delete/delete').then((m) => m.Delete),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'TipoHabitacion',
+    loadComponent: () => import('./components/TipoHabitacion/getall/getall').then((m) => m.Getall),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'TipoHabitacion/new',
+    loadComponent: () => import('./components/TipoHabitacion/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'TipoHabitacion/edit/:id',
+    loadComponent: () => import('./components/TipoHabitacion/update/update').then((m) => m.Update),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'TipoHabitacion/delete/:id',
+    loadComponent: () => import('./components/TipoHabitacion/delete/delete').then((m) => m.Delete),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Habitacion',
+    loadComponent: () => import('./components/Habitacion/getall/getall').then((m) => m.Getall),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Habitacion/new',
+    loadComponent: () => import('./components/Habitacion/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Habitacion/edit/:id',
+    loadComponent: () => import('./components/Habitacion/update/update').then((m) => m.Update),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Habitacion/delete/:id',
+    loadComponent: () => import('./components/Habitacion/delete/delete').then((m) => m.Delete),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Temporada',
+    loadComponent: () => import('./components/Temporada/getall/getall').then((m) => m.Getall),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Temporada/new',
+    loadComponent: () => import('./components/Temporada/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Temporada/edit/:id',
+    loadComponent: () => import('./components/Temporada/update/update').then((m) => m.Update),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Temporada/delete/:id',
+    loadComponent: () => import('./components/Temporada/delete/delete').then((m) => m.Delete),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Tarifa',
+    loadComponent: () => import('./components/Tarifa/getall/getall').then((m) => m.Getall),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Tarifa/new',
+    loadComponent: () => import('./components/Tarifa/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Tarifa/edit/:id',
+    loadComponent: () => import('./components/Tarifa/update/update').then((m) => m.Update),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Tarifa/delete/:id',
+    loadComponent: () => import('./components/Tarifa/delete/delete').then((m) => m.Delete),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Cliente',
+    loadComponent: () => import('./components/Cliente/getall/getall').then((m) => m.Getall),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Cliente/new',
+    loadComponent: () => import('./components/Cliente/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Cliente/edit/:id',
+    loadComponent: () => import('./components/Cliente/update/update').then((m) => m.Update),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Cliente/delete/:id',
+    loadComponent: () => import('./components/Cliente/delete/delete').then((m) => m.Delete),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Servicio',
+    loadComponent: () => import('./components/Servicio/getall/getall').then((m) => m.Getall),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Servicio/new',
+    loadComponent: () => import('./components/Servicio/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Servicio/edit/:id',
+    loadComponent: () => import('./components/Servicio/update/update').then((m) => m.Update),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Servicio/delete/:id',
+    loadComponent: () => import('./components/Servicio/delete/delete').then((m) => m.Delete),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Reserva',
+    loadComponent: () => import('./components/Reserva/getall/getall').then((m) => m.Getall),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Reserva/new',
+    loadComponent: () => import('./components/Reserva/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Reserva/edit/:id',
+    loadComponent: () => import('./components/Reserva/update/update').then((m) => m.Update),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Reserva/:id/checkin',
+    loadComponent: () => import('./components/Checkin/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Reserva/:id/checkout',
+    loadComponent: () => import('./components/Checkout/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Reserva/:id/services',
+    loadComponent: () =>
+      import('./components/ReservationService/manage/manage').then((m) => m.Manage),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Reserva/delete/:id',
+    loadComponent: () => import('./components/Reserva/delete/delete').then((m) => m.Delete),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Pago',
+    loadComponent: () => import('./components/Pago/getall/getall').then((m) => m.Getall),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Pago/new',
+    loadComponent: () => import('./components/Pago/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'Pago/new/:reservationId',
+    loadComponent: () => import('./components/Pago/create/create').then((m) => m.Create),
+    canActivate: [authGuard]
+  },
+  {
+    path: '**',
+    redirectTo: '/login',
+    pathMatch: 'full'
+  }
 ];

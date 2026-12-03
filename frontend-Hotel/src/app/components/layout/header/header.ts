@@ -36,16 +36,12 @@ export class Header implements OnInit, OnDestroy {
 
     this.userSubscription = this.authService.currentUser$.subscribe(user => {
       this.currentUser = user;
-      if (user && user.Hotel) {
-        this.currentHotel = user.Hotel;
-      }
+      this.currentHotel = user?.hotel ?? null;
     });
 
     this.isLoggedIn = this.authService.isLoggedIn();
     this.currentUser = this.authService.getCurrentUser();
-    if (this.currentUser && this.currentUser.Hotel) {
-      this.currentHotel = this.currentUser.Hotel;
-    }
+    this.currentHotel = this.currentUser?.hotel ?? null;
     this.updateMenuItems();
   }
 
@@ -64,14 +60,14 @@ export class Header implements OnInit, OnDestroy {
       ];
     } else {
       this.items = [
-        { label: 'Iniciar sesión', icon: 'pi pi-sign-in', command: () => this.router.navigate(['/login']) },
-        { label: 'Registrarse', icon: 'pi pi-user-plus', command: () => this.router.navigate(['/register']) }
+        { label: 'Iniciar sesión', icon: 'pi pi-sign-in', command: () => this.router.navigate(['/login']) }
       ];
     }
   }
 
   private logout(): void {
-    this.authService.logout();
-    this.router.navigate(['/login']);
+    this.authService.logout().subscribe({
+      complete: () => this.router.navigate(['/login'])
+    });
   }
 }

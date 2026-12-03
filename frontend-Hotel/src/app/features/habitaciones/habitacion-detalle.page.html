@@ -1,0 +1,325 @@
+<nav class="migas" aria-label="Navegación de regreso">
+  <a routerLink="/habitaciones" class="volver-link">
+    <i class="pi pi-arrow-left" aria-hidden="true"></i>
+    <span>Volver a habitaciones</span>
+  </a>
+</nav>
+
+@if (cargando()) {
+  <ui-encabezado-pagina titulo="Cargando habitación..." />
+  <ui-panel titulo="Ficha de habitación" icono="pi-key">
+    <div class="esqueleto-detalle" aria-busy="true" aria-label="Cargando detalle de habitación">
+      <div class="esqueleto-linea esqueleto-linea--corta"></div>
+      <div class="esqueleto-linea"></div>
+      <div class="esqueleto-linea"></div>
+    </div>
+  </ui-panel>
+} @else if (error()) {
+  <ui-encabezado-pagina titulo="Habitación no disponible" />
+  <ui-panel titulo="No se pudo cargar la habitación" icono="pi-exclamation-triangle">
+    <div class="estado-error" role="alert">
+      <p>{{ error() }}</p>
+      <div class="estado-error-acciones">
+        <button type="button" class="btn btn--secundario" (click)="recargar()">
+          <i class="pi pi-refresh" aria-hidden="true"></i>
+          <span>Reintentar</span>
+        </button>
+        <a routerLink="/habitaciones" class="btn btn--primario">Volver al tablero</a>
+      </div>
+    </div>
+  </ui-panel>
+} @else if (detalleEstado(); as detalle) {
+  <ui-encabezado-pagina
+    [titulo]="'Habitación ' + detalle.room.number"
+    [resumen]="resumenEncabezado()"
+    etiquetaResumen="Resumen de la habitación"
+  >
+    <div acciones class="detalle-acciones">
+      @if (detalle.room.status !== 'INACTIVE') {
+        <a
+          [routerLink]="['/reservas/nueva']"
+          [queryParams]="{ habitacion: detalle.room.id }"
+          class="btn btn--primario"
+        >
+          <i class="pi pi-plus" aria-hidden="true"></i>
+          <span>Nueva reserva</span>
+        </a>
+      }
+
+      @if (esAdmin()) {
+        <button
+          type="button"
+          class="btn btn--secundario"
+          [disabled]="procesando()"
+          (click)="confirmarCambioDisponibilidad(detalle.room)"
+        >
+          <i
+            class="pi"
+            [class.pi-ban]="detalle.room.available"
+            [class.pi-check-circle]="!detalle.room.available"
+            aria-hidden="true"
+          ></i>
+          <span>
+            {{
+              detalle.room.available
+                ? 'Marcar fuera de servicio'
+                : 'Marcar disponible'
+            }}
+          </span>
+        </button>
+
+        <a [routerLink]="['/habitaciones', detalle.room.id, 'editar']" class="btn btn--secundario">
+          <i class="pi pi-pencil" aria-hidden="true"></i>
+          <span>Editar</span>
+        </a>
+
+        @if (detalle.room.status !== 'INACTIVE') {
+          <button
+            type="button"
+            class="btn btn--alerta"
+            [disabled]="procesando()"
+            (click)="confirmarDesactivacion(detalle.room)"
+          >
+            <i class="pi pi-trash" aria-hidden="true"></i>
+            <span>Desactivar</span>
+          </button>
+        }
+      }
+    </div>
+  </ui-encabezado-pagina>
+
+  <div class="detalle-grid">
+    <ui-panel titulo="Datos de la habitación" icono="pi-key" tituloId="titulo-datos-hab">
+      <div acciones class="detalle-insignias">
+        <ui-insignia [estado]="detalle.estadoHoy" [punto]="true" />
+        @if (detalle.room.status === 'INACTIVE') {
+          <ui-insignia estado="fuera" texto="Inactiva" />
+        }
+      </div>
+
+      <div class="ficha-cabecera">
+        <ui-llavero
+          [numero]="detalle.room.number"
+          [tipo]="detalle.tipoLlavero"
+          [estado]="detalle.estadoHoy"
+          [etiqueta]="detalle.etiquetaLlavero"
+          [subtitulo]="detalle.subtituloLlavero"
+          [alerta]="detalle.alertaSaldo"
+        />
+
+        <div class="ficha-datos">
+          <div class="ficha-meta">
+            <div>
+              <span>Número</span>
+              <strong class="hab-num">{{ detalle.room.number }}</strong>
+            </div>
+            <div>
+              <span>Piso</span>
+              <strong>Piso {{ detalle.room.floor }}</strong>
+            </div>
+            <div>
+              <span>Tipo</span>
+              <strong>{{ detalle.room.roomtype?.name || 'Sin tipo' }}</strong>
+            </div>
+            <div>
+              <span>Capacidad</span>
+              <strong>{{ detalle.room.capacity }} personas</strong>
+            </div>
+            <div>
+              <span>Precio base</span>
+              <strong class="monto">{{ detalle.room.base_price | dinero }}</strong>
+            </div>
+            <div>
+              <span>Operación</span>
+              <strong>
+                {{ detalle.room.available ? 'Disponible' : 'Fuera de servicio' }}
+              </strong>
+            </div>
+          </div>
+
+          @if (detalle.room.roomtype) {
+            <p class="ficha-tipo-meta">
+              <span>Capacidad máxima del tipo: {{ detalle.room.roomtype.max_people }} pers.</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {{ detalle.room.roomtype.includes_breakfast ? 'Incluye desayuno' : 'Sin desayuno incluido' }}
+              </span>
+            </p>
+          }
+
+          <div class="ficha-descripcion">
+            <h3 class="subtitulo-bloque">Descripción</h3>
+            <p>{{ detalle.room.description || 'Sin descripción registrada.' }}</p>
+          </div>
+        </div>
+      </div>
+    </ui-panel>
+
+    <ui-panel titulo="Reserva actual" icono="pi-calendar-clock" tituloId="titulo-reserva-actual">
+      @if (detalle.reservaActual; as actual) {
+        <div class="reserva-tarjeta" [class.reserva-tarjeta--alerta]="detalle.alertaSaldo">
+          <div class="reserva-tarjeta-cabecera">
+            <div>
+              <strong class="reserva-huesped">
+                @if (actual.client?.id) {
+                  <a [routerLink]="['/huespedes', actual.client?.id]">
+                    {{ nombreHuesped(actual) }}
+                  </a>
+                } @else {
+                  {{ nombreHuesped(actual) }}
+                }
+              </strong>
+              <span class="reserva-fechas fecha">
+                {{ actual.start_date | fechaCorta }} → {{ actual.end_date | fechaCorta }}
+                · {{ actual.nights }} {{ actual.nights === 1 ? 'noche' : 'noches' }}
+                · {{ actual.number_of_guests }} {{ actual.number_of_guests === 1 ? 'huésped' : 'huéspedes' }}
+              </span>
+            </div>
+            <div class="reserva-insignias">
+              <ui-insignia [estado]="actual.status" />
+              <ui-insignia [estado]="actual.payment_status" />
+            </div>
+          </div>
+
+          <div class="reserva-montos">
+            <div>
+              <span>Total</span>
+              <strong class="monto">{{ actual.total_amount | dinero }}</strong>
+            </div>
+            <div>
+              <span>Pagado</span>
+              <strong class="monto">{{ actual.paid_amount | dinero }}</strong>
+            </div>
+            <div>
+              <span>Saldo</span>
+              <strong class="monto" [class.saldo-alerta]="actual.balance > 0">
+                {{ actual.balance | dinero }}
+              </strong>
+            </div>
+          </div>
+
+          <div class="reserva-tarjeta-pie">
+            <a [routerLink]="['/reservas', actual.id]" class="btn btn--sm btn--primario">
+              Ver ficha de reserva
+            </a>
+          </div>
+        </div>
+      } @else {
+        <ui-vacio mensaje="Sin reserva activa para hoy en esta habitación." icono="pi-calendar" />
+      }
+    </ui-panel>
+  </div>
+
+  <div class="detalle-proximas">
+    <ui-panel
+      titulo="Próximas reservas"
+      icono="pi-calendar"
+      tituloId="titulo-proximas-reservas"
+      [conteo]="'(' + detalle.proximasReservas.length + ')'"
+    >
+      @if (detalle.proximasReservas.length === 0) {
+        <ui-vacio mensaje="No hay próximas reservas programadas para esta habitación." icono="pi-inbox" />
+      } @else {
+        <div class="tabla-wrap">
+          <table class="tabla tabla--responsiva">
+            <thead>
+              <tr>
+                <th>Reserva</th>
+                <th>Huésped</th>
+                <th>Llegada</th>
+                <th>Salida</th>
+                <th>Estado</th>
+                <th class="num">Total</th>
+                <th class="num">Saldo</th>
+                <th class="num">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (res of detalle.proximasReservas; track res.id) {
+                <tr>
+                  <td data-label="Reserva" class="num">#{{ res.id }}</td>
+                  <td data-label="Huésped">
+                    @if (res.client?.id) {
+                      <a [routerLink]="['/huespedes', res.client?.id]">
+                        {{ nombreHuesped(res) }}
+                      </a>
+                    } @else {
+                      {{ nombreHuesped(res) }}
+                    }
+                  </td>
+                  <td data-label="Llegada" class="fecha">{{ res.start_date | fechaCorta }}</td>
+                  <td data-label="Salida" class="fecha">{{ res.end_date | fechaCorta }}</td>
+                  <td data-label="Estado">
+                    <div class="reserva-insignias">
+                      <ui-insignia [estado]="res.status" />
+                      <ui-insignia [estado]="res.payment_status" />
+                    </div>
+                  </td>
+                  <td data-label="Total" class="num">{{ res.total_amount | dinero }}</td>
+                  <td data-label="Saldo" class="num">{{ res.balance | dinero }}</td>
+                  <td data-label="Acción" class="num">
+                    <a [routerLink]="['/reservas', res.id]" class="btn btn--sm btn--secundario">
+                      Ver ficha
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+      @if (historialReservas().length > 0) {
+        <details class="historial-detalles">
+          <summary>
+            <span>Historial de estadías anteriores ({{ historialReservas().length }})</span>
+            <i class="pi pi-chevron-down" aria-hidden="true"></i>
+          </summary>
+          <div class="tabla-wrap historial-tabla">
+            <table class="tabla tabla--responsiva">
+              <thead>
+                <tr>
+                  <th>Reserva</th>
+                  <th>Huésped</th>
+                  <th>Estancia</th>
+                  <th>Estado</th>
+                  <th class="num">Total</th>
+                  <th class="num">Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (hist of historialReservas(); track hist.id) {
+                  <tr>
+                    <td data-label="Reserva" class="num">#{{ hist.id }}</td>
+                    <td data-label="Huésped">{{ nombreHuesped(hist) }}</td>
+                    <td data-label="Estancia" class="fecha">
+                      {{ hist.start_date | fechaCorta }} → {{ hist.end_date | fechaCorta }}
+                    </td>
+                    <td data-label="Estado">
+                      <ui-insignia [estado]="hist.status" />
+                    </td>
+                    <td data-label="Total" class="num">{{ hist.total_amount | dinero }}</td>
+                    <td data-label="Acción" class="num">
+                      <a [routerLink]="['/reservas', hist.id]" class="btn btn--sm btn--secundario">
+                        Ver ficha
+                      </a>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </details>
+      }
+    </ui-panel>
+  </div>
+} @else {
+  <ui-encabezado-pagina titulo="Habitación no encontrada" />
+  <ui-panel titulo="Sin datos" icono="pi-key">
+    <ui-vacio mensaje="No se encontró la habitación solicitada." icono="pi-key">
+      <a routerLink="/habitaciones" class="btn btn--sm btn--primario vacio-accion">
+        Volver al tablero
+      </a>
+    </ui-vacio>
+  </ui-panel>
+}

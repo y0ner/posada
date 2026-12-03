@@ -1,0 +1,329 @@
+<ui-encabezado-pagina
+  titulo="Habitaciones"
+  [resumen]="resumenEncabezado()"
+  etiquetaResumen="Resumen operativo de habitaciones"
+>
+  <div acciones class="cabecera-acciones">
+    <div class="vista-selector" role="group" aria-label="Modo de visualización">
+      <button
+        type="button"
+        class="btn btn--sm"
+        [class.btn--nogal]="vista() === 'tablero'"
+        [class.btn--secundario]="vista() !== 'tablero'"
+        [attr.aria-pressed]="vista() === 'tablero'"
+        (click)="cambiarVista('tablero')"
+      >
+        <i class="pi pi-key" aria-hidden="true"></i>
+        <span>Tablero</span>
+      </button>
+      <button
+        type="button"
+        class="btn btn--sm"
+        [class.btn--nogal]="vista() === 'tabla'"
+        [class.btn--secundario]="vista() !== 'tabla'"
+        [attr.aria-pressed]="vista() === 'tabla'"
+        (click)="cambiarVista('tabla')"
+      >
+        <i class="pi pi-list" aria-hidden="true"></i>
+        <span>Tabla</span>
+      </button>
+    </div>
+
+    @if (esAdmin()) {
+      <a routerLink="/habitaciones/nueva" class="btn btn--primario">
+        <i class="pi pi-plus" aria-hidden="true"></i>
+        <span>Nueva habitación</span>
+      </a>
+    }
+  </div>
+</ui-encabezado-pagina>
+
+<section class="panel filtros-panel" aria-label="Filtros de habitaciones">
+  <div class="filtros-movil-barra">
+    <button
+      type="button"
+      class="btn btn--secundario filtros-toggle-btn"
+      [attr.aria-expanded]="filtrosMovilAbiertos()"
+      aria-controls="panel-filtros-habitaciones"
+      (click)="alternarFiltrosMovil()"
+    >
+      <span class="filtros-toggle-etiqueta">
+        <i class="pi pi-filter" aria-hidden="true"></i>
+        <span>Filtros</span>
+        @if (cantidadFiltrosActivos() > 0) {
+          <span class="badge badge--llega">{{ cantidadFiltrosActivos() }}</span>
+        }
+      </span>
+      <i
+        class="pi"
+        [class.pi-chevron-up]="filtrosMovilAbiertos()"
+        [class.pi-chevron-down]="!filtrosMovilAbiertos()"
+        aria-hidden="true"
+      ></i>
+    </button>
+  </div>
+
+  <div
+    id="panel-filtros-habitaciones"
+    class="filtros-contenido"
+    [class.filtros-contenido--abierto]="filtrosMovilAbiertos()"
+  >
+    <div class="filtros-pills" role="group" aria-label="Filtrar por estado de hoy">
+      <button
+        type="button"
+        class="filtro-pill"
+        [class.filtro-pill--activo]="estadoFiltro() === 'todas'"
+        [attr.aria-pressed]="estadoFiltro() === 'todas'"
+        (click)="seleccionarEstado('todas')"
+      >
+        Todas ({{ conteosEstado().todas }})
+      </button>
+
+      @for (opcion of opcionesEstado; track opcion.valor) {
+        <button
+          type="button"
+          class="filtro-pill"
+          [class.filtro-pill--activo]="estadoFiltro() === opcion.valor"
+          [attr.aria-pressed]="estadoFiltro() === opcion.valor"
+          (click)="seleccionarEstado(opcion.valor)"
+        >
+          <span [class]="'punto ' + opcion.clasePunto" aria-hidden="true"></span>
+          <span>{{ opcion.etiqueta }} ({{ conteoParaEstado(opcion.valor) }})</span>
+        </button>
+      }
+    </div>
+
+    <div class="filtros-selectores">
+      <div class="filtro-control">
+        <label for="filtro-tipo-habitacion" class="sr-only">Filtrar por tipo</label>
+        <select
+          #tipoSelect
+          id="filtro-tipo-habitacion"
+          class="select"
+          [value]="tipoFiltro() ?? ''"
+          (change)="cambiarTipoFiltro(tipoSelect.value)"
+        >
+          <option value="">Todos los tipos</option>
+          @for (tipo of tiposActivos(); track tipo.id ?? tipo.name) {
+            <option [value]="tipo.id">{{ tipo.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filtro-control">
+        <label for="filtro-piso-habitacion" class="sr-only">Filtrar por piso</label>
+        <select
+          #pisoSelect
+          id="filtro-piso-habitacion"
+          class="select"
+          [value]="pisoFiltro() ?? ''"
+          (change)="cambiarPisoFiltro(pisoSelect.value)"
+        >
+          <option value="">Todos los pisos</option>
+          @for (piso of pisosDisponibles(); track piso) {
+            <option [value]="piso">Piso {{ piso }}</option>
+          }
+        </select>
+      </div>
+
+      @if (hayFiltrosActivos()) {
+        <button type="button" class="btn btn--secundario btn--limpiar" (click)="limpiarFiltros()">
+          <i class="pi pi-times" aria-hidden="true"></i>
+          <span>Limpiar</span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+@if (cargando()) {
+  <ui-panel titulo="Tablero de llaves" icono="pi-key">
+    <div class="esqueleto-tablero" aria-busy="true" aria-label="Cargando habitaciones">
+      <div class="esqueleto-piso">
+        <div class="esqueleto-barra esqueleto-barra--titulo"></div>
+        <div class="ganchos-grid">
+          @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+            <div class="esqueleto-llavero"></div>
+          }
+        </div>
+      </div>
+      <div class="esqueleto-piso">
+        <div class="esqueleto-barra esqueleto-barra--titulo"></div>
+        <div class="ganchos-grid">
+          @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+            <div class="esqueleto-llavero"></div>
+          }
+        </div>
+      </div>
+    </div>
+  </ui-panel>
+} @else if (error()) {
+  <ui-panel titulo="No pudimos cargar las habitaciones" icono="pi-exclamation-triangle">
+    <div class="estado-error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" class="btn btn--secundario" (click)="recargar()">
+        <i class="pi pi-refresh" aria-hidden="true"></i>
+        <span>Reintentar</span>
+      </button>
+    </div>
+  </ui-panel>
+} @else if (habitaciones().length === 0) {
+  <ui-panel titulo="Tablero de llaves" icono="pi-key">
+    <ui-vacio mensaje="No hay habitaciones registradas en este hotel." icono="pi-key">
+      @if (esAdmin()) {
+        <a routerLink="/habitaciones/nueva" class="btn btn--sm btn--primario vacio-accion">
+          Crear primera habitación
+        </a>
+      }
+    </ui-vacio>
+  </ui-panel>
+} @else if (habitacionesFiltradas().length === 0) {
+  <ui-panel titulo="Sin resultados" icono="pi-filter-slash">
+    <ui-vacio
+      mensaje="Ninguna habitación coincide con los filtros seleccionados."
+      icono="pi-filter-slash"
+    >
+      <button type="button" class="btn btn--sm btn--secundario vacio-accion" (click)="limpiarFiltros()">
+        Limpiar filtros
+      </button>
+    </ui-vacio>
+  </ui-panel>
+} @else if (vista() === 'tablero') {
+  <ui-panel
+    titulo="Ganchos por piso"
+    icono="pi-key"
+    tituloId="titulo-tablero-hab"
+    [conteo]="'(' + gruposPiso().length + ' pisos · ' + habitacionesFiltradas().length + ' habitaciones)'"
+  >
+    <div class="pisos-lista">
+      @for (grupo of gruposPiso(); track grupo.piso) {
+        <div class="piso-fila">
+          <div class="piso-cabecera">
+            <strong>{{ grupo.etiquetaPiso }} · {{ grupo.resumenTipos }}</strong>
+            <span>
+              {{ grupo.habitaciones.length }}
+              {{ grupo.habitaciones.length === 1 ? 'habitación' : 'habitaciones' }}
+            </span>
+          </div>
+
+          <div class="ganchos-grid">
+            @for (item of grupo.habitaciones; track item.room.id ?? item.room.number) {
+              <a
+                class="gancho-link"
+                [routerLink]="['/habitaciones', item.room.id]"
+                [attr.aria-label]="ariaLlavero(item)"
+              >
+                <ui-llavero
+                  [numero]="item.room.number"
+                  [tipo]="item.tipoLlavero"
+                  [estado]="item.estadoHoy"
+                  [etiqueta]="item.etiquetaLlavero"
+                  [subtitulo]="item.subtituloLlavero"
+                  [alerta]="item.alertaSaldo"
+                />
+                <span class="llavero-detalle" role="tooltip">
+                  <strong>{{ item.tooltipTitulo }}</strong>
+                  <span>{{ item.tooltipLinea1 }}</span>
+                  <span>{{ item.tooltipLinea2 }}</span>
+                </span>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </ui-panel>
+} @else {
+  <ui-panel
+    titulo="Detalle de habitaciones"
+    icono="pi-list"
+    tituloId="titulo-tabla-hab"
+    [conteo]="'(' + habitacionesFiltradas().length + ')'"
+  >
+    <div class="tabla-wrap">
+      <table class="tabla tabla--responsiva">
+        <thead>
+          <tr>
+            <th>Habitación</th>
+            <th>Piso</th>
+            <th>Tipo</th>
+            <th>Capacidad</th>
+            <th class="num">Precio base</th>
+            <th>Estado de hoy</th>
+            <th>Próxima llegada</th>
+            <th class="num">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of habitacionesFiltradas(); track item.room.id ?? item.room.number) {
+            <tr [class.fila--resaltada]="item.alertaSaldo">
+              <td data-label="Habitación">
+                <a class="tabla-llavero-link" [routerLink]="['/habitaciones', item.room.id]">
+                  <ui-llavero
+                    tamano="compacto"
+                    [numero]="item.room.number"
+                    [tipo]="item.tipoLlavero"
+                    [estado]="item.estadoHoy"
+                  />
+                </a>
+              </td>
+              <td data-label="Piso">Piso {{ item.room.floor }}</td>
+              <td data-label="Tipo">
+                <span class="leyenda-item">
+                  <span [class]="'punto punto--' + item.tipoLlavero" aria-hidden="true"></span>
+                  <span>{{ item.room.roomtype?.name || '—' }}</span>
+                </span>
+              </td>
+              <td data-label="Capacidad">{{ item.room.capacity }} pers.</td>
+              <td data-label="Precio base" class="num">{{ item.room.base_price | dinero }}</td>
+              <td data-label="Estado de hoy">
+                <div class="tabla-estado-celda">
+                  <ui-insignia [estado]="item.estadoHoy" [punto]="true" />
+                  <span class="tabla-nota">{{ item.notaTabla }}</span>
+                </div>
+              </td>
+              <td data-label="Próxima llegada" class="fecha">
+                @if (item.proximaLlegada) {
+                  {{ item.proximaLlegada | fechaCorta }}
+                } @else {
+                  <span class="texto-suave">Sin llegadas</span>
+                }
+              </td>
+              <td data-label="Acción" class="num">
+                <div class="tabla-acciones">
+                  @if (item.estadoHoy === 'libre') {
+                    <a
+                      [routerLink]="['/reservas/nueva']"
+                      [queryParams]="{ habitacion: item.room.id }"
+                      class="btn btn--sm btn--primario"
+                    >
+                      Reservar
+                    </a>
+                  } @else if (item.reservaActual) {
+                    <a
+                      [routerLink]="['/reservas', item.reservaActual.id]"
+                      class="btn btn--sm btn--secundario"
+                    >
+                      Ver reserva
+                    </a>
+                  }
+                  <a [routerLink]="['/habitaciones', item.room.id]" class="btn btn--sm btn--secundario">
+                    Detalle
+                  </a>
+                  @if (esAdmin()) {
+                    <a
+                      [routerLink]="['/habitaciones', item.room.id, 'editar']"
+                      class="btn btn--sm btn--secundario"
+                    >
+                      Editar
+                    </a>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ui-panel>
+}

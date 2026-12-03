@@ -1,0 +1,87 @@
+<div class="acceso-pagina">
+  <section class="acceso-tarjeta" aria-labelledby="titulo-acceso">
+    <header class="acceso-cabecera">
+      <div class="acceso-marca">
+        <span class="marca-icono" aria-hidden="true"><i class="pi pi-key"></i></span>
+        <div>
+          <strong class="marca-nombre">Posada</strong>
+          <span class="acceso-marca-sub">Recepción hotelera</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="acceso-cuerpo">
+      <h1 id="titulo-acceso" class="acceso-titulo">Iniciar sesión</h1>
+      <p class="acceso-subtitulo">Ingresa con tu usuario del hotel para abrir el turno.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid" novalidate>
+        <ui-campo etiqueta="Correo electrónico" forId="acceso-email" [error]="errorEmail()">
+          <input
+            id="acceso-email"
+            type="email"
+            formControlName="email"
+            class="input"
+            [class.input--error]="!!errorEmail()"
+            autocomplete="email"
+            placeholder="recepcion@hotel.com"
+            [attr.aria-invalid]="!!errorEmail()"
+          />
+        </ui-campo>
+
+        <ui-campo etiqueta="Contraseña" forId="acceso-password" [error]="errorPassword()">
+          <input
+            id="acceso-password"
+            type="password"
+            formControlName="password"
+            class="input"
+            [class.input--error]="!!errorPassword()"
+            autocomplete="current-password"
+            placeholder="Ingresa tu contraseña"
+            [attr.aria-invalid]="!!errorPassword()"
+          />
+        </ui-campo>
+
+        @if (errorGeneral()) {
+          <div class="mensaje-error" role="alert">
+            <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+            <span>{{ errorGeneral() }}</span>
+          </div>
+        }
+
+        <button type="submit" class="btn btn--primario acceso-enviar" [disabled]="loading()">
+          <i
+            class="pi"
+            [class.pi-spin]="loading()"
+            [class.pi-spinner]="loading()"
+            [class.pi-sign-in]="!loading()"
+            aria-hidden="true"
+          ></i>
+          <span>{{ loading() ? 'Ingresando...' : 'Entrar' }}</span>
+        </button>
+      </form>
+
+      @if (esDemo) {
+        <div class="acceso-demo">
+          <p class="acceso-demo-titulo">Acceso demo con datos ficticios</p>
+          <div class="acceso-demo-acciones">
+            @for (cred of credencialesDemo; track cred.email) {
+              <button
+                type="button"
+                class="btn btn--secundario acceso-demo-btn"
+                [disabled]="loading()"
+                (click)="entrarConDemo(cred)"
+              >
+                <i class="pi pi-key" aria-hidden="true"></i>
+                <span>Entrar como {{ cred.etiqueta }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <footer class="acceso-pie">
+    <span>Posada · Código abierto (MIT) · Hecho por Yoner Isaza</span>
+  </footer>
+</div>

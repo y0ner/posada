@@ -1,0 +1,116 @@
+.acceso-pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 16px;
+  background: var(--lino);
+}
+
+.acceso-tarjeta {
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--radio-panel);
+  border: 1px solid var(--nogal);
+  background: var(--superficie);
+  box-shadow: var(--sombra-flotante);
+  overflow: hidden;
+}
+
+.acceso-cabecera {
+  padding: 18px 22px;
+  background: var(--nogal);
+  color: var(--texto-en-nogal);
+  border-bottom: 1px solid var(--nogal-borde);
+}
+
+.acceso-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.marca-icono {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--laton);
+  color: var(--texto);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.marca-nombre {
+  display: block;
+  font-family: var(--fuente-numero);
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--texto-en-esmalte);
+}
+
+.acceso-marca-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--texto-en-nogal-suave);
+}
+
+.acceso-cuerpo {
+  padding: 22px;
+}
+
+.acceso-titulo {
+  margin: 0 0 4px;
+  font-family: var(--fuente-numero);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--texto);
+}
+
+.acceso-subtitulo {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--texto-suave);
+}
+
+.acceso-enviar {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.acceso-demo {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borde);
+}
+
+.acceso-demo-titulo {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.acceso-demo-acciones {
+  display: grid;
+  gap: 8px;
+}
+
+.acceso-demo-btn {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.acceso-pie {
+  font-size: 12.5px;
+  color: var(--texto-suave);
+  text-align: center;
+}

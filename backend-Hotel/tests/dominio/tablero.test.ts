@@ -139,11 +139,29 @@ describe("dominio de tablero", () => {
       expect(proximosDias("2026-12-30", reservas, 7)).toEqual([
         { date: "2026-12-31", arrivals: 1, departures: 0 },
         { date: "2027-01-01", arrivals: 1, departures: 1 },
-        { date: "2027-01-02", arrivals: 0, departures: 0 },
-        { date: "2027-01-03", arrivals: 0, departures: 0 },
+        { date: "2027-01-02", arrivals: 0, departures: 1 },
+        { date: "2027-01-03", arrivals: 0, departures: 1 },
         { date: "2027-01-04", arrivals: 0, departures: 0 },
         { date: "2027-01-05", arrivals: 0, departures: 0 },
         { date: "2027-01-06", arrivals: 0, departures: 0 },
+      ]);
+    });
+
+    it("cuenta reserva CONFIRMED del día+2 al día+4 como llegada y salida y excluye CANCELLED y CHECKED_OUT", () => {
+      const reservas: ReservaTableroBase[] = [
+        { id: 1, start_date: "2026-12-06", end_date: "2026-12-08", status: "CONFIRMED" },
+        { id: 2, start_date: "2026-12-06", end_date: "2026-12-08", status: "CANCELLED" },
+        { id: 3, start_date: "2026-12-05", end_date: "2026-12-07", status: "CHECKED_OUT" },
+      ];
+
+      expect(proximosDias("2026-12-04", reservas, 7)).toEqual([
+        { date: "2026-12-05", arrivals: 0, departures: 0 },
+        { date: "2026-12-06", arrivals: 1, departures: 0 },
+        { date: "2026-12-07", arrivals: 0, departures: 0 },
+        { date: "2026-12-08", arrivals: 0, departures: 1 },
+        { date: "2026-12-09", arrivals: 0, departures: 0 },
+        { date: "2026-12-10", arrivals: 0, departures: 0 },
+        { date: "2026-12-11", arrivals: 0, departures: 0 },
       ]);
     });
   });

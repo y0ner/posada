@@ -1,4 +1,5 @@
 import {
+  ESTADOS_QUE_OCUPAN,
   PaymentMethod,
   PaymentStatus,
   ReservationStatus,
@@ -20,6 +21,8 @@ const ESTADOS_SALIDA: ReadonlySet<ReservationStatus> = new Set([
   "CHECKED_IN",
   "CHECKED_OUT",
 ]);
+
+const ESTADOS_PROXIMOS: ReadonlySet<ReservationStatus> = new Set(ESTADOS_QUE_OCUPAN);
 
 export interface ReservaTableroBase {
   id: number;
@@ -234,7 +237,7 @@ export function ingresosPorMes(
   };
 }
 
-/** Calcula el conteo de llegadas y salidas para los próximos N días posteriores a la fecha. */
+/** Calcula el conteo de llegadas y salidas esperadas (PENDING, CONFIRMED o CHECKED_IN) para los próximos N días. */
 export function proximosDias(
   fecha: string,
   reservas: readonly ReservaTableroBase[],
@@ -244,11 +247,19 @@ export function proximosDias(
 
   for (let offset = 1; offset <= dias; offset++) {
     const dia = sumarDiasYmd(fecha, offset);
-    const { arrivals, departures } = clasificarDia(dia, reservas);
+    let arrivals = 0;
+    let departures = 0;
+
+    for (const reserva of reservas) {
+      if (!ESTADOS_PROXIMOS.has(reserva.status)) continue;
+      if (reserva.start_date === dia) arrivals++;
+      if (reserva.end_date === dia) departures++;
+    }
+
     resultado.push({
       date: dia,
-      arrivals: arrivals.length,
-      departures: departures.length,
+      arrivals,
+      departures,
     });
   }
 

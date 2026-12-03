@@ -77,6 +77,9 @@ const RUTAS_PROTEGIDAS_CONTRATO = [
   "GET /api/payments/:id",
   "POST /api/payments",
   "POST /api/payments/:id/void",
+
+  // Tablero
+  "GET /api/dashboard",
 ] as const;
 
 describe("permisos", () => {
@@ -92,6 +95,12 @@ describe("permisos", () => {
   it("permite a recepcion consultar reservas y registrar check-in", () => {
     expect(puedeAcceder(["recepcion"], "GET", "/api/reservations")).toBe(true);
     expect(puedeAcceder(["recepcion"], "POST", "/api/reservations/:id/check-in")).toBe(true);
+  });
+
+  it("permite a admin y recepcion consultar el tablero del día", () => {
+    expect(puedeAcceder(["admin"], "GET", "/api/dashboard")).toBe(true);
+    expect(puedeAcceder(["recepcion"], "GET", "/api/dashboard")).toBe(true);
+    expect(puedeAcceder(["invitado"], "GET", "/api/dashboard")).toBe(false);
   });
 
   it("permite a recepcion leer catalogo y gestionar clientes, pero no administrar usuarios ni catalogo", () => {

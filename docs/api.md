@@ -165,7 +165,7 @@ ser el de llegada de otra). La habitación debe estar `ACTIVE`.
   - Ocupadas: habitaciones con una reserva `CONFIRMED|CHECKED_IN` que cubre la noche `date`.
   - Fuera de servicio: habitaciones `ACTIVE` con `available = false`.
   - Ingresos: pagos `ACTIVE` por `payment_date` del mes de `date` y del mes anterior.
-  - `upcoming`: los 7 días siguientes.
+  - `upcoming`: los 7 días siguientes; llegadas con `start_date = día` y salidas con `end_date = día`, ambas en estado `PENDING|CONFIRMED|CHECKED_IN`.
   Roles: `admin` y `recepcion`.
 
 ## Semilla de la demo (`frontend-Hotel/src/app/demo/semilla.json`)

@@ -63,8 +63,8 @@ export function setupAssociations() {
     targetKey: "id",
   });
 
-  // Reservation - Checkin (One to Many)
-  Reservation.hasMany(Checkin, {
+  // Reservation - Checkin (One to One)
+  Reservation.hasOne(Checkin, {
     foreignKey: "reservation_id",
     sourceKey: "id",
   });
@@ -102,8 +102,8 @@ export function setupAssociations() {
     targetKey: "id",
   });
 
-  // Reservation - Checkout (One to Many)
-  Reservation.hasMany(Checkout, {
+  // Reservation - Checkout (One to One)
+  Reservation.hasOne(Checkout, {
     foreignKey: "reservation_id",
     sourceKey: "id",
   });

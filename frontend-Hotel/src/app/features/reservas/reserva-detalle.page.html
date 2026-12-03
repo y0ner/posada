@@ -1,0 +1,498 @@
+<ui-encabezado-pagina [titulo]="tituloPagina()">
+  <div acciones class="toolbar-grupo">
+    <a routerLink="/reservas" class="btn btn--secundario">
+      <i class="pi pi-arrow-left" aria-hidden="true"></i>
+      <span>Cuadro de ocupación</span>
+    </a>
+    @if (puedeEditar() && reserva(); as r) {
+      <a [routerLink]="['/reservas', r.id, 'editar']" class="btn btn--secundario">
+        <i class="pi pi-pencil" aria-hidden="true"></i>
+        <span>Editar</span>
+      </a>
+    }
+  </div>
+</ui-encabezado-pagina>
+
+@if (cargando()) {
+  <ui-panel titulo="Cargando ficha" icono="pi-calendar">
+    <div class="esqueleto-bloque" aria-busy="true" aria-label="Cargando ficha de reserva">
+      <div class="esqueleto-linea"></div>
+      <div class="esqueleto-linea"></div>
+      <div class="esqueleto-linea"></div>
+    </div>
+  </ui-panel>
+} @else if (error()) {
+  <ui-panel titulo="No se pudo cargar la reserva" icono="pi-exclamation-triangle">
+    <div class="estado-error" role="alert">
+      <div class="mensaje-error">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <span>{{ error() }}</span>
+      </div>
+      <button type="button" class="btn btn--sm btn--secundario" (click)="cargarDetalle()">
+        <i class="pi pi-refresh" aria-hidden="true"></i>
+        <span>Reintentar</span>
+      </button>
+    </div>
+  </ui-panel>
+} @else if (reserva(); as r) {
+  <section class="panel" aria-labelledby="titulo-detalle-reserva">
+    <!-- Cabecera de ficha -->
+    <div class="panel-header">
+      <div class="ficha-cabecera-titulo">
+        <ui-llavero
+          [numero]="r.room?.number ?? r.room_id"
+          [tipo]="tipoLlaveroDesdeNombre(r.room?.roomtype?.name)"
+          tamano="compacto"
+        />
+        <h2 id="titulo-detalle-reserva" class="panel-title">
+          <span>{{ numeroReservaTexto(r.id) }} ·</span>
+          <a [routerLink]="['/huespedes', r.client_id]" class="enlace-huesped">
+            {{ nombreHuesped(r) }}
+          </a>
+        </h2>
+        <ui-insignia [estado]="r.status" />
+        <ui-insignia [estado]="r.payment_status" />
+      </div>
+
+      <div class="toolbar-grupo">
+        @if (puedeConfirmar()) {
+          <button
+            type="button"
+            class="btn btn--sm btn--secundario"
+            [disabled]="procesandoAccion()"
+            (click)="confirmarReserva()"
+          >
+            <i class="pi pi-check" aria-hidden="true"></i>
+            <span>Confirmar</span>
+          </button>
+        }
+
+        @if (puedeCheckIn()) {
+          <button
+            type="button"
+            class="btn btn--sm btn--nogal"
+            [disabled]="procesandoAccion()"
+            (click)="confirmarCheckIn()"
+          >
+            <i class="pi pi-sign-in" aria-hidden="true"></i>
+            <span>Check-in</span>
+          </button>
+        }
+
+        @if (r.status !== 'CANCELLED') {
+          <button
+            type="button"
+            class="btn btn--sm btn--primario"
+            [disabled]="r.balance <= 0 || procesandoAccion()"
+            [attr.title]="r.balance <= 0 ? 'Esta reserva no tiene saldo pendiente' : null"
+            (click)="abrirDialogoPago()"
+          >
+            <i class="pi pi-wallet" aria-hidden="true"></i>
+            <span>Registrar pago</span>
+          </button>
+        }
+
+        @if (puedeCheckOut()) {
+          <button
+            type="button"
+            class="btn btn--sm btn--nogal"
+            [disabled]="checkoutBloqueadoPorSaldo() || procesandoAccion()"
+            [attr.title]="
+              checkoutBloqueadoPorSaldo()
+                ? 'Salda el pendiente antes de registrar el check-out'
+                : null
+            "
+            (click)="confirmarCheckOut()"
+          >
+            <i class="pi pi-sign-out" aria-hidden="true"></i>
+            <span>Check-out</span>
+          </button>
+        }
+
+        @if (puedeCancelar()) {
+          <button
+            type="button"
+            class="btn btn--sm btn--alerta"
+            [disabled]="tienePagosActivos() || procesandoAccion()"
+            [attr.title]="
+              tienePagosActivos() ? 'Anula los pagos activos antes de cancelar la reserva' : null
+            "
+            (click)="confirmarCancelacion()"
+          >
+            <i class="pi pi-times" aria-hidden="true"></i>
+            <span>Cancelar</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (checkoutBloqueadoPorSaldo()) {
+      <p class="aviso-operativo" role="status">
+        <i class="pi pi-info-circle" aria-hidden="true"></i>
+        <span>
+          Check-out deshabilitado: existe un saldo pendiente de
+          <strong>{{ r.balance | dinero }}</strong
+          >. Registra el pago para habilitar la salida.
+        </span>
+      </p>
+    }
+
+    @if (puedeCancelar() && tienePagosActivos()) {
+      <p class="aviso-operativo" role="status">
+        <i class="pi pi-info-circle" aria-hidden="true"></i>
+        <span>
+          Cancelación deshabilitada mientras existan pagos activos en la reserva.
+        </span>
+      </p>
+    }
+
+    <!-- Metadatos principales -->
+    <div class="ficha-meta">
+      <div>
+        <span>Habitación asignada</span>
+        <strong>
+          <a [routerLink]="['/habitaciones', r.room_id]">
+            {{ r.room?.number ?? r.room_id }} · {{ r.room?.roomtype?.name ?? 'Habitación' }}
+          </a>
+        </strong>
+      </div>
+      <div>
+        <span>Estancia</span>
+        <strong class="fecha">
+          {{ r.start_date | fechaCorta }} al {{ r.end_date | fechaCorta }} ({{ r.nights }}
+          {{ r.nights === 1 ? 'noche' : 'noches' }})
+        </strong>
+      </div>
+      <div>
+        <span>Huésped y ocupación</span>
+        <strong>
+          <a [routerLink]="['/huespedes', r.client_id]">{{ nombreHuesped(r) }}</a>
+          · {{ r.number_of_guests }} {{ r.number_of_guests === 1 ? 'persona' : 'personas' }}
+          @if (r.client?.document) {
+            ({{ r.client?.document }})
+          }
+        </strong>
+      </div>
+      <div>
+        <span>Temporadas</span>
+        <strong>{{ resumenTemporadas() }}</strong>
+      </div>
+    </div>
+
+    @if (r.notes) {
+      <div class="notas-caja">
+        <span>Notas:</span>
+        <p>{{ r.notes }}</p>
+      </div>
+    }
+
+    <!-- Grid detalle: desglose por noche a la izquierda; servicios, pagos y totales a la derecha -->
+    <div class="reserva-detalle-grid">
+      <div>
+        <h3 class="subtitulo-bloque subtitulo-primero">Desglose por noche</h3>
+        @if (errorQuote()) {
+          <div class="estado-error" role="alert">
+            <div class="mensaje-error">
+              <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+              <span>{{ errorQuote() }}</span>
+            </div>
+          </div>
+        } @else if (desgloseNoches().length === 0) {
+          <ui-vacio mensaje="Sin desglose de noches disponible." icono="pi-calendar" />
+        } @else {
+          <div class="tabla-wrap">
+            <table class="tabla tabla--responsiva">
+              <thead>
+                <tr>
+                  <th>Noche</th>
+                  <th>Temporada aplicada</th>
+                  <th class="num">Tarifa noche</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (noche of desgloseNoches(); track noche.date) {
+                  <tr>
+                    <td class="fecha" data-label="Noche">{{ noche.date | fechaCorta }}</td>
+                    <td data-label="Temporada">
+                      @if (noche.isHighSeason) {
+                        <ui-insignia estado="llega" [texto]="noche.seasonLabel" />
+                      } @else {
+                        <span>{{ noche.seasonLabel }}</span>
+                      }
+                    </td>
+                    <td class="num" data-label="Tarifa noche">{{ noche.amount | dinero }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+
+      <div>
+        <!-- Servicios de la reserva -->
+        <h3 class="subtitulo-bloque subtitulo-primero">Servicios de la reserva</h3>
+        @if ((r.services ?? []).length === 0) {
+          <ui-vacio mensaje="No hay servicios adicionales cargados." icono="pi-tag" />
+        } @else {
+          <div class="tabla-wrap">
+            <table class="tabla tabla--responsiva">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th class="num">Cant.</th>
+                  <th class="num">Unitario</th>
+                  <th class="num">Subtotal</th>
+                  @if (puedeModificarServicios()) {
+                    <th class="num">Acción</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of r.services ?? []; track item.id) {
+                  <tr>
+                    <td data-label="Servicio">
+                      {{ item.service?.name ?? 'Servicio #' + item.service_id }}
+                    </td>
+                    <td class="num" data-label="Cant.">{{ item.quantity }}</td>
+                    <td class="num" data-label="Unitario">{{ item.unit_price | dinero }}</td>
+                    <td class="num" data-label="Subtotal">
+                      {{ item.quantity * item.unit_price | dinero }}
+                    </td>
+                    @if (puedeModificarServicios()) {
+                      <td class="num" data-label="">
+                        <button
+                          type="button"
+                          class="btn btn--sm btn--secundario"
+                          [attr.aria-label]="'Quitar servicio ' + (item.service?.name ?? item.id)"
+                          [disabled]="procesandoAccion()"
+                          (click)="confirmarQuitarServicio(item)"
+                        >
+                          <i class="pi pi-trash" aria-hidden="true"></i>
+                          <span>Quitar</span>
+                        </button>
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+
+        @if (puedeModificarServicios()) {
+          <form
+            [formGroup]="formServicio"
+            (ngSubmit)="agregarServicio()"
+            class="agregar-servicio-form"
+            novalidate
+          >
+            <div class="agregar-servicio-campos">
+              <div class="campo">
+                <label for="det-servicio-id">Agregar servicio</label>
+                <select id="det-servicio-id" class="select" formControlName="service_id">
+                  <option [ngValue]="0">Selecciona un servicio…</option>
+                  @for (srv of serviciosActivos(); track srv.id) {
+                    <option [ngValue]="srv.id">
+                      {{ srv.name }} ({{ srv.price | dinero }})
+                    </option>
+                  }
+                </select>
+              </div>
+              <div class="campo campo-cantidad">
+                <label for="det-servicio-cantidad">Cant.</label>
+                <input
+                  id="det-servicio-cantidad"
+                  type="number"
+                  min="1"
+                  step="1"
+                  class="input"
+                  formControlName="quantity"
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn btn--sm btn--secundario btn-agregar-servicio"
+                [disabled]="agregandoServicio()"
+              >
+                <i class="pi pi-plus" aria-hidden="true"></i>
+                <span>{{ agregandoServicio() ? 'Agregando...' : 'Agregar' }}</span>
+              </button>
+            </div>
+            @if (errorServicio()) {
+              <div class="mensaje-error" role="alert">
+                <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+                <span>{{ errorServicio() }}</span>
+              </div>
+            }
+          </form>
+        }
+
+        <!-- Totales -->
+        <h3 class="subtitulo-bloque">Resumen económico</h3>
+        <div class="totales-caja">
+          <div class="totales-linea">
+            <span>Alojamiento ({{ r.nights }} {{ r.nights === 1 ? 'noche' : 'noches' }})</span>
+            <strong class="num">{{ r.room_amount | dinero }}</strong>
+          </div>
+          <div class="totales-linea">
+            <span>Servicios adicionales</span>
+            <strong class="num">{{ r.services_amount | dinero }}</strong>
+          </div>
+          <div class="totales-linea">
+            <span>Total de la reserva</span>
+            <strong class="num">{{ r.total_amount | dinero }}</strong>
+          </div>
+          <div class="totales-linea">
+            <span>Pagado</span>
+            <strong class="num">{{ r.paid_amount | dinero }}</strong>
+          </div>
+          <div
+            class="totales-linea totales-linea--saldo"
+            [class.totales-linea--saldado]="r.balance <= 0"
+          >
+            <span>Saldo pendiente</span>
+            <strong class="num">{{ r.balance | dinero }}</strong>
+          </div>
+        </div>
+
+        <!-- Lista de pagos -->
+        <h3 class="subtitulo-bloque">Pagos registrados</h3>
+        @if ((r.payments ?? []).length === 0) {
+          <ui-vacio mensaje="Todavía no hay pagos registrados para esta reserva." icono="pi-wallet" />
+        } @else {
+          <div class="tabla-wrap">
+            <table class="tabla tabla--responsiva">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Método</th>
+                  <th>Referencia</th>
+                  <th class="num">Monto</th>
+                  <th>Estado</th>
+                  <th class="num">Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (pago of r.payments ?? []; track pago.id) {
+                  <tr>
+                    <td class="fecha" data-label="Fecha">{{ pago.payment_date | fechaCorta }}</td>
+                    <td data-label="Método">{{ etiquetaMetodoPago(pago.method) }}</td>
+                    <td data-label="Referencia">{{ pago.reference || '—' }}</td>
+                    <td class="num" data-label="Monto">{{ pago.amount | dinero }}</td>
+                    <td data-label="Estado">
+                      @if (pago.status === 'ACTIVE') {
+                        <ui-insignia estado="PAID" texto="Activo" />
+                      } @else {
+                        <ui-insignia estado="CANCELLED" texto="Anulado" />
+                      }
+                    </td>
+                    <td class="num" data-label="">
+                      @if (pago.status === 'ACTIVE') {
+                        <button
+                          type="button"
+                          class="btn btn--sm btn--secundario"
+                          [disabled]="procesandoAccion()"
+                          (click)="confirmarAnulacionPago(pago)"
+                        >
+                          Anular
+                        </button>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Diálogo para registrar pago -->
+  <p-dialog
+    header="Registrar pago"
+    [visible]="dialogoPagoVisible()"
+    (visibleChange)="dialogoPagoVisible.set($event)"
+    [modal]="true"
+    [draggable]="false"
+    [style]="{ width: 'min(460px, 95vw)' }"
+  >
+    <div class="pago-resumen">
+      <div class="pago-resumen-fila">
+        <span>Total de la reserva</span>
+        <strong class="num">{{ r.total_amount | dinero }}</strong>
+      </div>
+      <div class="pago-resumen-fila">
+        <span>Pagado hasta ahora</span>
+        <strong class="num">{{ r.paid_amount | dinero }}</strong>
+      </div>
+      <div class="pago-resumen-fila pago-resumen-fila--saldo">
+        <span>Saldo pendiente</span>
+        <strong class="num">{{ r.balance | dinero }}</strong>
+      </div>
+    </div>
+
+    <form [formGroup]="formPago" (ngSubmit)="registrarPago()" class="form-grid" novalidate>
+      <ui-campo
+        etiqueta="Monto a cobrar"
+        forId="pago-monto"
+        [requerido]="true"
+        [error]="erroresPagoCampos()['amount']"
+      >
+        <input
+          id="pago-monto"
+          type="number"
+          min="0.01"
+          step="any"
+          class="input"
+          formControlName="amount"
+          [class.input--error]="!!erroresPagoCampos()['amount']"
+        />
+      </ui-campo>
+
+      <ui-campo
+        etiqueta="Método de pago"
+        forId="pago-metodo"
+        [requerido]="true"
+        [error]="erroresPagoCampos()['method']"
+      >
+        <select id="pago-metodo" class="select" formControlName="method">
+          <option value="CASH">Efectivo</option>
+          <option value="CARD">Tarjeta</option>
+          <option value="TRANSFER">Transferencia</option>
+        </select>
+      </ui-campo>
+
+      <ui-campo
+        etiqueta="Referencia (opcional)"
+        forId="pago-referencia"
+        [error]="erroresPagoCampos()['reference']"
+      >
+        <input
+          id="pago-referencia"
+          type="text"
+          class="input"
+          formControlName="reference"
+          placeholder="Comprobante, últimos 4 dígitos…"
+        />
+      </ui-campo>
+
+      @if (errorPagoGeneral()) {
+        <div class="mensaje-error" role="alert">
+          <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+          <span>{{ errorPagoGeneral() }}</span>
+        </div>
+      }
+
+      <div class="dialogo-acciones">
+        <button type="button" class="btn btn--secundario" (click)="cerrarDialogoPago()">
+          Cancelar
+        </button>
+        <button type="submit" class="btn btn--primario" [disabled]="registrandoPago()">
+          {{ registrandoPago() ? 'Registrando...' : 'Confirmar pago' }}
+        </button>
+      </div>
+    </form>
+  </p-dialog>
+}

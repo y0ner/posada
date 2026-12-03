@@ -7,7 +7,17 @@ export const RESERVAS_ROUTES: Routes = [
   },
   {
     path: 'nueva',
-    loadComponent: () => import('./reservas.page').then((m) => m.ReservasPage)
+    loadComponent: () =>
+      import('./reserva-formulario.page').then((m) => m.ReservaFormularioPage)
+  },
+  {
+    path: ':id/editar',
+    loadComponent: () =>
+      import('./reserva-formulario.page').then((m) => m.ReservaFormularioPage)
+  },
+  {
+    path: ':id',
+    loadComponent: () => import('./reserva-detalle.page').then((m) => m.ReservaDetallePage)
   }
 ];
 

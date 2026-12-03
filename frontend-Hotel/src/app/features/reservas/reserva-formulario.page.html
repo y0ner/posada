@@ -1,0 +1,505 @@
+<ui-encabezado-pagina [titulo]="tituloPagina()">
+  <div acciones class="toolbar-grupo">
+    <a
+      [routerLink]="esEdicion() ? ['/reservas', reservationId()] : ['/reservas']"
+      class="btn btn--secundario"
+    >
+      <i class="pi pi-arrow-left" aria-hidden="true"></i>
+      <span>{{ esEdicion() ? 'Volver a la ficha' : 'Volver al cuadro' }}</span>
+    </a>
+  </div>
+</ui-encabezado-pagina>
+
+@if (cargandoInicial()) {
+  <ui-panel titulo="Preparando formulario" icono="pi-calendar">
+    <div class="esqueleto-bloque" aria-busy="true" aria-label="Cargando formulario">
+      <div class="esqueleto-linea"></div>
+      <div class="esqueleto-linea"></div>
+      <div class="esqueleto-linea"></div>
+    </div>
+  </ui-panel>
+} @else if (errorInicial()) {
+  <ui-panel titulo="No se pudo cargar la reserva" icono="pi-exclamation-triangle">
+    <div class="estado-error" role="alert">
+      <div class="mensaje-error">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <span>{{ errorInicial() }}</span>
+      </div>
+      <a routerLink="/reservas" class="btn btn--sm btn--secundario">Ir al cuadro de ocupación</a>
+    </div>
+  </ui-panel>
+} @else if (noEditablePorEstado()) {
+  <ui-panel titulo="Reserva no editable" icono="pi-lock">
+    <ui-vacio
+      mensaje="Solo se pueden editar reservas en estado Pendiente o Confirmada."
+      icono="pi-lock"
+    >
+      <a [routerLink]="['/reservas', reservationId()]" class="btn btn--sm btn--primario">
+        Ver ficha de la reserva
+      </a>
+    </ui-vacio>
+  </ui-panel>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="guardarReserva()" class="form-reserva-grid" novalidate>
+    <!-- Columna izquierda: Fechas, huéspedes, habitaciones disponibles y huésped -->
+    <div class="form-columna">
+      <ui-panel titulo="1. Fechas y huéspedes" icono="pi-calendar">
+        <div class="campos-tres">
+          <ui-campo
+            etiqueta="Fecha de entrada"
+            forId="res-start-date"
+            [requerido]="true"
+            [error]="erroresCampos()['start_date']"
+          >
+            <input
+              id="res-start-date"
+              type="date"
+              class="input"
+              formControlName="start_date"
+              [class.input--error]="!!erroresCampos()['start_date']"
+              (change)="alCambiarParametrosEstancia()"
+            />
+          </ui-campo>
+
+          <ui-campo
+            etiqueta="Fecha de salida"
+            forId="res-end-date"
+            [requerido]="true"
+            [error]="erroresCampos()['end_date']"
+          >
+            <input
+              id="res-end-date"
+              type="date"
+              class="input"
+              formControlName="end_date"
+              [class.input--error]="!!erroresCampos()['end_date']"
+              (change)="alCambiarParametrosEstancia()"
+            />
+          </ui-campo>
+
+          <ui-campo
+            etiqueta="Huéspedes"
+            forId="res-guests"
+            [requerido]="true"
+            [error]="erroresCampos()['number_of_guests']"
+          >
+            <input
+              id="res-guests"
+              type="number"
+              min="1"
+              step="1"
+              class="input"
+              formControlName="number_of_guests"
+              [class.input--error]="!!erroresCampos()['number_of_guests']"
+              (change)="alCambiarParametrosEstancia()"
+            />
+          </ui-campo>
+        </div>
+
+        @if (nochesEstimadas() > 0) {
+          <p class="estancia-resumen fecha">
+            Estancia seleccionada: <strong>{{ form.controls.start_date.value | fechaCorta }}</strong>
+            al <strong>{{ form.controls.end_date.value | fechaCorta }}</strong>
+            ({{ nochesEstimadas() }} {{ nochesEstimadas() === 1 ? 'noche' : 'noches' }})
+          </p>
+        }
+      </ui-panel>
+
+      <ui-panel
+        titulo="2. Habitación disponible"
+        icono="pi-key"
+        [conteo]="opcionesHabitacion().length"
+      >
+        @if (erroresCampos()['room_id']) {
+          <div class="mensaje-error campo-alerta" role="alert">
+            <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+            <span>{{ erroresCampos()['room_id'] }}</span>
+          </div>
+        }
+
+        @if (cargandoDisponibilidad()) {
+          <div class="esqueleto-bloque" aria-busy="true" aria-label="Consultando disponibilidad">
+            <div class="esqueleto-linea"></div>
+            <div class="esqueleto-linea"></div>
+          </div>
+        } @else if (errorDisponibilidad()) {
+          <div class="estado-error" role="alert">
+            <div class="mensaje-error">
+              <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+              <span>{{ errorDisponibilidad() }}</span>
+            </div>
+          </div>
+        } @else if (opcionesHabitacion().length === 0) {
+          <ui-vacio
+            mensaje="No hay habitaciones disponibles para esas fechas y cantidad de huéspedes."
+            icono="pi-key"
+          />
+        } @else {
+          <div class="habitaciones-grid" role="radiogroup" aria-label="Habitaciones disponibles">
+            @for (opcion of opcionesHabitacion(); track opcion.room.id) {
+              @if (opcion.room.id !== undefined) {
+                <button
+                  type="button"
+                  class="habitacion-opcion"
+                  [class.habitacion-opcion--activa]="form.controls.room_id.value === opcion.room.id"
+                  [attr.aria-pressed]="form.controls.room_id.value === opcion.room.id"
+                  (click)="seleccionarHabitacion(opcion.room.id)"
+                >
+                  <div class="habitacion-opcion-izq">
+                    <ui-llavero
+                      [numero]="opcion.room.number"
+                      [tipo]="tipoLlaveroDesdeNombre(opcion.room.roomtype?.name)"
+                      tamano="compacto"
+                    />
+                    <div class="habitacion-opcion-info">
+                      <strong>
+                        {{ opcion.room.roomtype?.name ?? 'Habitación' }}
+                        @if (opcion.esActualEnEdicion) {
+                          <span class="etiqueta-actual">(Actual)</span>
+                        }
+                      </strong>
+                      <span>Piso {{ opcion.room.floor }} · Máx. {{ opcion.room.capacity }} pers.</span>
+                    </div>
+                  </div>
+                  <div class="habitacion-opcion-precio">
+                    <strong class="num">{{ opcion.room_amount | dinero }}</strong>
+                    <span>{{ opcion.nights }} {{ opcion.nights === 1 ? 'noche' : 'noches' }}</span>
+                  </div>
+                </button>
+              }
+            }
+          </div>
+        }
+      </ui-panel>
+
+      <ui-panel titulo="3. Huésped titular" icono="pi-user">
+        <div acciones>
+          <button
+            type="button"
+            class="btn btn--sm btn--secundario"
+            (click)="abrirDialogoNuevoCliente()"
+          >
+            <i class="pi pi-user-plus" aria-hidden="true"></i>
+            <span>Nuevo huésped</span>
+          </button>
+        </div>
+
+        @if (erroresCampos()['client_id']) {
+          <div class="mensaje-error campo-alerta" role="alert">
+            <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+            <span>{{ erroresCampos()['client_id'] }}</span>
+          </div>
+        }
+
+        @if (clienteSeleccionado(); as sel) {
+          <div class="cliente-seleccionado">
+            <div>
+              <span class="cliente-seleccionado-etiqueta">Huésped seleccionado</span>
+              <strong>{{ sel.first_name }} {{ sel.last_name }}</strong>
+              <span class="cliente-seleccionado-doc">
+                Doc. {{ sel.document }}
+                @if (sel.phone) {
+                  · {{ sel.phone }}
+                }
+              </span>
+            </div>
+            <ui-insignia estado="libre" texto="Seleccionado" />
+          </div>
+        }
+
+        <div class="buscador buscador-ancho">
+          <i class="pi pi-search" aria-hidden="true"></i>
+          <label for="buscar-huesped-res" class="sr-only">Buscar huésped</label>
+          <input
+            id="buscar-huesped-res"
+            type="search"
+            class="input"
+            [ngModel]="busquedaCliente()"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="buscarClientes($event)"
+            placeholder="Buscar huésped por nombre, documento o correo…"
+          />
+        </div>
+
+        @if (cargandoClientes()) {
+          <p class="texto-tenue">Buscando huéspedes…</p>
+        } @else if (clientes().length === 0) {
+          <ui-vacio mensaje="No se encontraron huéspedes con ese criterio." icono="pi-users">
+            <button
+              type="button"
+              class="btn btn--sm btn--primario"
+              (click)="abrirDialogoNuevoCliente()"
+            >
+              Crear nuevo huésped
+            </button>
+          </ui-vacio>
+        } @else {
+          <div class="clientes-lista">
+            @for (cliente of clientes(); track cliente.id) {
+              @if (cliente.id !== undefined) {
+                <button
+                  type="button"
+                  class="cliente-item"
+                  [class.cliente-item--activo]="form.controls.client_id.value === cliente.id"
+                  (click)="seleccionarCliente(cliente)"
+                >
+                  <div>
+                    <strong>{{ cliente.first_name }} {{ cliente.last_name }}</strong>
+                    <span>{{ cliente.document }}{{ cliente.email ? ' · ' + cliente.email : '' }}</span>
+                  </div>
+                  @if (form.controls.client_id.value === cliente.id) {
+                    <i class="pi pi-check" aria-hidden="true"></i>
+                  }
+                </button>
+              }
+            }
+          </div>
+        }
+      </ui-panel>
+    </div>
+
+    <!-- Columna derecha: Desglose por noche (cotización) y confirmación -->
+    <div class="form-columna">
+      <ui-panel titulo="4. Desglose por noche y confirmación" icono="pi-receipt">
+        @if (cargandoCotizacion()) {
+          <div class="esqueleto-bloque" aria-busy="true" aria-label="Cotizando estancia">
+            <div class="esqueleto-linea"></div>
+            <div class="esqueleto-linea"></div>
+          </div>
+        } @else if (errorCotizacion()) {
+          <div class="estado-error" role="alert">
+            <div class="mensaje-error">
+              <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+              <span>{{ errorCotizacion() }}</span>
+            </div>
+          </div>
+        } @else if (cotizacion(); as q) {
+          @if (!q.available) {
+            <div class="estado-error campo-alerta" role="alert">
+              <div class="mensaje-error">
+                <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+                <span>
+                  La habitación seleccionada no está disponible en estas fechas (se cruza con otra reserva).
+                </span>
+              </div>
+            </div>
+          }
+
+          <div class="tabla-wrap">
+            <table class="tabla tabla--responsiva">
+              <thead>
+                <tr>
+                  <th>Noche</th>
+                  <th>Temporada aplicada</th>
+                  <th class="num">Tarifa noche</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (noche of desgloseNoches(); track noche.date) {
+                  <tr>
+                    <td class="fecha" data-label="Noche">{{ noche.date | fechaCorta }}</td>
+                    <td data-label="Temporada">
+                      @if (noche.isHighSeason) {
+                        <ui-insignia estado="llega" [texto]="noche.seasonLabel" />
+                      } @else {
+                        <span>{{ noche.seasonLabel }}</span>
+                      }
+                    </td>
+                    <td class="num" data-label="Tarifa">{{ noche.amount | dinero }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div class="totales-caja">
+            <div class="totales-linea">
+              <span>Noches cotizadas</span>
+              <strong class="num">{{ q.nights }}</strong>
+            </div>
+            <div class="totales-linea totales-linea--saldo">
+              <span>Total alojamiento</span>
+              <strong class="num">{{ q.room_amount | dinero }}</strong>
+            </div>
+          </div>
+        } @else {
+          <ui-vacio
+            mensaje="Selecciona una habitación disponible para ver el desglose oficial por noche."
+            icono="pi-calculator"
+          />
+        }
+
+        <div class="form-grid form-opciones-finales">
+          @if (!esEdicion()) {
+            <ui-campo etiqueta="Estado inicial" forId="res-status" [requerido]="true">
+              <select id="res-status" class="select" formControlName="status">
+                <option value="PENDING">Pendiente</option>
+                <option value="CONFIRMED">Confirmada</option>
+              </select>
+            </ui-campo>
+          }
+
+          <ui-campo
+            etiqueta="Notas de recepción"
+            forId="res-notes"
+            [error]="erroresCampos()['notes']"
+          >
+            <textarea
+              id="res-notes"
+              rows="3"
+              class="input"
+              formControlName="notes"
+              placeholder="Hora estimada de llegada, solicitudes especiales…"
+            ></textarea>
+          </ui-campo>
+
+          @if (errorGeneral()) {
+            <div class="estado-error" role="alert">
+              <div class="mensaje-error">
+                <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+                <span>{{ errorGeneral() }}</span>
+              </div>
+            </div>
+          }
+
+          <div class="acciones-guardar">
+            <button
+              type="submit"
+              class="btn btn--primario btn-guardar-principal"
+              [disabled]="guardando() || cargandoCotizacion() || (cotizacion() !== null && !cotizacion()!.available)"
+            >
+              <i
+                class="pi"
+                [class.pi-spin]="guardando()"
+                [class.pi-spinner]="guardando()"
+                [class.pi-check]="!guardando()"
+                aria-hidden="true"
+              ></i>
+              <span>
+                {{
+                  guardando()
+                    ? 'Guardando...'
+                    : esEdicion()
+                      ? 'Guardar cambios'
+                      : 'Confirmar y crear reserva'
+                }}
+              </span>
+            </button>
+          </div>
+        </div>
+      </ui-panel>
+    </div>
+  </form>
+}
+
+<p-dialog
+  header="Nuevo huésped"
+  [visible]="dialogoClienteVisible()"
+  (visibleChange)="dialogoClienteVisible.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [style]="{ width: 'min(520px, 95vw)' }"
+>
+  <form [formGroup]="formCliente" (ngSubmit)="crearNuevoCliente()" class="form-grid" novalidate>
+    <div class="campos-dos">
+      <ui-campo
+        etiqueta="Nombre"
+        forId="cli-first-name"
+        [requerido]="true"
+        [error]="errorCampoCliente('first_name')"
+      >
+        <input
+          id="cli-first-name"
+          type="text"
+          class="input"
+          formControlName="first_name"
+          [class.input--error]="!!errorCampoCliente('first_name')"
+        />
+      </ui-campo>
+
+      <ui-campo
+        etiqueta="Apellido"
+        forId="cli-last-name"
+        [requerido]="true"
+        [error]="errorCampoCliente('last_name')"
+      >
+        <input
+          id="cli-last-name"
+          type="text"
+          class="input"
+          formControlName="last_name"
+          [class.input--error]="!!errorCampoCliente('last_name')"
+        />
+      </ui-campo>
+    </div>
+
+    <div class="campos-dos">
+      <ui-campo
+        etiqueta="Documento"
+        forId="cli-document"
+        [requerido]="true"
+        [error]="errorCampoCliente('document')"
+      >
+        <input
+          id="cli-document"
+          type="text"
+          class="input"
+          formControlName="document"
+          [class.input--error]="!!errorCampoCliente('document')"
+        />
+      </ui-campo>
+
+      <ui-campo
+        etiqueta="Teléfono"
+        forId="cli-phone"
+        [error]="erroresClienteCampos()['phone']"
+      >
+        <input id="cli-phone" type="tel" class="input" formControlName="phone" />
+      </ui-campo>
+    </div>
+
+    <div class="campos-dos">
+      <ui-campo
+        etiqueta="Correo electrónico"
+        forId="cli-email"
+        [error]="errorCampoCliente('email')"
+      >
+        <input
+          id="cli-email"
+          type="email"
+          class="input"
+          formControlName="email"
+          [class.input--error]="!!errorCampoCliente('email')"
+        />
+      </ui-campo>
+
+      <ui-campo
+        etiqueta="Nacionalidad"
+        forId="cli-nationality"
+        [error]="erroresClienteCampos()['nationality']"
+      >
+        <input id="cli-nationality" type="text" class="input" formControlName="nationality" />
+      </ui-campo>
+    </div>
+
+    @if (errorClienteGeneral()) {
+      <div class="mensaje-error" role="alert">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <span>{{ errorClienteGeneral() }}</span>
+      </div>
+    }
+
+    <div class="dialogo-acciones">
+      <button
+        type="button"
+        class="btn btn--secundario"
+        (click)="cerrarDialogoNuevoCliente()"
+      >
+        Cancelar
+      </button>
+      <button type="submit" class="btn btn--primario" [disabled]="guardandoCliente()">
+        {{ guardandoCliente() ? 'Guardando...' : 'Guardar huésped' }}
+      </button>
+    </div>
+  </form>
+</p-dialog>

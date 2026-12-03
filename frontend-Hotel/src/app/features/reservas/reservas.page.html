@@ -1,0 +1,270 @@
+<ui-encabezado-pagina titulo="Reservas">
+  <div acciones class="toolbar-grupo">
+    <div class="buscador">
+      <i class="pi pi-search" aria-hidden="true"></i>
+      <label for="buscar-reserva" class="sr-only">Buscar reserva o huésped</label>
+      <input
+        id="buscar-reserva"
+        type="search"
+        class="input"
+        [ngModel]="busqueda()"
+        (ngModelChange)="busqueda.set($event)"
+        placeholder="Buscar reserva (#R-12) o huésped…"
+      />
+    </div>
+
+    <label for="filtro-estado-res" class="sr-only">Filtrar por estado</label>
+    <select
+      id="filtro-estado-res"
+      class="select filtro-estado-select"
+      [ngModel]="estadoFiltro()"
+      (ngModelChange)="cambiarEstadoFiltro($event)"
+    >
+      <option value="ALL">Todos los estados</option>
+      <option value="CONFIRMED">Confirmada</option>
+      <option value="CHECKED_IN">En casa</option>
+      <option value="PENDING">Pendiente</option>
+      <option value="CHECKED_OUT">Salió</option>
+      <option value="CANCELLED">Cancelada</option>
+    </select>
+
+    <a routerLink="/reservas/nueva" class="btn btn--primario">
+      <i class="pi pi-plus" aria-hidden="true"></i>
+      <span>Nueva reserva</span>
+    </a>
+  </div>
+</ui-encabezado-pagina>
+
+<ui-panel
+  titulo="Cuadro de ocupación (14 días)"
+  icono="pi-calendar"
+  [conteo]="rangoTexto()"
+  tituloId="titulo-cuadro-ocupacion"
+>
+  <div acciones class="toolbar-grupo">
+    <button
+      type="button"
+      class="btn btn--sm btn--secundario"
+      aria-label="Quincena anterior"
+      [disabled]="cargando()"
+      (click)="irAQuincenaAnterior()"
+    >
+      <i class="pi pi-chevron-left" aria-hidden="true"></i>
+      <span>Anterior</span>
+    </button>
+    <button
+      type="button"
+      class="btn btn--sm btn--secundario"
+      [disabled]="cargando()"
+      (click)="irAHoy()"
+    >
+      {{ etiquetaHoy() }}
+    </button>
+    <button
+      type="button"
+      class="btn btn--sm btn--secundario"
+      aria-label="Quincena siguiente"
+      [disabled]="cargando()"
+      (click)="irAQuincenaSiguiente()"
+    >
+      <span>Siguiente</span>
+      <i class="pi pi-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  @if (cargando()) {
+    <div class="gantt-esqueleto" aria-busy="true" aria-label="Cargando cuadro de ocupación">
+      <div class="esqueleto-cabecera"></div>
+      @for (fila of [1, 2, 3, 4, 5, 6]; track fila) {
+        <div class="esqueleto-fila">
+          <span class="esqueleto-llavero"></span>
+          <span class="esqueleto-barra"></span>
+        </div>
+      }
+    </div>
+  } @else if (error()) {
+    <div class="estado-error" role="alert">
+      <div class="mensaje-error">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <span>{{ error() }}</span>
+      </div>
+      <button type="button" class="btn btn--sm btn--secundario" (click)="cargarTodo()">
+        <i class="pi pi-refresh" aria-hidden="true"></i>
+        <span>Reintentar</span>
+      </button>
+    </div>
+  } @else if (habitacionesActivasConteo() === 0) {
+    <ui-vacio mensaje="No hay habitaciones activas registradas en este hotel." icono="pi-key" />
+  } @else if (filasGantt().length === 0) {
+    <ui-vacio mensaje="Ninguna reserva coincide con la búsqueda o el filtro actual." icono="pi-search">
+      @if (hayFiltrosActivos()) {
+        <button type="button" class="btn btn--sm btn--secundario" (click)="limpiarFiltros()">
+          Limpiar filtros
+        </button>
+      }
+    </ui-vacio>
+  } @else {
+    <!-- Vista escritorio / tableta: Cuadro Gantt de 14 días -->
+    <div class="gantt-escritorio">
+      <div class="gantt-wrap">
+        <table class="gantt-tabla">
+          <thead>
+            <tr>
+              <th class="gantt-col-hab" rowspan="2">Habitación</th>
+              @for (banda of bandasTemporada(); track $index) {
+                <th
+                  [attr.colspan]="banda.span"
+                  class="gantt-dia-th gantt-banda-temporada"
+                  [class.gantt-dia-th--alta]="banda.isHigh"
+                  [class.gantt-dia-alta-borde]="banda.startsTransition"
+                >
+                  {{ banda.label }}
+                </th>
+              }
+            </tr>
+            <tr>
+              @for (dia of dias(); track dia.date) {
+                <th
+                  class="gantt-dia-th"
+                  [class.gantt-dia-th--hoy]="dia.isToday"
+                  [class.gantt-dia-th--alta]="dia.isHighSeason"
+                  [class.gantt-dia-alta-borde]="dia.startsSeasonTransition"
+                >
+                  <span>{{ dia.dayName }}</span>
+                  <strong>{{ dia.dayNumber }}</strong>
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (fila of filasGantt(); track fila.roomId) {
+              <tr class="gantt-fila">
+                <th scope="row" class="gantt-col-hab">
+                  <div class="gantt-hab-celda">
+                    <ui-llavero
+                      [numero]="fila.room.number"
+                      [tipo]="fila.tipoLlavero"
+                      [estado]="fila.fueraServicio ? 'fuera' : 'libre'"
+                      tamano="compacto"
+                    />
+                    <span class="gantt-hab-tipo">{{ fila.room.roomtype?.name ?? 'Habitación' }}</span>
+                  </div>
+                </th>
+
+                @for (celda of fila.cells; track $index) {
+                  @if (celda.tipo === 'reserva') {
+                    <td class="gantt-celda" [attr.colspan]="celda.span">
+                      <a
+                        [routerLink]="['/reservas', celda.reservation.id]"
+                        [class]="'gantt-barra ' + celda.cssClass"
+                        [class.gantt-barra--inicio-recortado]="celda.startsBeforeRange"
+                        [class.gantt-barra--fin-recortado]="celda.endsAfterRange"
+                        [class.gantt-barra--resaltada]="celda.highlighted"
+                        [class.gantt-barra--tenue]="celda.dimmed"
+                        [attr.title]="celda.tooltip"
+                        [attr.aria-label]="celda.tooltip"
+                      >
+                        {{ celda.label }}
+                      </a>
+                    </td>
+                  } @else {
+                    <td
+                      class="gantt-celda"
+                      [class.gantt-celda--alta]="celda.isHighSeason"
+                      [class.gantt-dia-alta-borde]="celda.startsSeasonTransition"
+                    >
+                      @if (celda.disponible) {
+                        <a
+                          class="gantt-celda-libre-btn"
+                          [routerLink]="['/reservas/nueva']"
+                          [queryParams]="{ habitacion: fila.roomId, desde: celda.date }"
+                          [attr.aria-label]="
+                            'Nueva reserva en habitación ' +
+                            fila.room.number +
+                            ' desde ' +
+                            (celda.date | fechaCorta)
+                          "
+                          title="Reservar desde esta fecha"
+                        >
+                          <span class="sr-only">Reservar</span>
+                        </a>
+                      } @else {
+                        <span
+                          class="gantt-celda-fuera"
+                          title="Habitación fuera de servicio"
+                          aria-label="Habitación fuera de servicio"
+                        ></span>
+                      }
+                    </td>
+                  }
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gantt-leyenda">
+        <div class="leyenda-grupo">
+          <span class="leyenda-item"><span class="punto punto--ocupada"></span>En casa</span>
+          <span class="leyenda-item"><span class="punto punto--sencilla"></span>Confirmada</span>
+          <span class="leyenda-item"><span class="punto punto--llega"></span>Pendiente</span>
+          <span class="leyenda-item"><span class="punto punto--sale"></span>Sale hoy con saldo</span>
+          <span class="leyenda-item"><span class="punto punto--libre"></span>Salió</span>
+          <span class="leyenda-item"><span class="punto punto--fuera"></span>Fuera de servicio</span>
+        </div>
+        <span>Haz clic en una reserva para ver su ficha o en una celda libre para reservar.</span>
+      </div>
+    </div>
+
+    <!-- Vista móvil (<= 768 px / 412 px): lista agrupada por día -->
+    <div class="agenda-movil">
+      @if (agendaMovil().length === 0) {
+        <ui-vacio mensaje="No hay reservas activas en estos 14 días." icono="pi-calendar">
+          <a routerLink="/reservas/nueva" class="btn btn--sm btn--primario">Nueva reserva</a>
+        </ui-vacio>
+      } @else {
+        @for (grupo of agendaMovil(); track grupo.date) {
+          <div class="agenda-dia">
+            <div class="agenda-dia-cabecera">
+              <div class="agenda-dia-titulo">
+                <strong>{{ grupo.date | fechaLarga }}</strong>
+                @if (grupo.isToday) {
+                  <ui-insignia estado="llega" texto="Hoy" />
+                }
+              </div>
+              <span class="agenda-dia-meta" [class.agenda-dia-meta--alta]="grupo.isHighSeason">
+                {{ grupo.seasonLabel }} · {{ grupo.reservations.length }}
+              </span>
+            </div>
+
+            <div class="agenda-lista">
+              @for (res of grupo.reservations; track res.id) {
+                <a [routerLink]="['/reservas', res.id]" class="agenda-tarjeta">
+                  <div class="agenda-tarjeta-principal">
+                    <ui-llavero
+                      [numero]="res.room?.number ?? res.room_id"
+                      [tipo]="tipoLlaveroDesdeNombre(res.room?.roomtype?.name)"
+                      tamano="compacto"
+                    />
+                    <div class="agenda-tarjeta-texto">
+                      <strong>{{ nombreHuesped(res) }}</strong>
+                      <span class="fecha">
+                        {{ numeroReservaTexto(res.id) }} · {{ res.start_date | fechaCorta }} –
+                        {{ res.end_date | fechaCorta }} ({{ res.nights }} n.)
+                      </span>
+                    </div>
+                  </div>
+                  <div class="agenda-tarjeta-estados">
+                    <ui-insignia [estado]="res.status" />
+                    <ui-insignia [estado]="res.payment_status" />
+                  </div>
+                </a>
+              }
+            </div>
+          </div>
+        }
+      }
+    </div>
+  }
+</ui-panel>

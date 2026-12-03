@@ -8,7 +8,11 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "db:migrate": "ts-node src/scripts/migrar.ts",
+    "db:migrate:down": "ts-node src/scripts/migrar.ts down",
+    "db:seed": "ts-node src/scripts/sembrar.ts",
+    "demo:export": "ts-node src/scripts/exportar-demo.ts"
   },
   "keywords": [],
   "author": "",

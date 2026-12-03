@@ -171,6 +171,4 @@ export function setupAssociations() {
     foreignKey: "hotel_id",
     targetKey: "id",
   });
-
-  console.log('Associations setup complete.');
 }

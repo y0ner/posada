@@ -2,12 +2,6759 @@
   "version": 1,
   "reference_date": "2026-12-04",
   "credentials": [
-    { "email": "admin@posada.demo", "password": "demo-admin", "role": "admin" },
-    { "email": "recepcion@posada.demo", "password": "demo-recepcion", "role": "recepcion" }
+    {
+      "email": "admin@posada.demo",
+      "password": "demo-admin",
+      "role": "admin"
+    },
+    {
+      "email": "recepcion@posada.demo",
+      "password": "demo-recepcion",
+      "role": "recepcion"
+    }
   ],
   "tables": {
-    "hotels": [], "room_types": [], "rooms": [], "seasons": [], "rates": [],
-    "services": [], "clients": [], "users": [], "reservations": [],
-    "reservation_services": [], "payments": [], "checkins": [], "checkouts": []
+    "hotels": [
+      {
+        "id": 1,
+        "name": "Hotel Los Almendros",
+        "address": "Calle 1 # 7-42, Centro",
+        "city": "Riohacha",
+        "country": "Colombia",
+        "phone": "+57 315 555 0100",
+        "stars": 3,
+        "status": "ACTIVE"
+      }
+    ],
+    "room_types": [
+      {
+        "id": 1,
+        "name": "Sencilla",
+        "description": "Habitación cómoda para 1 o 2 personas con cama doble y aire acondicionado.",
+        "max_people": 2,
+        "includes_breakfast": false,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 2,
+        "name": "Doble",
+        "description": "Habitación amplia con dos camas o cama queen para hasta 3 huéspedes.",
+        "max_people": 3,
+        "includes_breakfast": false,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 3,
+        "name": "Familiar",
+        "description": "Habitación espaciosa para grupos familiares con desayuno incluido.",
+        "max_people": 5,
+        "includes_breakfast": true,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 4,
+        "name": "Suite",
+        "description": "Suite superior con sala independiente, vista al mar y desayuno incluido.",
+        "max_people": 2,
+        "includes_breakfast": true,
+        "status": "ACTIVE"
+      }
+    ],
+    "rooms": [
+      {
+        "id": 1,
+        "number": 101,
+        "floor": 1,
+        "capacity": 2,
+        "description": "Habitación sencilla 101 en primer piso con acceso al patio interior.",
+        "base_price": 180000,
+        "available": true,
+        "roomtype_id": 1,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 2,
+        "number": 102,
+        "floor": 1,
+        "capacity": 2,
+        "description": "Habitación sencilla 102 en primer piso con acceso al patio interior.",
+        "base_price": 180000,
+        "available": true,
+        "roomtype_id": 1,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 3,
+        "number": 103,
+        "floor": 1,
+        "capacity": 2,
+        "description": "Habitación sencilla 103 en primer piso con acceso al patio interior.",
+        "base_price": 180000,
+        "available": true,
+        "roomtype_id": 1,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 4,
+        "number": 104,
+        "floor": 1,
+        "capacity": 2,
+        "description": "Habitación sencilla 104 en primer piso con acceso al patio interior.",
+        "base_price": 180000,
+        "available": true,
+        "roomtype_id": 1,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 5,
+        "number": 105,
+        "floor": 1,
+        "capacity": 3,
+        "description": "Habitación doble 105 en primer piso cerca de recepción.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 6,
+        "number": 106,
+        "floor": 1,
+        "capacity": 3,
+        "description": "Habitación doble 106 en primer piso cerca de recepción.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 7,
+        "number": 107,
+        "floor": 1,
+        "capacity": 3,
+        "description": "Habitación doble 107 en primer piso cerca de recepción.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 8,
+        "number": 108,
+        "floor": 1,
+        "capacity": 3,
+        "description": "Habitación doble 108 en primer piso cerca de recepción.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 9,
+        "number": 201,
+        "floor": 2,
+        "capacity": 3,
+        "description": "Habitación doble 201 en segundo piso con balcón lateral.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 10,
+        "number": 202,
+        "floor": 2,
+        "capacity": 3,
+        "description": "Habitación doble 202 en segundo piso con balcón lateral.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 11,
+        "number": 203,
+        "floor": 2,
+        "capacity": 3,
+        "description": "Habitación doble 203 en segundo piso con balcón lateral.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 12,
+        "number": 204,
+        "floor": 2,
+        "capacity": 3,
+        "description": "Habitación doble 204 en segundo piso con balcón lateral.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 13,
+        "number": 205,
+        "floor": 2,
+        "capacity": 5,
+        "description": "Habitación familiar 205 en segundo piso con área de estar.",
+        "base_price": 320000,
+        "available": true,
+        "roomtype_id": 3,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 14,
+        "number": 206,
+        "floor": 2,
+        "capacity": 5,
+        "description": "Habitación familiar 206 en segundo piso con área de estar.",
+        "base_price": 320000,
+        "available": true,
+        "roomtype_id": 3,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 15,
+        "number": 207,
+        "floor": 2,
+        "capacity": 5,
+        "description": "Habitación familiar 207 en segundo piso con área de estar.",
+        "base_price": 320000,
+        "available": true,
+        "roomtype_id": 3,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 16,
+        "number": 208,
+        "floor": 2,
+        "capacity": 2,
+        "description": "Suite 208 en segundo piso con terraza privada y vista parcial al mar.",
+        "base_price": 450000,
+        "available": true,
+        "roomtype_id": 4,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 17,
+        "number": 301,
+        "floor": 3,
+        "capacity": 3,
+        "description": "Habitación doble 301 en tercer piso con excelente ventilación.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 18,
+        "number": 302,
+        "floor": 3,
+        "capacity": 3,
+        "description": "Habitación doble 302 en tercer piso con excelente ventilación.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 19,
+        "number": 303,
+        "floor": 3,
+        "capacity": 3,
+        "description": "Habitación doble 303 en tercer piso con excelente ventilación.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 20,
+        "number": 304,
+        "floor": 3,
+        "capacity": 3,
+        "description": "Habitación doble 304 en tercer piso con excelente ventilación.",
+        "base_price": 240000,
+        "available": true,
+        "roomtype_id": 2,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 21,
+        "number": 305,
+        "floor": 3,
+        "capacity": 5,
+        "description": "Habitación familiar 305 en tercer piso con vista a la avenida primera.",
+        "base_price": 320000,
+        "available": true,
+        "roomtype_id": 3,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 22,
+        "number": 306,
+        "floor": 3,
+        "capacity": 5,
+        "description": "Habitación familiar 306 temporalmente fuera de servicio por mantenimiento.",
+        "base_price": 320000,
+        "available": false,
+        "roomtype_id": 3,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 23,
+        "number": 307,
+        "floor": 3,
+        "capacity": 2,
+        "description": "Suite 307 en tercer piso con vista panorámica al mar Caribe.",
+        "base_price": 450000,
+        "available": true,
+        "roomtype_id": 4,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 24,
+        "number": 308,
+        "floor": 3,
+        "capacity": 2,
+        "description": "Suite 308 en tercer piso con vista panorámica al mar Caribe.",
+        "base_price": 450000,
+        "available": true,
+        "roomtype_id": 4,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      }
+    ],
+    "seasons": [
+      {
+        "id": 1,
+        "name": "Temporada media",
+        "start_date": "2026-11-01",
+        "end_date": "2026-12-14",
+        "price_multiplier": 1,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 2,
+        "name": "Temporada alta de fin de año",
+        "start_date": "2026-12-15",
+        "end_date": "2027-01-15",
+        "price_multiplier": 1.3,
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      }
+    ],
+    "rates": [
+      {
+        "id": 1,
+        "amount": 180000,
+        "currency": "COP",
+        "description": "Tarifa estándar temporada media - Sencilla",
+        "refundable": true,
+        "season_id": 1,
+        "roomtype_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 2,
+        "amount": 240000,
+        "currency": "COP",
+        "description": "Tarifa estándar temporada media - Doble",
+        "refundable": true,
+        "season_id": 1,
+        "roomtype_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 3,
+        "amount": 320000,
+        "currency": "COP",
+        "description": "Tarifa estándar temporada media - Familiar",
+        "refundable": true,
+        "season_id": 1,
+        "roomtype_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 4,
+        "amount": 450000,
+        "currency": "COP",
+        "description": "Tarifa estándar temporada media - Suite",
+        "refundable": true,
+        "season_id": 1,
+        "roomtype_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 5,
+        "amount": 234000,
+        "currency": "COP",
+        "description": "Tarifa temporada alta fin de año - Sencilla",
+        "refundable": false,
+        "season_id": 2,
+        "roomtype_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 6,
+        "amount": 312000,
+        "currency": "COP",
+        "description": "Tarifa temporada alta fin de año - Doble",
+        "refundable": false,
+        "season_id": 2,
+        "roomtype_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 7,
+        "amount": 416000,
+        "currency": "COP",
+        "description": "Tarifa temporada alta fin de año - Familiar",
+        "refundable": false,
+        "season_id": 2,
+        "roomtype_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 8,
+        "amount": 585000,
+        "currency": "COP",
+        "description": "Tarifa temporada alta fin de año - Suite",
+        "refundable": false,
+        "season_id": 2,
+        "roomtype_id": 4,
+        "status": "ACTIVE"
+      }
+    ],
+    "services": [
+      {
+        "id": 1,
+        "name": "Desayuno",
+        "description": "Desayuno típico guajiro o americano servido en el restaurante.",
+        "price": 25000,
+        "category": "Alimentación",
+        "status": "ACTIVE"
+      },
+      {
+        "id": 2,
+        "name": "Lavandería",
+        "description": "Lavado y planchado completo por carga de ropa.",
+        "price": 38000,
+        "category": "Lavandería",
+        "status": "ACTIVE"
+      },
+      {
+        "id": 3,
+        "name": "Minibar",
+        "description": "Consumo de bebidas frías y pasabocas del minibar.",
+        "price": 18000,
+        "category": "Consumos",
+        "status": "ACTIVE"
+      },
+      {
+        "id": 4,
+        "name": "Transporte aeropuerto",
+        "description": "Traslado privado entre el aeropuerto Almirante Padilla y el hotel.",
+        "price": 45000,
+        "category": "Transporte",
+        "status": "ACTIVE"
+      },
+      {
+        "id": 5,
+        "name": "Tour Cabo de la Vela",
+        "description": "Excursión de día completo al Cabo de la Vela y Pilón de Azúcar.",
+        "price": 180000,
+        "category": "Tours",
+        "status": "ACTIVE"
+      }
+    ],
+    "clients": [
+      {
+        "id": 1,
+        "first_name": "Ana Lucía",
+        "last_name": "Barros",
+        "document": "CC-1045612890",
+        "phone": "+57 315 555 0101",
+        "email": "ana.barros@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 2,
+        "first_name": "Kevin Andrés",
+        "last_name": "Iguarán",
+        "document": "CC-1122804319",
+        "phone": "+57 310 555 0102",
+        "email": "kevin.iguaran@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 3,
+        "first_name": "Mariana",
+        "last_name": "Pacheco Ríos",
+        "document": "CC-1048920145",
+        "phone": "+57 301 555 0103",
+        "email": "mariana.pacheco@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 4,
+        "first_name": "Julián",
+        "last_name": "Ospina",
+        "document": "CC-71389452",
+        "phone": "+57 312 555 0104",
+        "email": "julian.ospina@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 5,
+        "first_name": "Claudia",
+        "last_name": "Fernández",
+        "document": "CC-52841930",
+        "phone": "+57 314 555 0105",
+        "email": "claudia.fernandez@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 6,
+        "first_name": "Luis Felipe",
+        "last_name": "Brito",
+        "document": "CC-84092318",
+        "phone": "+57 300 555 0106",
+        "email": "luis.brito@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 7,
+        "first_name": "Sofía",
+        "last_name": "Arregocés",
+        "document": "CC-1118829401",
+        "phone": "+57 318 555 0107",
+        "email": "sofia.arregoces@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 8,
+        "first_name": "Hans",
+        "last_name": "Becker",
+        "document": "PA-DE4920184",
+        "phone": "+49 170 555 0108",
+        "email": "hans.becker@posada.demo",
+        "nationality": "Alemania",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 9,
+        "first_name": "Camille",
+        "last_name": "Durand",
+        "document": "PA-FR8831042",
+        "phone": "+33 6 55 50 01 09",
+        "email": "camille.durand@posada.demo",
+        "nationality": "Francia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 10,
+        "first_name": "Rafael",
+        "last_name": "Epiayú",
+        "document": "CC-84071209",
+        "phone": "+57 316 555 0110",
+        "email": "rafael.epiayu@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 11,
+        "first_name": "Daniela",
+        "last_name": "Mejía Zuleta",
+        "document": "CC-1065812034",
+        "phone": "+57 317 555 0111",
+        "email": "daniela.mejia@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 12,
+        "first_name": "Óscar",
+        "last_name": "Pimienta",
+        "document": "CC-1118845920",
+        "phone": "+57 311 555 0112",
+        "email": "oscar.pimienta@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 13,
+        "first_name": "Gael",
+        "last_name": "Bermúdez Ortiz Villarreal Delarosa",
+        "document": "PA-1390775633",
+        "phone": "+57 320 555 5368",
+        "email": "gael.bermudez.ortiz.villarreal.delarosa.13@posada.demo",
+        "nationality": "Argentina",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 14,
+        "first_name": "José Miguel",
+        "last_name": "Alarcón de Acosta Abreu de Benítez",
+        "document": "CC-4557809814",
+        "phone": "+57 306 555 4396",
+        "email": "jose.miguel.alarcon.de.acosta.abreu.de.benitez.14@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 15,
+        "first_name": "Marilu",
+        "last_name": "Saucedo Arias Castañeda Valadez",
+        "document": "CC-6745446915",
+        "phone": "+57 319 555 9885",
+        "email": "marilu.saucedo.arias.castaneda.valadez.15@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 16,
+        "first_name": "Lizbeth",
+        "last_name": "Miranda Tejada Perales Carmona",
+        "document": "PA-1623331295",
+        "phone": "+57 320 555 4440",
+        "email": "lizbeth.miranda.tejada.perales.carmona.16@posada.demo",
+        "nationality": "Argentina",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 17,
+        "first_name": "Laura",
+        "last_name": "Montemayor Muñiz Oquendo Macías",
+        "document": "PA-1790987533",
+        "phone": "+57 310 555 7183",
+        "email": "laura.montemayor.muniz.oquendo.macias.17@posada.demo",
+        "nationality": "Argentina",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 18,
+        "first_name": "Fernando",
+        "last_name": "Zaragoza de Rojo Laboy de Pérez",
+        "document": "CC-9501249818",
+        "phone": "+57 319 555 6565",
+        "email": "fernando.zaragoza.de.rojo.laboy.de.perez.18@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 19,
+        "first_name": "Alejandro",
+        "last_name": "Quezada Cardenas Armijo de Puente",
+        "document": "CC-1901233419",
+        "phone": "+57 308 555 1159",
+        "email": "alejandro.quezada.cardenas.armijo.de.puente.19@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 20,
+        "first_name": "Santiago",
+        "last_name": "Delgadillo de Berríos Xiana Llamas",
+        "document": "PA-2098010202",
+        "phone": "+57 303 555 5560",
+        "email": "santiago.delgadillo.de.berrios.xiana.llamas.20@posada.demo",
+        "nationality": "España",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 21,
+        "first_name": "Ximena",
+        "last_name": "Téllez Xiana Casares Alemán",
+        "document": "PA-2194825312",
+        "phone": "+57 317 555 8776",
+        "email": "ximena.tellez.xiana.casares.aleman.21@posada.demo",
+        "nationality": "Brasil",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 22,
+        "first_name": "Isabela",
+        "last_name": "Lucio Magaña Olivárez Dávila",
+        "document": "CC-8664053722",
+        "phone": "+57 321 555 2896",
+        "email": "isabela.lucio.magana.olivarez.davila.22@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 23,
+        "first_name": "Mariana",
+        "last_name": "Kardache soto Quiroz Garibay de Rosario",
+        "document": "PA-2319413063",
+        "phone": "+57 307 555 1493",
+        "email": "mariana.kardache.soto.quiroz.garibay.de.rosario.23@posada.demo",
+        "nationality": "Brasil",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 24,
+        "first_name": "Víctor",
+        "last_name": "Irizarry Prado Vásquez Robledo",
+        "document": "PA-2478209751",
+        "phone": "+57 306 555 8780",
+        "email": "victor.irizarry.prado.vasquez.robledo.24@posada.demo",
+        "nationality": "México",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 25,
+        "first_name": "Aarón",
+        "last_name": "Longoria Barrios Lugo Carrero",
+        "document": "PA-2563194422",
+        "phone": "+57 302 555 9931",
+        "email": "aaron.longoria.barrios.lugo.carrero.25@posada.demo",
+        "nationality": "Países Bajos",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 26,
+        "first_name": "Daniela",
+        "last_name": "Menchaca Salas Delagarza Quiñones",
+        "document": "CC-8344309126",
+        "phone": "+57 319 555 7643",
+        "email": "daniela.menchaca.salas.delagarza.quinones.26@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 27,
+        "first_name": "Jesús",
+        "last_name": "Orta Sevilla Alcala Alcaraz",
+        "document": "CC-6438046827",
+        "phone": "+57 305 555 1811",
+        "email": "jesus.orta.sevilla.alcala.alcaraz.27@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 28,
+        "first_name": "Paulina",
+        "last_name": "Robledo Torres Alba Peña",
+        "document": "PA-2817851365",
+        "phone": "+57 321 555 5052",
+        "email": "paulina.robledo.torres.alba.pena.28@posada.demo",
+        "nationality": "España",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 29,
+        "first_name": "Vicente",
+        "last_name": "Barrios Ornelas Lemus Abrego",
+        "document": "CC-5576823629",
+        "phone": "+57 320 555 6697",
+        "email": "vicente.barrios.ornelas.lemus.abrego.29@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 30,
+        "first_name": "Joaquín",
+        "last_name": "Pelayo Casanova Crespo de Korta",
+        "document": "PA-3060917016",
+        "phone": "+57 320 555 8708",
+        "email": "joaquin.pelayo.casanova.crespo.de.korta.30@posada.demo",
+        "nationality": "Argentina",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 31,
+        "first_name": "Irene",
+        "last_name": "Tello Mayorga Jimínez Quinta",
+        "document": "PA-3111924021",
+        "phone": "+57 317 555 7168",
+        "email": "irene.tello.mayorga.jiminez.quinta.31@posada.demo",
+        "nationality": "Países Bajos",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 32,
+        "first_name": "Leonor",
+        "last_name": "Cintrón Vázquez Córdova Moya",
+        "document": "CC-1881241832",
+        "phone": "+57 309 555 3302",
+        "email": "leonor.cintron.vazquez.cordova.moya.32@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 33,
+        "first_name": "Ignacio",
+        "last_name": "Preciado de Ureña Tafoya de Linares",
+        "document": "CC-9116974533",
+        "phone": "+57 308 555 4467",
+        "email": "ignacio.preciado.de.urena.tafoya.de.linares.33@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 34,
+        "first_name": "Leonor",
+        "last_name": "García Arenas Lerma Aranda",
+        "document": "CC-3897340134",
+        "phone": "+57 310 555 6445",
+        "email": "leonor.garcia.arenas.lerma.aranda.34@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 35,
+        "first_name": "Gabriela",
+        "last_name": "Kanzaki Ortega Guajardo Laboy",
+        "document": "PA-3513124945",
+        "phone": "+57 311 555 1195",
+        "email": "gabriela.kanzaki.ortega.guajardo.laboy.35@posada.demo",
+        "nationality": "Argentina",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 36,
+        "first_name": "José",
+        "last_name": "Orta Juárez Zavala de Escobedo",
+        "document": "PA-3669668769",
+        "phone": "+57 316 555 3556",
+        "email": "jose.orta.juarez.zavala.de.escobedo.36@posada.demo",
+        "nationality": "Argentina",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 37,
+        "first_name": "Marisol",
+        "last_name": "Armas Castro Caballero Matos",
+        "document": "PA-3780730098",
+        "phone": "+57 304 555 3883",
+        "email": "marisol.armas.castro.caballero.matos.37@posada.demo",
+        "nationality": "Argentina",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 38,
+        "first_name": "Paola",
+        "last_name": "Vásquez Mateo Granados Polanco",
+        "document": "CC-8158404838",
+        "phone": "+57 307 555 7207",
+        "email": "paola.vasquez.mateo.granados.polanco.38@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 39,
+        "first_name": "Vanessa",
+        "last_name": "Ocasio de Menchaca Águilar de Delao",
+        "document": "CC-7932241539",
+        "phone": "+57 300 555 3966",
+        "email": "vanessa.ocasio.de.menchaca.aguilar.de.delao.39@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 40,
+        "first_name": "Jorge Luis",
+        "last_name": "Alaniz de Colunga Campos Carvajal",
+        "document": "CC-8452773640",
+        "phone": "+57 316 555 3746",
+        "email": "jorge.luis.alaniz.de.colunga.campos.carvajal.40@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 41,
+        "first_name": "Francisco Javier",
+        "last_name": "Alonzo Robles Lozano Quintero",
+        "document": "CC-6588490841",
+        "phone": "+57 315 555 4866",
+        "email": "francisco.javier.alonzo.robles.lozano.quintero.41@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 42,
+        "first_name": "Susana",
+        "last_name": "Casillas Feliciano Nájera Orta",
+        "document": "CC-7625061542",
+        "phone": "+57 301 555 2805",
+        "email": "susana.casillas.feliciano.najera.orta.42@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 43,
+        "first_name": "Sonia",
+        "last_name": "Yami Acosta Murillo Vaca",
+        "document": "CC-1139646343",
+        "phone": "+57 303 555 7923",
+        "email": "sonia.yami.acosta.murillo.vaca.43@posada.demo",
+        "nationality": "Colombia",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 44,
+        "first_name": "Elvira",
+        "last_name": "Cervantes Sevilla Crespo de Ontiveros",
+        "document": "PA-4412530590",
+        "phone": "+57 305 555 9798",
+        "email": "elvira.cervantes.sevilla.crespo.de.ontiveros.44@posada.demo",
+        "nationality": "Argentina",
+        "hotel_id": 1,
+        "status": "ACTIVE"
+      }
+    ],
+    "users": [
+      {
+        "id": 1,
+        "username": "Admin Los Almendros",
+        "email": "admin@posada.demo",
+        "status": "ACTIVE",
+        "avatar": null,
+        "hotel_id": 1,
+        "roles": [
+          "admin"
+        ]
+      },
+      {
+        "id": 2,
+        "username": "Recepción Los Almendros",
+        "email": "recepcion@posada.demo",
+        "status": "ACTIVE",
+        "avatar": null,
+        "hotel_id": 1,
+        "roles": [
+          "recepcion"
+        ]
+      }
+    ],
+    "reservations": [
+      {
+        "id": 1,
+        "reservation_date": "2026-11-29T16:20:00.000Z",
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-06",
+        "checkin_date": "2026-12-02T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 3,
+        "room_id": 1,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 2,
+        "reservation_date": "2026-11-28T16:20:00.000Z",
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-05",
+        "checkin_date": "2026-12-01T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 4,
+        "room_id": 3,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 3,
+        "reservation_date": "2026-11-30T16:20:00.000Z",
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-07",
+        "checkin_date": "2026-12-03T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 5,
+        "room_id": 4,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 4,
+        "reservation_date": "2026-11-29T16:20:00.000Z",
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-05",
+        "checkin_date": "2026-12-02T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 6,
+        "room_id": 5,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 5,
+        "reservation_date": "2026-11-28T16:20:00.000Z",
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-06",
+        "checkin_date": "2026-12-01T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 1200000,
+        "notes": null,
+        "client_id": 7,
+        "room_id": 7,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 6,
+        "reservation_date": "2026-11-29T16:20:00.000Z",
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-08",
+        "checkin_date": "2026-12-02T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 1440000,
+        "notes": "Huésped extranjero, guía en inglés.",
+        "client_id": 8,
+        "room_id": 8,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 7,
+        "reservation_date": "2026-11-30T16:20:00.000Z",
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-07",
+        "checkin_date": "2026-12-03T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 9,
+        "room_id": 9,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 8,
+        "reservation_date": "2026-11-28T16:20:00.000Z",
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-05",
+        "checkin_date": "2026-12-01T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 10,
+        "room_id": 10,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 9,
+        "reservation_date": "2026-11-29T16:20:00.000Z",
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-06",
+        "checkin_date": "2026-12-02T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 13,
+        "room_id": 12,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 10,
+        "reservation_date": "2026-11-28T16:20:00.000Z",
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-07",
+        "checkin_date": "2026-12-01T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 4,
+        "room_amount": 1920000,
+        "notes": null,
+        "client_id": 14,
+        "room_id": 14,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 11,
+        "reservation_date": "2026-11-29T16:20:00.000Z",
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-06",
+        "checkin_date": "2026-12-02T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 1800000,
+        "notes": "Celebración aniversario.",
+        "client_id": 15,
+        "room_id": 16,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 12,
+        "reservation_date": "2026-11-30T16:20:00.000Z",
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-08",
+        "checkin_date": "2026-12-03T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 1200000,
+        "notes": null,
+        "client_id": 16,
+        "room_id": 17,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 13,
+        "reservation_date": "2026-11-28T16:20:00.000Z",
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-05",
+        "checkin_date": "2026-12-01T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 5,
+        "room_amount": 1280000,
+        "notes": null,
+        "client_id": 17,
+        "room_id": 21,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 14,
+        "reservation_date": "2026-11-30T16:20:00.000Z",
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-07",
+        "checkin_date": "2026-12-03T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 1800000,
+        "notes": null,
+        "client_id": 18,
+        "room_id": 23,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 15,
+        "reservation_date": "2026-11-29T16:20:00.000Z",
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-04",
+        "checkin_date": "2026-12-02T19:15:00.000Z",
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 480000,
+        "notes": "Pendiente liquidar consumos antes de entregar llaves.",
+        "client_id": 2,
+        "room_id": 20,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_IN"
+      },
+      {
+        "id": 16,
+        "reservation_date": "2026-11-28T16:20:00.000Z",
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-04",
+        "checkin_date": "2026-12-01T19:15:00.000Z",
+        "checkout_date": "2026-12-04T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 540000,
+        "notes": null,
+        "client_id": 11,
+        "room_id": 2,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 17,
+        "reservation_date": "2026-11-29T16:20:00.000Z",
+        "start_date": "2026-12-02",
+        "end_date": "2026-12-04",
+        "checkin_date": "2026-12-02T19:15:00.000Z",
+        "checkout_date": "2026-12-04T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 12,
+        "room_id": 6,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 18,
+        "reservation_date": "2026-11-28T16:20:00.000Z",
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-04",
+        "checkin_date": "2026-12-01T19:15:00.000Z",
+        "checkout_date": "2026-12-04T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 19,
+        "room_id": 11,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 19,
+        "reservation_date": "2026-12-01T16:20:00.000Z",
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-07",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 540000,
+        "notes": null,
+        "client_id": 20,
+        "room_id": 2,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 20,
+        "reservation_date": "2026-12-01T16:20:00.000Z",
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-07",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 4,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 21,
+        "room_id": 13,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 21,
+        "reservation_date": "2026-12-01T16:20:00.000Z",
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-08",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 1280000,
+        "notes": null,
+        "client_id": 22,
+        "room_id": 15,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 22,
+        "reservation_date": "2026-12-01T16:20:00.000Z",
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-06",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 900000,
+        "notes": null,
+        "client_id": 23,
+        "room_id": 24,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 23,
+        "reservation_date": "2026-12-01T16:20:00.000Z",
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-06",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 24,
+        "room_id": 18,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 24,
+        "reservation_date": "2026-12-01T16:20:00.000Z",
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-08",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 25,
+        "room_id": 19,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 25,
+        "reservation_date": "2026-12-02T15:10:00.000Z",
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-17",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 1792000,
+        "notes": "Solicita habitación en piso tranquilo; abono anticipado por transferencia.",
+        "client_id": 1,
+        "room_id": 13,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 26,
+        "reservation_date": "2026-11-25T16:20:00.000Z",
+        "start_date": "2026-11-28",
+        "end_date": "2026-12-01",
+        "checkin_date": "2026-11-28T19:15:00.000Z",
+        "checkout_date": "2026-12-01T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 540000,
+        "notes": null,
+        "client_id": 26,
+        "room_id": 1,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 27,
+        "reservation_date": "2026-11-26T16:20:00.000Z",
+        "start_date": "2026-11-29",
+        "end_date": "2026-12-01",
+        "checkin_date": "2026-11-29T19:15:00.000Z",
+        "checkout_date": "2026-12-01T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 360000,
+        "notes": null,
+        "client_id": 27,
+        "room_id": 3,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 28,
+        "reservation_date": "2026-11-26T16:20:00.000Z",
+        "start_date": "2026-11-29",
+        "end_date": "2026-12-02",
+        "checkin_date": "2026-11-29T19:15:00.000Z",
+        "checkout_date": "2026-12-02T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 540000,
+        "notes": null,
+        "client_id": 28,
+        "room_id": 4,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 29,
+        "reservation_date": "2026-11-25T16:20:00.000Z",
+        "start_date": "2026-11-28",
+        "end_date": "2026-12-02",
+        "checkin_date": "2026-11-28T19:15:00.000Z",
+        "checkout_date": "2026-12-02T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 29,
+        "room_id": 5,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 30,
+        "reservation_date": "2026-11-26T16:20:00.000Z",
+        "start_date": "2026-11-29",
+        "end_date": "2026-12-03",
+        "checkin_date": "2026-11-29T19:15:00.000Z",
+        "checkout_date": "2026-12-03T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 30,
+        "room_id": 9,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 31,
+        "reservation_date": "2026-11-25T16:20:00.000Z",
+        "start_date": "2026-11-28",
+        "end_date": "2026-12-02",
+        "checkin_date": "2026-11-28T19:15:00.000Z",
+        "checkout_date": "2026-12-02T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 1800000,
+        "notes": null,
+        "client_id": 31,
+        "room_id": 16,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 32,
+        "reservation_date": "2026-11-27T16:20:00.000Z",
+        "start_date": "2026-11-30",
+        "end_date": "2026-12-03",
+        "checkin_date": "2026-11-30T19:15:00.000Z",
+        "checkout_date": "2026-12-03T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 1350000,
+        "notes": null,
+        "client_id": 32,
+        "room_id": 23,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 33,
+        "reservation_date": "2026-11-26T16:20:00.000Z",
+        "start_date": "2026-11-29",
+        "end_date": "2026-12-03",
+        "checkin_date": "2026-11-29T19:15:00.000Z",
+        "checkout_date": "2026-12-03T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 1800000,
+        "notes": null,
+        "client_id": 33,
+        "room_id": 24,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 34,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-05",
+        "end_date": "2026-12-08",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 540000,
+        "notes": null,
+        "client_id": 34,
+        "room_id": 3,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 35,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-05",
+        "end_date": "2026-12-09",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 35,
+        "room_id": 5,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 36,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-05",
+        "end_date": "2026-12-10",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 4,
+        "room_amount": 1600000,
+        "notes": null,
+        "client_id": 36,
+        "room_id": 21,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 37,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-06",
+        "end_date": "2026-12-10",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 37,
+        "room_id": 1,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 38,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-06",
+        "end_date": "2026-12-11",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 2250000,
+        "notes": null,
+        "client_id": 38,
+        "room_id": 24,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 39,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-07",
+        "end_date": "2026-12-11",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 1280000,
+        "notes": null,
+        "client_id": 39,
+        "room_id": 13,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 40,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-12",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 4,
+        "room_amount": 1280000,
+        "notes": null,
+        "client_id": 40,
+        "room_id": 15,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 41,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-13",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 1200000,
+        "notes": null,
+        "client_id": 41,
+        "room_id": 9,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 42,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-09",
+        "end_date": "2026-12-14",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 5,
+        "room_amount": 1600000,
+        "notes": null,
+        "client_id": 42,
+        "room_id": 14,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 43,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-09",
+        "end_date": "2026-12-13",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 1800000,
+        "notes": null,
+        "client_id": 43,
+        "room_id": 16,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 44,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-14",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 44,
+        "room_id": 17,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 45,
+        "reservation_date": "2026-12-03T18:00:00.000Z",
+        "start_date": "2026-12-11",
+        "end_date": "2026-12-16",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 954000,
+        "notes": null,
+        "client_id": 13,
+        "room_id": 4,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 46,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-18",
+        "end_date": "2026-12-24",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 3510000,
+        "notes": null,
+        "client_id": 33,
+        "room_id": 23,
+        "rate_id": 8,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 47,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2027-01-09",
+        "end_date": "2027-01-12",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 1755000,
+        "notes": null,
+        "client_id": 27,
+        "room_id": 24,
+        "rate_id": 8,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 48,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-19",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 1248000,
+        "notes": null,
+        "client_id": 27,
+        "room_id": 11,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 49,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-04",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 1248000,
+        "notes": null,
+        "client_id": 15,
+        "room_id": 15,
+        "rate_id": 7,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 50,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-19",
+        "end_date": "2026-12-22",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 936000,
+        "notes": null,
+        "client_id": 33,
+        "room_id": 12,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 51,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2027-01-04",
+        "end_date": "2027-01-06",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 624000,
+        "notes": null,
+        "client_id": 37,
+        "room_id": 5,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 52,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-31",
+        "end_date": "2027-01-02",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 468000,
+        "notes": null,
+        "client_id": 17,
+        "room_id": 2,
+        "rate_id": 5,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 53,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-18",
+        "end_date": "2026-12-23",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 1560000,
+        "notes": null,
+        "client_id": 2,
+        "room_id": 8,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 54,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-23",
+        "end_date": "2026-12-28",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 2925000,
+        "notes": null,
+        "client_id": 27,
+        "room_id": 16,
+        "rate_id": 8,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 55,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-21",
+        "end_date": "2026-12-27",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 1872000,
+        "notes": null,
+        "client_id": 43,
+        "room_id": 10,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 56,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-25",
+        "end_date": "2026-12-27",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 468000,
+        "notes": null,
+        "client_id": 13,
+        "room_id": 3,
+        "rate_id": 5,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 57,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2027-01-05",
+        "end_date": "2027-01-07",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 624000,
+        "notes": null,
+        "client_id": 19,
+        "room_id": 20,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 58,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-18",
+        "end_date": "2026-12-21",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 936000,
+        "notes": null,
+        "client_id": 23,
+        "room_id": 19,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 59,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2027-01-02",
+        "end_date": "2027-01-04",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 468000,
+        "notes": null,
+        "client_id": 4,
+        "room_id": 2,
+        "rate_id": 5,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 60,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-22",
+        "end_date": "2026-12-26",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 4,
+        "room_amount": 1664000,
+        "notes": null,
+        "client_id": 40,
+        "room_id": 13,
+        "rate_id": 7,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 61,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-28",
+        "end_date": "2026-12-30",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 624000,
+        "notes": null,
+        "client_id": 19,
+        "room_id": 19,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 62,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2027-01-09",
+        "end_date": "2027-01-14",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 2080000,
+        "notes": null,
+        "client_id": 10,
+        "room_id": 13,
+        "rate_id": 7,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 63,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-19",
+        "end_date": "2026-12-23",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 1248000,
+        "notes": null,
+        "client_id": 2,
+        "room_id": 7,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 64,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-28",
+        "end_date": "2026-12-30",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 624000,
+        "notes": null,
+        "client_id": 31,
+        "room_id": 10,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 65,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-29",
+        "end_date": "2026-12-31",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 832000,
+        "notes": null,
+        "client_id": 1,
+        "room_id": 14,
+        "rate_id": 7,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 66,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2027-01-05",
+        "end_date": "2027-01-08",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 1248000,
+        "notes": null,
+        "client_id": 20,
+        "room_id": 15,
+        "rate_id": 7,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 67,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2027-01-04",
+        "end_date": "2027-01-07",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 936000,
+        "notes": null,
+        "client_id": 37,
+        "room_id": 10,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 68,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-31",
+        "end_date": "2027-01-03",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 936000,
+        "notes": null,
+        "client_id": 36,
+        "room_id": 10,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 69,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-22",
+        "end_date": "2026-12-24",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 624000,
+        "notes": null,
+        "client_id": 8,
+        "room_id": 6,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 70,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-19",
+        "end_date": "2026-12-24",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 1560000,
+        "notes": null,
+        "client_id": 20,
+        "room_id": 20,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 71,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-18",
+        "end_date": "2026-12-24",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 4,
+        "room_amount": 2496000,
+        "notes": null,
+        "client_id": 16,
+        "room_id": 14,
+        "rate_id": 7,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 72,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2027-01-09",
+        "end_date": "2027-01-13",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 936000,
+        "notes": null,
+        "client_id": 36,
+        "room_id": 4,
+        "rate_id": 5,
+        "hotel_id": 1,
+        "status": "PENDING"
+      },
+      {
+        "id": 73,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2026-12-26",
+        "end_date": "2026-12-28",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 624000,
+        "notes": null,
+        "client_id": 14,
+        "room_id": 11,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 74,
+        "reservation_date": "2026-12-04T14:20:00.000Z",
+        "start_date": "2027-01-07",
+        "end_date": "2027-01-09",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 1,
+        "room_amount": 624000,
+        "notes": null,
+        "client_id": 28,
+        "room_id": 12,
+        "rate_id": 6,
+        "hotel_id": 1,
+        "status": "CONFIRMED"
+      },
+      {
+        "id": 75,
+        "reservation_date": "2026-11-02T16:20:00.000Z",
+        "start_date": "2026-11-05",
+        "end_date": "2026-11-08",
+        "checkin_date": "2026-11-05T19:15:00.000Z",
+        "checkout_date": "2026-11-08T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 20,
+        "room_id": 9,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 76,
+        "reservation_date": "2026-11-08T16:20:00.000Z",
+        "start_date": "2026-11-11",
+        "end_date": "2026-11-13",
+        "checkin_date": "2026-11-11T19:15:00.000Z",
+        "checkout_date": "2026-11-13T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 360000,
+        "notes": null,
+        "client_id": 4,
+        "room_id": 3,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 77,
+        "reservation_date": "2026-11-05T16:20:00.000Z",
+        "start_date": "2026-11-08",
+        "end_date": "2026-11-10",
+        "checkin_date": "2026-11-08T19:15:00.000Z",
+        "checkout_date": "2026-11-10T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 35,
+        "room_id": 19,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 78,
+        "reservation_date": "2026-11-16T16:20:00.000Z",
+        "start_date": "2026-11-19",
+        "end_date": "2026-11-21",
+        "checkin_date": "2026-11-19T19:15:00.000Z",
+        "checkout_date": "2026-11-21T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 10,
+        "room_id": 6,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 79,
+        "reservation_date": "2026-11-05T16:20:00.000Z",
+        "start_date": "2026-11-08",
+        "end_date": "2026-11-10",
+        "checkin_date": "2026-11-08T19:15:00.000Z",
+        "checkout_date": "2026-11-10T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 22,
+        "room_id": 17,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 80,
+        "reservation_date": "2026-11-02T16:20:00.000Z",
+        "start_date": "2026-11-05",
+        "end_date": "2026-11-07",
+        "checkin_date": "2026-11-05T19:15:00.000Z",
+        "checkout_date": "2026-11-07T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 20,
+        "room_id": 17,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 81,
+        "reservation_date": "2026-11-04T16:20:00.000Z",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-09",
+        "checkin_date": "2026-11-07T19:15:00.000Z",
+        "checkout_date": "2026-11-09T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 360000,
+        "notes": null,
+        "client_id": 4,
+        "room_id": 3,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 82,
+        "reservation_date": "2026-11-15T16:20:00.000Z",
+        "start_date": "2026-11-18",
+        "end_date": "2026-11-20",
+        "checkin_date": "2026-11-18T19:15:00.000Z",
+        "checkout_date": "2026-11-20T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 360000,
+        "notes": null,
+        "client_id": 29,
+        "room_id": 1,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 83,
+        "reservation_date": "2026-11-08T16:20:00.000Z",
+        "start_date": "2026-11-11",
+        "end_date": "2026-11-14",
+        "checkin_date": "2026-11-11T19:15:00.000Z",
+        "checkout_date": "2026-11-14T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 3,
+        "room_id": 14,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 84,
+        "reservation_date": "2026-10-30T16:20:00.000Z",
+        "start_date": "2026-11-02",
+        "end_date": "2026-11-05",
+        "checkin_date": "2026-11-02T19:15:00.000Z",
+        "checkout_date": "2026-11-05T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 42,
+        "room_id": 6,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 85,
+        "reservation_date": "2026-11-09T16:20:00.000Z",
+        "start_date": "2026-11-12",
+        "end_date": "2026-11-14",
+        "checkin_date": "2026-11-12T19:15:00.000Z",
+        "checkout_date": "2026-11-14T16:05:00.000Z",
+        "number_of_guests": 5,
+        "room_amount": 640000,
+        "notes": null,
+        "client_id": 7,
+        "room_id": 21,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 86,
+        "reservation_date": "2026-11-08T16:20:00.000Z",
+        "start_date": "2026-11-11",
+        "end_date": "2026-11-15",
+        "checkin_date": "2026-11-11T19:15:00.000Z",
+        "checkout_date": "2026-11-15T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 19,
+        "room_id": 9,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 87,
+        "reservation_date": "2026-11-03T16:20:00.000Z",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-08",
+        "checkin_date": "2026-11-06T19:15:00.000Z",
+        "checkout_date": "2026-11-08T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 6,
+        "room_id": 20,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 88,
+        "reservation_date": "2026-11-18T16:20:00.000Z",
+        "start_date": "2026-11-21",
+        "end_date": "2026-11-23",
+        "checkin_date": "2026-11-21T19:15:00.000Z",
+        "checkout_date": "2026-11-23T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 900000,
+        "notes": null,
+        "client_id": 24,
+        "room_id": 24,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 89,
+        "reservation_date": "2026-11-13T16:20:00.000Z",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-19",
+        "checkin_date": "2026-11-16T19:15:00.000Z",
+        "checkout_date": "2026-11-19T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 38,
+        "room_id": 6,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 90,
+        "reservation_date": "2026-10-30T16:20:00.000Z",
+        "start_date": "2026-11-02",
+        "end_date": "2026-11-06",
+        "checkin_date": "2026-11-02T19:15:00.000Z",
+        "checkout_date": "2026-11-06T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 1280000,
+        "notes": null,
+        "client_id": 30,
+        "room_id": 13,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 91,
+        "reservation_date": "2026-11-02T16:20:00.000Z",
+        "start_date": "2026-11-05",
+        "end_date": "2026-11-08",
+        "checkin_date": "2026-11-05T19:15:00.000Z",
+        "checkout_date": "2026-11-08T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 5,
+        "room_id": 19,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 92,
+        "reservation_date": "2026-11-20T16:20:00.000Z",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-25",
+        "checkin_date": "2026-11-23T19:15:00.000Z",
+        "checkout_date": "2026-11-25T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 39,
+        "room_id": 20,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 93,
+        "reservation_date": "2026-11-19T16:20:00.000Z",
+        "start_date": "2026-11-22",
+        "end_date": "2026-11-24",
+        "checkin_date": "2026-11-22T19:15:00.000Z",
+        "checkout_date": "2026-11-24T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 29,
+        "room_id": 8,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 94,
+        "reservation_date": "2026-10-29T16:20:00.000Z",
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-05",
+        "checkin_date": "2026-11-01T19:15:00.000Z",
+        "checkout_date": "2026-11-05T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 39,
+        "room_id": 8,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 95,
+        "reservation_date": "2026-11-08T16:20:00.000Z",
+        "start_date": "2026-11-11",
+        "end_date": "2026-11-15",
+        "checkin_date": "2026-11-11T19:15:00.000Z",
+        "checkout_date": "2026-11-15T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 30,
+        "room_id": 8,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 96,
+        "reservation_date": "2026-10-31T16:20:00.000Z",
+        "start_date": "2026-11-03",
+        "end_date": "2026-11-06",
+        "checkin_date": "2026-11-03T19:15:00.000Z",
+        "checkout_date": "2026-11-06T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 39,
+        "room_id": 5,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 97,
+        "reservation_date": "2026-11-18T16:20:00.000Z",
+        "start_date": "2026-11-21",
+        "end_date": "2026-11-23",
+        "checkin_date": "2026-11-21T19:15:00.000Z",
+        "checkout_date": "2026-11-23T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 14,
+        "room_id": 5,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 98,
+        "reservation_date": "2026-11-16T16:20:00.000Z",
+        "start_date": "2026-11-19",
+        "end_date": "2026-11-21",
+        "checkin_date": "2026-11-19T19:15:00.000Z",
+        "checkout_date": "2026-11-21T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 900000,
+        "notes": null,
+        "client_id": 20,
+        "room_id": 16,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 99,
+        "reservation_date": "2026-11-17T16:20:00.000Z",
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-23",
+        "checkin_date": "2026-11-20T19:15:00.000Z",
+        "checkout_date": "2026-11-23T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 40,
+        "room_id": 7,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 100,
+        "reservation_date": "2026-11-15T16:20:00.000Z",
+        "start_date": "2026-11-18",
+        "end_date": "2026-11-22",
+        "checkin_date": "2026-11-18T19:15:00.000Z",
+        "checkout_date": "2026-11-22T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 36,
+        "room_id": 10,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 101,
+        "reservation_date": "2026-11-12T16:20:00.000Z",
+        "start_date": "2026-11-15",
+        "end_date": "2026-11-18",
+        "checkin_date": "2026-11-15T19:15:00.000Z",
+        "checkout_date": "2026-11-18T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 27,
+        "room_id": 9,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 102,
+        "reservation_date": "2026-11-15T16:20:00.000Z",
+        "start_date": "2026-11-18",
+        "end_date": "2026-11-20",
+        "checkin_date": "2026-11-18T19:15:00.000Z",
+        "checkout_date": "2026-11-20T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 360000,
+        "notes": null,
+        "client_id": 43,
+        "room_id": 3,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 103,
+        "reservation_date": "2026-11-04T16:20:00.000Z",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-10",
+        "checkin_date": "2026-11-07T19:15:00.000Z",
+        "checkout_date": "2026-11-10T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 540000,
+        "notes": null,
+        "client_id": 20,
+        "room_id": 2,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 104,
+        "reservation_date": "2026-11-12T16:20:00.000Z",
+        "start_date": "2026-11-15",
+        "end_date": "2026-11-19",
+        "checkin_date": "2026-11-15T19:15:00.000Z",
+        "checkout_date": "2026-11-19T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 40,
+        "room_id": 7,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 105,
+        "reservation_date": "2026-11-22T16:20:00.000Z",
+        "start_date": "2026-11-25",
+        "end_date": "2026-11-28",
+        "checkin_date": "2026-11-25T19:15:00.000Z",
+        "checkout_date": "2026-11-28T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 43,
+        "room_id": 20,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 106,
+        "reservation_date": "2026-11-12T16:20:00.000Z",
+        "start_date": "2026-11-15",
+        "end_date": "2026-11-18",
+        "checkin_date": "2026-11-15T19:15:00.000Z",
+        "checkout_date": "2026-11-18T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 33,
+        "room_id": 17,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 107,
+        "reservation_date": "2026-11-17T16:20:00.000Z",
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-22",
+        "checkin_date": "2026-11-20T19:15:00.000Z",
+        "checkout_date": "2026-11-22T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 360000,
+        "notes": null,
+        "client_id": 12,
+        "room_id": 4,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 108,
+        "reservation_date": "2026-11-07T16:20:00.000Z",
+        "start_date": "2026-11-10",
+        "end_date": "2026-11-14",
+        "checkin_date": "2026-11-10T19:15:00.000Z",
+        "checkout_date": "2026-11-14T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 8,
+        "room_id": 18,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 109,
+        "reservation_date": "2026-11-21T16:20:00.000Z",
+        "start_date": "2026-11-24",
+        "end_date": "2026-11-26",
+        "checkin_date": "2026-11-24T19:15:00.000Z",
+        "checkout_date": "2026-11-26T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 640000,
+        "notes": null,
+        "client_id": 16,
+        "room_id": 13,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 110,
+        "reservation_date": "2026-11-02T16:20:00.000Z",
+        "start_date": "2026-11-05",
+        "end_date": "2026-11-07",
+        "checkin_date": "2026-11-05T19:15:00.000Z",
+        "checkout_date": "2026-11-07T16:05:00.000Z",
+        "number_of_guests": 4,
+        "room_amount": 640000,
+        "notes": null,
+        "client_id": 18,
+        "room_id": 21,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 111,
+        "reservation_date": "2026-11-01T16:20:00.000Z",
+        "start_date": "2026-11-04",
+        "end_date": "2026-11-06",
+        "checkin_date": "2026-11-04T19:15:00.000Z",
+        "checkout_date": "2026-11-06T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 900000,
+        "notes": null,
+        "client_id": 34,
+        "room_id": 23,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 112,
+        "reservation_date": "2026-11-21T16:20:00.000Z",
+        "start_date": "2026-11-24",
+        "end_date": "2026-11-27",
+        "checkin_date": "2026-11-24T19:15:00.000Z",
+        "checkout_date": "2026-11-27T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 540000,
+        "notes": null,
+        "client_id": 13,
+        "room_id": 1,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 113,
+        "reservation_date": "2026-11-11T16:20:00.000Z",
+        "start_date": "2026-11-14",
+        "end_date": "2026-11-18",
+        "checkin_date": "2026-11-14T19:15:00.000Z",
+        "checkout_date": "2026-11-18T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 1800000,
+        "notes": null,
+        "client_id": 10,
+        "room_id": 24,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 114,
+        "reservation_date": "2026-11-20T16:20:00.000Z",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-26",
+        "checkin_date": "2026-11-23T19:15:00.000Z",
+        "checkout_date": "2026-11-26T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 1350000,
+        "notes": null,
+        "client_id": 17,
+        "room_id": 24,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 115,
+        "reservation_date": "2026-11-17T16:20:00.000Z",
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-23",
+        "checkin_date": "2026-11-20T19:15:00.000Z",
+        "checkout_date": "2026-11-23T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 4,
+        "room_id": 11,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 116,
+        "reservation_date": "2026-11-03T16:20:00.000Z",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-08",
+        "checkin_date": "2026-11-06T19:15:00.000Z",
+        "checkout_date": "2026-11-08T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 30,
+        "room_id": 8,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 117,
+        "reservation_date": "2026-11-10T16:20:00.000Z",
+        "start_date": "2026-11-13",
+        "end_date": "2026-11-15",
+        "checkin_date": "2026-11-13T19:15:00.000Z",
+        "checkout_date": "2026-11-15T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 37,
+        "room_id": 12,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 118,
+        "reservation_date": "2026-11-22T16:20:00.000Z",
+        "start_date": "2026-11-25",
+        "end_date": "2026-11-27",
+        "checkin_date": "2026-11-25T19:15:00.000Z",
+        "checkout_date": "2026-11-27T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 5,
+        "room_id": 9,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 119,
+        "reservation_date": "2026-11-01T16:20:00.000Z",
+        "start_date": "2026-11-04",
+        "end_date": "2026-11-07",
+        "checkin_date": "2026-11-04T19:15:00.000Z",
+        "checkout_date": "2026-11-07T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 10,
+        "room_id": 10,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 120,
+        "reservation_date": "2026-11-11T16:20:00.000Z",
+        "start_date": "2026-11-14",
+        "end_date": "2026-11-17",
+        "checkin_date": "2026-11-14T19:15:00.000Z",
+        "checkout_date": "2026-11-17T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 39,
+        "room_id": 5,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 121,
+        "reservation_date": "2026-11-07T16:20:00.000Z",
+        "start_date": "2026-11-10",
+        "end_date": "2026-11-12",
+        "checkin_date": "2026-11-10T19:15:00.000Z",
+        "checkout_date": "2026-11-12T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 900000,
+        "notes": null,
+        "client_id": 6,
+        "room_id": 16,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 122,
+        "reservation_date": "2026-11-17T16:20:00.000Z",
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-24",
+        "checkin_date": "2026-11-20T19:15:00.000Z",
+        "checkout_date": "2026-11-24T16:05:00.000Z",
+        "number_of_guests": 5,
+        "room_amount": 1280000,
+        "notes": null,
+        "client_id": 8,
+        "room_id": 13,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 123,
+        "reservation_date": "2026-11-21T16:20:00.000Z",
+        "start_date": "2026-11-24",
+        "end_date": "2026-11-27",
+        "checkin_date": "2026-11-24T19:15:00.000Z",
+        "checkout_date": "2026-11-27T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 7,
+        "room_id": 19,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 124,
+        "reservation_date": "2026-11-03T16:20:00.000Z",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-09",
+        "checkin_date": "2026-11-06T19:15:00.000Z",
+        "checkout_date": "2026-11-09T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 20,
+        "room_id": 15,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 125,
+        "reservation_date": "2026-11-20T16:20:00.000Z",
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-27",
+        "checkin_date": "2026-11-23T19:15:00.000Z",
+        "checkout_date": "2026-11-27T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 22,
+        "room_id": 2,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 126,
+        "reservation_date": "2026-11-18T16:20:00.000Z",
+        "start_date": "2026-11-21",
+        "end_date": "2026-11-25",
+        "checkin_date": "2026-11-21T19:15:00.000Z",
+        "checkout_date": "2026-11-25T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 44,
+        "room_id": 12,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 127,
+        "reservation_date": "2026-10-31T16:20:00.000Z",
+        "start_date": "2026-11-03",
+        "end_date": "2026-11-05",
+        "checkin_date": "2026-11-03T19:15:00.000Z",
+        "checkout_date": "2026-11-05T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 640000,
+        "notes": null,
+        "client_id": 6,
+        "room_id": 14,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 128,
+        "reservation_date": "2026-11-14T16:20:00.000Z",
+        "start_date": "2026-11-17",
+        "end_date": "2026-11-19",
+        "checkin_date": "2026-11-17T19:15:00.000Z",
+        "checkout_date": "2026-11-19T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 640000,
+        "notes": null,
+        "client_id": 33,
+        "room_id": 14,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 129,
+        "reservation_date": "2026-11-12T16:20:00.000Z",
+        "start_date": "2026-11-15",
+        "end_date": "2026-11-17",
+        "checkin_date": "2026-11-15T19:15:00.000Z",
+        "checkout_date": "2026-11-17T16:05:00.000Z",
+        "number_of_guests": 5,
+        "room_amount": 640000,
+        "notes": null,
+        "client_id": 31,
+        "room_id": 14,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 130,
+        "reservation_date": "2026-11-10T16:20:00.000Z",
+        "start_date": "2026-11-13",
+        "end_date": "2026-11-15",
+        "checkin_date": "2026-11-13T19:15:00.000Z",
+        "checkout_date": "2026-11-15T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 12,
+        "room_id": 19,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 131,
+        "reservation_date": "2026-11-17T16:20:00.000Z",
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-24",
+        "checkin_date": "2026-11-20T19:15:00.000Z",
+        "checkout_date": "2026-11-24T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 44,
+        "room_id": 19,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 132,
+        "reservation_date": "2026-11-19T16:20:00.000Z",
+        "start_date": "2026-11-22",
+        "end_date": "2026-11-26",
+        "checkin_date": "2026-11-22T19:15:00.000Z",
+        "checkout_date": "2026-11-26T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 37,
+        "room_id": 17,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 133,
+        "reservation_date": "2026-11-05T16:20:00.000Z",
+        "start_date": "2026-11-08",
+        "end_date": "2026-11-11",
+        "checkin_date": "2026-11-08T19:15:00.000Z",
+        "checkout_date": "2026-11-11T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 540000,
+        "notes": null,
+        "client_id": 38,
+        "room_id": 4,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 134,
+        "reservation_date": "2026-11-14T16:20:00.000Z",
+        "start_date": "2026-11-17",
+        "end_date": "2026-11-21",
+        "checkin_date": "2026-11-17T19:15:00.000Z",
+        "checkout_date": "2026-11-21T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 24,
+        "room_id": 20,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 135,
+        "reservation_date": "2026-11-17T16:20:00.000Z",
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-22",
+        "checkin_date": "2026-11-20T19:15:00.000Z",
+        "checkout_date": "2026-11-22T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 40,
+        "room_id": 9,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 136,
+        "reservation_date": "2026-11-14T16:20:00.000Z",
+        "start_date": "2026-11-17",
+        "end_date": "2026-11-19",
+        "checkin_date": "2026-11-17T19:15:00.000Z",
+        "checkout_date": "2026-11-19T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 360000,
+        "notes": null,
+        "client_id": 33,
+        "room_id": 4,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 137,
+        "reservation_date": "2026-11-08T16:20:00.000Z",
+        "start_date": "2026-11-11",
+        "end_date": "2026-11-14",
+        "checkin_date": "2026-11-11T19:15:00.000Z",
+        "checkout_date": "2026-11-14T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 24,
+        "room_id": 5,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 138,
+        "reservation_date": "2026-11-13T16:20:00.000Z",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-20",
+        "checkin_date": "2026-11-16T19:15:00.000Z",
+        "checkout_date": "2026-11-20T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 15,
+        "room_id": 18,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 139,
+        "reservation_date": "2026-11-03T16:20:00.000Z",
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-10",
+        "checkin_date": "2026-11-06T19:15:00.000Z",
+        "checkout_date": "2026-11-10T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 1800000,
+        "notes": null,
+        "client_id": 9,
+        "room_id": 16,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 140,
+        "reservation_date": "2026-11-04T16:20:00.000Z",
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-11",
+        "checkin_date": "2026-11-07T19:15:00.000Z",
+        "checkout_date": "2026-11-11T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 3,
+        "room_id": 5,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 141,
+        "reservation_date": "2026-11-13T16:20:00.000Z",
+        "start_date": "2026-11-16",
+        "end_date": "2026-11-19",
+        "checkin_date": "2026-11-16T19:15:00.000Z",
+        "checkout_date": "2026-11-19T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 720000,
+        "notes": null,
+        "client_id": 36,
+        "room_id": 12,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 142,
+        "reservation_date": "2026-11-12T16:20:00.000Z",
+        "start_date": "2026-11-15",
+        "end_date": "2026-11-17",
+        "checkin_date": "2026-11-15T19:15:00.000Z",
+        "checkout_date": "2026-11-17T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 360000,
+        "notes": null,
+        "client_id": 10,
+        "room_id": 2,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 143,
+        "reservation_date": "2026-10-30T16:20:00.000Z",
+        "start_date": "2026-11-02",
+        "end_date": "2026-11-06",
+        "checkin_date": "2026-11-02T19:15:00.000Z",
+        "checkout_date": "2026-11-06T16:05:00.000Z",
+        "number_of_guests": 2,
+        "room_amount": 960000,
+        "notes": null,
+        "client_id": 34,
+        "room_id": 12,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 144,
+        "reservation_date": "2026-11-09T16:20:00.000Z",
+        "start_date": "2026-11-12",
+        "end_date": "2026-11-15",
+        "checkin_date": "2026-11-12T19:15:00.000Z",
+        "checkout_date": "2026-11-15T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 540000,
+        "notes": null,
+        "client_id": 8,
+        "room_id": 4,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 145,
+        "reservation_date": "2026-10-29T16:20:00.000Z",
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-03",
+        "checkin_date": "2026-11-01T19:15:00.000Z",
+        "checkout_date": "2026-11-03T16:05:00.000Z",
+        "number_of_guests": 3,
+        "room_amount": 480000,
+        "notes": null,
+        "client_id": 22,
+        "room_id": 11,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 146,
+        "reservation_date": "2026-11-25T16:20:00.000Z",
+        "start_date": "2026-11-28",
+        "end_date": "2026-11-30",
+        "checkin_date": "2026-11-28T19:15:00.000Z",
+        "checkout_date": "2026-11-30T16:05:00.000Z",
+        "number_of_guests": 1,
+        "room_amount": 360000,
+        "notes": null,
+        "client_id": 7,
+        "room_id": 2,
+        "rate_id": 1,
+        "hotel_id": 1,
+        "status": "CHECKED_OUT"
+      },
+      {
+        "id": 147,
+        "reservation_date": "2026-11-09T16:20:00.000Z",
+        "start_date": "2026-11-12",
+        "end_date": "2026-11-15",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 3,
+        "room_amount": 960000,
+        "notes": "Cancelada por reprogramación de vuelo; abono devuelto.",
+        "client_id": 14,
+        "room_id": 13,
+        "rate_id": 3,
+        "hotel_id": 1,
+        "status": "CANCELLED"
+      },
+      {
+        "id": 148,
+        "reservation_date": "2026-11-19T16:20:00.000Z",
+        "start_date": "2026-11-22",
+        "end_date": "2026-11-24",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 900000,
+        "notes": "Cliente canceló antes del vencimiento sin cargos.",
+        "client_id": 15,
+        "room_id": 23,
+        "rate_id": 4,
+        "hotel_id": 1,
+        "status": "CANCELLED"
+      },
+      {
+        "id": 149,
+        "reservation_date": "2026-12-07T16:20:00.000Z",
+        "start_date": "2026-12-10",
+        "end_date": "2026-12-13",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 720000,
+        "notes": "Cancelación solicitada el 2 de diciembre; pago anulado.",
+        "client_id": 16,
+        "room_id": 12,
+        "rate_id": 2,
+        "hotel_id": 1,
+        "status": "CANCELLED"
+      },
+      {
+        "id": 150,
+        "reservation_date": "2026-12-19T16:20:00.000Z",
+        "start_date": "2026-12-22",
+        "end_date": "2026-12-26",
+        "checkin_date": null,
+        "checkout_date": null,
+        "number_of_guests": 2,
+        "room_amount": 2340000,
+        "notes": "Reserva cancelada por cambio de itinerario.",
+        "client_id": 17,
+        "room_id": 24,
+        "rate_id": 8,
+        "hotel_id": 1,
+        "status": "CANCELLED"
+      }
+    ],
+    "reservation_services": [
+      {
+        "id": 1,
+        "quantity": 2,
+        "unit_price": 25000,
+        "reservation_id": 1,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 2,
+        "quantity": 1,
+        "unit_price": 45000,
+        "reservation_id": 2,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 3,
+        "quantity": 4,
+        "unit_price": 25000,
+        "reservation_id": 4,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 4,
+        "quantity": 1,
+        "unit_price": 180000,
+        "reservation_id": 5,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 5,
+        "quantity": 1,
+        "unit_price": 45000,
+        "reservation_id": 6,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 6,
+        "quantity": 2,
+        "unit_price": 180000,
+        "reservation_id": 6,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 7,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 7,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 8,
+        "quantity": 2,
+        "unit_price": 18000,
+        "reservation_id": 8,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 9,
+        "quantity": 3,
+        "unit_price": 25000,
+        "reservation_id": 9,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 10,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 10,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 11,
+        "quantity": 2,
+        "unit_price": 180000,
+        "reservation_id": 10,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 12,
+        "quantity": 2,
+        "unit_price": 18000,
+        "reservation_id": 11,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 13,
+        "quantity": 1,
+        "unit_price": 45000,
+        "reservation_id": 13,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 14,
+        "quantity": 1,
+        "unit_price": 180000,
+        "reservation_id": 14,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 15,
+        "quantity": 2,
+        "unit_price": 25000,
+        "reservation_id": 15,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 16,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 15,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 17,
+        "quantity": 1,
+        "unit_price": 18000,
+        "reservation_id": 15,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 18,
+        "quantity": 2,
+        "unit_price": 25000,
+        "reservation_id": 16,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 19,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 17,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 20,
+        "quantity": 1,
+        "unit_price": 18000,
+        "reservation_id": 18,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 21,
+        "quantity": 6,
+        "unit_price": 25000,
+        "reservation_id": 25,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 22,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 25,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 23,
+        "quantity": 2,
+        "unit_price": 25000,
+        "reservation_id": 26,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 24,
+        "quantity": 1,
+        "unit_price": 45000,
+        "reservation_id": 28,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 25,
+        "quantity": 1,
+        "unit_price": 180000,
+        "reservation_id": 29,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 26,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 30,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 27,
+        "quantity": 1,
+        "unit_price": 45000,
+        "reservation_id": 31,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 28,
+        "quantity": 2,
+        "unit_price": 18000,
+        "reservation_id": 31,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 29,
+        "quantity": 1,
+        "unit_price": 180000,
+        "reservation_id": 32,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 30,
+        "quantity": 1,
+        "unit_price": 18000,
+        "reservation_id": 33,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 31,
+        "quantity": 2,
+        "unit_price": 25000,
+        "reservation_id": 34,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 32,
+        "quantity": 1,
+        "unit_price": 45000,
+        "reservation_id": 36,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 33,
+        "quantity": 1,
+        "unit_price": 180000,
+        "reservation_id": 38,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 34,
+        "quantity": 4,
+        "unit_price": 25000,
+        "reservation_id": 41,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 35,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 42,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 36,
+        "quantity": 3,
+        "unit_price": 18000,
+        "reservation_id": 48,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 37,
+        "quantity": 1,
+        "unit_price": 180000,
+        "reservation_id": 50,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 38,
+        "quantity": 1,
+        "unit_price": 180000,
+        "reservation_id": 51,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 39,
+        "quantity": 2,
+        "unit_price": 45000,
+        "reservation_id": 52,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 40,
+        "quantity": 3,
+        "unit_price": 180000,
+        "reservation_id": 56,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 41,
+        "quantity": 3,
+        "unit_price": 38000,
+        "reservation_id": 57,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 42,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 62,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 43,
+        "quantity": 3,
+        "unit_price": 38000,
+        "reservation_id": 64,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 44,
+        "quantity": 2,
+        "unit_price": 18000,
+        "reservation_id": 65,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 45,
+        "quantity": 1,
+        "unit_price": 18000,
+        "reservation_id": 66,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 46,
+        "quantity": 3,
+        "unit_price": 18000,
+        "reservation_id": 69,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 47,
+        "quantity": 2,
+        "unit_price": 45000,
+        "reservation_id": 70,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 48,
+        "quantity": 2,
+        "unit_price": 45000,
+        "reservation_id": 71,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 49,
+        "quantity": 2,
+        "unit_price": 45000,
+        "reservation_id": 73,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 50,
+        "quantity": 1,
+        "unit_price": 180000,
+        "reservation_id": 75,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 51,
+        "quantity": 2,
+        "unit_price": 38000,
+        "reservation_id": 76,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 52,
+        "quantity": 2,
+        "unit_price": 45000,
+        "reservation_id": 77,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 53,
+        "quantity": 2,
+        "unit_price": 180000,
+        "reservation_id": 78,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 54,
+        "quantity": 2,
+        "unit_price": 25000,
+        "reservation_id": 79,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 55,
+        "quantity": 2,
+        "unit_price": 45000,
+        "reservation_id": 80,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 56,
+        "quantity": 3,
+        "unit_price": 38000,
+        "reservation_id": 81,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 57,
+        "quantity": 3,
+        "unit_price": 18000,
+        "reservation_id": 82,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 58,
+        "quantity": 3,
+        "unit_price": 45000,
+        "reservation_id": 84,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 59,
+        "quantity": 1,
+        "unit_price": 25000,
+        "reservation_id": 85,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 60,
+        "quantity": 1,
+        "unit_price": 45000,
+        "reservation_id": 88,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 61,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 90,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 62,
+        "quantity": 2,
+        "unit_price": 18000,
+        "reservation_id": 91,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 63,
+        "quantity": 3,
+        "unit_price": 18000,
+        "reservation_id": 95,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 64,
+        "quantity": 1,
+        "unit_price": 45000,
+        "reservation_id": 96,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 65,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 98,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 66,
+        "quantity": 2,
+        "unit_price": 18000,
+        "reservation_id": 102,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 67,
+        "quantity": 2,
+        "unit_price": 45000,
+        "reservation_id": 106,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 68,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 107,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 69,
+        "quantity": 2,
+        "unit_price": 38000,
+        "reservation_id": 108,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 70,
+        "quantity": 3,
+        "unit_price": 38000,
+        "reservation_id": 110,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 71,
+        "quantity": 2,
+        "unit_price": 25000,
+        "reservation_id": 112,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 72,
+        "quantity": 2,
+        "unit_price": 38000,
+        "reservation_id": 121,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 73,
+        "quantity": 3,
+        "unit_price": 180000,
+        "reservation_id": 123,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 74,
+        "quantity": 1,
+        "unit_price": 45000,
+        "reservation_id": 125,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 75,
+        "quantity": 1,
+        "unit_price": 18000,
+        "reservation_id": 128,
+        "service_id": 3,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 76,
+        "quantity": 3,
+        "unit_price": 38000,
+        "reservation_id": 131,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 77,
+        "quantity": 3,
+        "unit_price": 38000,
+        "reservation_id": 132,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 78,
+        "quantity": 2,
+        "unit_price": 25000,
+        "reservation_id": 133,
+        "service_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 79,
+        "quantity": 3,
+        "unit_price": 45000,
+        "reservation_id": 134,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 80,
+        "quantity": 2,
+        "unit_price": 45000,
+        "reservation_id": 136,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 81,
+        "quantity": 3,
+        "unit_price": 45000,
+        "reservation_id": 137,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 82,
+        "quantity": 2,
+        "unit_price": 38000,
+        "reservation_id": 138,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 83,
+        "quantity": 3,
+        "unit_price": 45000,
+        "reservation_id": 139,
+        "service_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 84,
+        "quantity": 3,
+        "unit_price": 38000,
+        "reservation_id": 140,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 85,
+        "quantity": 1,
+        "unit_price": 180000,
+        "reservation_id": 143,
+        "service_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 86,
+        "quantity": 1,
+        "unit_price": 38000,
+        "reservation_id": 144,
+        "service_id": 2,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 87,
+        "quantity": 3,
+        "unit_price": 180000,
+        "reservation_id": 145,
+        "service_id": 5,
+        "status": "ACTIVE"
+      }
+    ],
+    "payments": [
+      {
+        "id": 1,
+        "amount": 385000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-02T19:30:00.000Z",
+        "reference": "POS-20261202-001",
+        "reservation_id": 1,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 2,
+        "amount": 410000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-02T19:30:00.000Z",
+        "reference": "POS-20261202-002",
+        "reservation_id": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 3,
+        "amount": 552000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-01T19:30:00.000Z",
+        "reference": "TRF-20261201-003",
+        "reservation_id": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 4,
+        "amount": 738000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-02T19:30:00.000Z",
+        "reference": "POS-20261202-004",
+        "reservation_id": 6,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 5,
+        "amount": 499000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-03T19:30:00.000Z",
+        "reference": "TRF-20261203-005",
+        "reservation_id": 7,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 6,
+        "amount": 414000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-02T19:30:00.000Z",
+        "reference": "POS-20261202-006",
+        "reservation_id": 9,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 7,
+        "amount": 927000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-01T19:30:00.000Z",
+        "reference": "TRF-20261201-007",
+        "reservation_id": 10,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 8,
+        "amount": 918000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-02T19:30:00.000Z",
+        "reference": "POS-20261202-008",
+        "reservation_id": 11,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 9,
+        "amount": 530000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-01T19:30:00.000Z",
+        "reference": "TRF-20261201-009",
+        "reservation_id": 13,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 10,
+        "amount": 990000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-03T19:30:00.000Z",
+        "reference": "POS-20261203-010",
+        "reservation_id": 14,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 11,
+        "amount": 400000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-02T19:45:00.000Z",
+        "reference": "TRF-20261202-011",
+        "reservation_id": 15,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 12,
+        "amount": 236000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-01T19:10:00.000Z",
+        "reference": "TRF-20261201-012",
+        "reservation_id": 16,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 13,
+        "amount": 354000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-04T15:20:00.000Z",
+        "reference": "POS-20261204-013",
+        "reservation_id": 16,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 14,
+        "amount": 518000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-12-04T15:20:00.000Z",
+        "reference": null,
+        "reservation_id": 17,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 15,
+        "amount": 295000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-01T19:10:00.000Z",
+        "reference": "TRF-20261201-015",
+        "reservation_id": 18,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 16,
+        "amount": 443000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-04T15:20:00.000Z",
+        "reference": "TRF-20261204-016",
+        "reservation_id": 18,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 17,
+        "amount": 180000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-03T17:00:00.000Z",
+        "reference": "TRF-20261203-017",
+        "reservation_id": 19,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 18,
+        "amount": 320000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-03T17:00:00.000Z",
+        "reference": "POS-20261203-018",
+        "reservation_id": 20,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 19,
+        "amount": 400000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-12-03T17:00:00.000Z",
+        "reference": null,
+        "reservation_id": 21,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 20,
+        "amount": 450000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-03T17:00:00.000Z",
+        "reference": "TRF-20261203-020",
+        "reservation_id": 22,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 21,
+        "amount": 900000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-02T16:30:00.000Z",
+        "reference": "TRF-20261202-021",
+        "reservation_id": 25,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 22,
+        "amount": 295000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-28T19:15:00.000Z",
+        "reference": "TRF-20261128-022",
+        "reservation_id": 26,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 23,
+        "amount": 295000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-12-01T16:10:00.000Z",
+        "reference": null,
+        "reservation_id": 26,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 24,
+        "amount": 180000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-29T19:15:00.000Z",
+        "reference": "TRF-20261129-024",
+        "reservation_id": 27,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 25,
+        "amount": 180000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-01T16:10:00.000Z",
+        "reference": "POS-20261201-025",
+        "reservation_id": 27,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 26,
+        "amount": 293000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-29T19:15:00.000Z",
+        "reference": "TRF-20261129-026",
+        "reservation_id": 28,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 27,
+        "amount": 292000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-02T16:10:00.000Z",
+        "reference": "TRF-20261202-027",
+        "reservation_id": 28,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 28,
+        "amount": 570000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-28T19:15:00.000Z",
+        "reference": "TRF-20261128-028",
+        "reservation_id": 29,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 29,
+        "amount": 570000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-02T16:10:00.000Z",
+        "reference": "POS-20261202-029",
+        "reservation_id": 29,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 30,
+        "amount": 499000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-29T19:15:00.000Z",
+        "reference": "TRF-20261129-030",
+        "reservation_id": 30,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 31,
+        "amount": 499000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-12-03T16:10:00.000Z",
+        "reference": null,
+        "reservation_id": 30,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 32,
+        "amount": 941000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-28T19:15:00.000Z",
+        "reference": "TRF-20261128-032",
+        "reservation_id": 31,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 33,
+        "amount": 940000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-02T16:10:00.000Z",
+        "reference": "TRF-20261202-033",
+        "reservation_id": 31,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 34,
+        "amount": 765000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-30T19:15:00.000Z",
+        "reference": "TRF-20261130-034",
+        "reservation_id": 32,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 35,
+        "amount": 765000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-03T16:10:00.000Z",
+        "reference": "POS-20261203-035",
+        "reservation_id": 32,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 36,
+        "amount": 909000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-29T19:15:00.000Z",
+        "reference": "TRF-20261129-036",
+        "reservation_id": 33,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 37,
+        "amount": 909000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-12-03T16:10:00.000Z",
+        "reference": null,
+        "reservation_id": 33,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 38,
+        "amount": 450000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-03T18:30:00.000Z",
+        "reference": "POS-20261203-038",
+        "reservation_id": 38,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 39,
+        "amount": 320000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-03T18:30:00.000Z",
+        "reference": "TRF-20261203-039",
+        "reservation_id": 39,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 40,
+        "amount": 450000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-05T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 75,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 41,
+        "amount": 450000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-08T16:15:00.000Z",
+        "reference": "POS-20261108-041",
+        "reservation_id": 75,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 42,
+        "amount": 218000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-11T19:00:00.000Z",
+        "reference": "POS-20261111-042",
+        "reservation_id": 76,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 43,
+        "amount": 218000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-13T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 76,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 44,
+        "amount": 285000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-08T19:00:00.000Z",
+        "reference": "POS-20261108-044",
+        "reservation_id": 77,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 45,
+        "amount": 285000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-10T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 77,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 46,
+        "amount": 420000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-19T19:00:00.000Z",
+        "reference": "TRF-20261119-046",
+        "reservation_id": 78,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 47,
+        "amount": 420000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-21T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 78,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 48,
+        "amount": 530000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-10T16:15:00.000Z",
+        "reference": "POS-20261110-048",
+        "reservation_id": 79,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 49,
+        "amount": 285000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-05T19:00:00.000Z",
+        "reference": "POS-20261105-049",
+        "reservation_id": 80,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 50,
+        "amount": 285000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-07T16:15:00.000Z",
+        "reference": "TRF-20261107-050",
+        "reservation_id": 80,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 51,
+        "amount": 237000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-07T19:00:00.000Z",
+        "reference": "TRF-20261107-051",
+        "reservation_id": 81,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 52,
+        "amount": 237000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-09T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 81,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 53,
+        "amount": 207000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-18T19:00:00.000Z",
+        "reference": "POS-20261118-053",
+        "reservation_id": 82,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 54,
+        "amount": 207000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-20T16:15:00.000Z",
+        "reference": "TRF-20261120-054",
+        "reservation_id": 82,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 55,
+        "amount": 960000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-14T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 83,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 56,
+        "amount": 855000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-05T16:15:00.000Z",
+        "reference": "TRF-20261105-056",
+        "reservation_id": 84,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 57,
+        "amount": 333000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-12T19:00:00.000Z",
+        "reference": "TRF-20261112-057",
+        "reservation_id": 85,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 58,
+        "amount": 332000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-14T16:15:00.000Z",
+        "reference": "POS-20261114-058",
+        "reservation_id": 85,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 59,
+        "amount": 960000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-15T16:15:00.000Z",
+        "reference": "TRF-20261115-059",
+        "reservation_id": 86,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 60,
+        "amount": 240000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-06T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 87,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 61,
+        "amount": 240000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-08T16:15:00.000Z",
+        "reference": "TRF-20261108-061",
+        "reservation_id": 87,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 62,
+        "amount": 473000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-21T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 88,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 63,
+        "amount": 472000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-23T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 88,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 64,
+        "amount": 360000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-16T19:00:00.000Z",
+        "reference": "POS-20261116-064",
+        "reservation_id": 89,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 65,
+        "amount": 360000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-19T16:15:00.000Z",
+        "reference": "POS-20261119-065",
+        "reservation_id": 89,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 66,
+        "amount": 659000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-02T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 90,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 67,
+        "amount": 659000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-06T16:15:00.000Z",
+        "reference": "TRF-20261106-067",
+        "reservation_id": 90,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 68,
+        "amount": 378000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-05T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 91,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 69,
+        "amount": 378000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-08T16:15:00.000Z",
+        "reference": "TRF-20261108-069",
+        "reservation_id": 91,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 70,
+        "amount": 480000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-25T16:15:00.000Z",
+        "reference": "POS-20261125-070",
+        "reservation_id": 92,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 71,
+        "amount": 480000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-24T16:15:00.000Z",
+        "reference": "POS-20261124-071",
+        "reservation_id": 93,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 72,
+        "amount": 480000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-01T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 94,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 73,
+        "amount": 480000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-05T16:15:00.000Z",
+        "reference": "POS-20261105-073",
+        "reservation_id": 94,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 74,
+        "amount": 507000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-11T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 95,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 75,
+        "amount": 507000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-15T16:15:00.000Z",
+        "reference": "TRF-20261115-075",
+        "reservation_id": 95,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 76,
+        "amount": 383000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-03T19:00:00.000Z",
+        "reference": "TRF-20261103-076",
+        "reservation_id": 96,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 77,
+        "amount": 382000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-06T16:15:00.000Z",
+        "reference": "POS-20261106-077",
+        "reservation_id": 96,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 78,
+        "amount": 480000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-23T16:15:00.000Z",
+        "reference": "TRF-20261123-078",
+        "reservation_id": 97,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 79,
+        "amount": 938000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-21T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 98,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 80,
+        "amount": 360000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-20T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 99,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 81,
+        "amount": 360000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-23T16:15:00.000Z",
+        "reference": "POS-20261123-081",
+        "reservation_id": 99,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 82,
+        "amount": 960000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-22T16:15:00.000Z",
+        "reference": "TRF-20261122-082",
+        "reservation_id": 100,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 83,
+        "amount": 720000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-18T16:15:00.000Z",
+        "reference": "TRF-20261118-083",
+        "reservation_id": 101,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 84,
+        "amount": 396000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-20T16:15:00.000Z",
+        "reference": "TRF-20261120-084",
+        "reservation_id": 102,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 85,
+        "amount": 270000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-07T19:00:00.000Z",
+        "reference": "TRF-20261107-085",
+        "reservation_id": 103,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 86,
+        "amount": 270000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-10T16:15:00.000Z",
+        "reference": "TRF-20261110-086",
+        "reservation_id": 103,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 87,
+        "amount": 960000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-19T16:15:00.000Z",
+        "reference": "TRF-20261119-087",
+        "reservation_id": 104,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 88,
+        "amount": 360000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-25T19:00:00.000Z",
+        "reference": "TRF-20261125-088",
+        "reservation_id": 105,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 89,
+        "amount": 360000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-28T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 105,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 90,
+        "amount": 810000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-18T16:15:00.000Z",
+        "reference": "POS-20261118-090",
+        "reservation_id": 106,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 91,
+        "amount": 398000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-22T16:15:00.000Z",
+        "reference": "TRF-20261122-091",
+        "reservation_id": 107,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 92,
+        "amount": 518000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-10T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 108,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 93,
+        "amount": 518000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-14T16:15:00.000Z",
+        "reference": "POS-20261114-093",
+        "reservation_id": 108,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 94,
+        "amount": 320000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-24T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 109,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 95,
+        "amount": 320000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-26T16:15:00.000Z",
+        "reference": "POS-20261126-095",
+        "reservation_id": 109,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 96,
+        "amount": 754000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-07T16:15:00.000Z",
+        "reference": "POS-20261107-096",
+        "reservation_id": 110,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 97,
+        "amount": 900000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-06T16:15:00.000Z",
+        "reference": "TRF-20261106-097",
+        "reservation_id": 111,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 98,
+        "amount": 295000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-24T19:00:00.000Z",
+        "reference": "TRF-20261124-098",
+        "reservation_id": 112,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 99,
+        "amount": 295000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-27T16:15:00.000Z",
+        "reference": "POS-20261127-099",
+        "reservation_id": 112,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 100,
+        "amount": 900000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-14T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 113,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 101,
+        "amount": 900000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-18T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 113,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 102,
+        "amount": 1350000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-26T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 114,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 103,
+        "amount": 720000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-23T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 115,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 104,
+        "amount": 480000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-08T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 116,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 105,
+        "amount": 240000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-13T19:00:00.000Z",
+        "reference": "POS-20261113-105",
+        "reservation_id": 117,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 106,
+        "amount": 240000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-15T16:15:00.000Z",
+        "reference": "TRF-20261115-106",
+        "reservation_id": 117,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 107,
+        "amount": 480000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-27T16:15:00.000Z",
+        "reference": "TRF-20261127-107",
+        "reservation_id": 118,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 108,
+        "amount": 720000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-07T16:15:00.000Z",
+        "reference": "POS-20261107-108",
+        "reservation_id": 119,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 109,
+        "amount": 360000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-14T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 120,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 110,
+        "amount": 360000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-17T16:15:00.000Z",
+        "reference": "POS-20261117-110",
+        "reservation_id": 120,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 111,
+        "amount": 488000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-10T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 121,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 112,
+        "amount": 488000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-12T16:15:00.000Z",
+        "reference": "TRF-20261112-112",
+        "reservation_id": 121,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 113,
+        "amount": 640000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-20T19:00:00.000Z",
+        "reference": "POS-20261120-113",
+        "reservation_id": 122,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 114,
+        "amount": 640000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-24T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 122,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 115,
+        "amount": 630000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-24T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 123,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 116,
+        "amount": 630000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-27T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 123,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 117,
+        "amount": 960000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-09T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 124,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 118,
+        "amount": 383000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-23T19:00:00.000Z",
+        "reference": "POS-20261123-118",
+        "reservation_id": 125,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 119,
+        "amount": 382000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-27T16:15:00.000Z",
+        "reference": "TRF-20261127-119",
+        "reservation_id": 125,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 120,
+        "amount": 480000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-21T19:00:00.000Z",
+        "reference": "POS-20261121-120",
+        "reservation_id": 126,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 121,
+        "amount": 480000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-25T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 126,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 122,
+        "amount": 320000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-03T19:00:00.000Z",
+        "reference": "TRF-20261103-122",
+        "reservation_id": 127,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 123,
+        "amount": 320000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-05T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 127,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 124,
+        "amount": 658000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-19T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 128,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 125,
+        "amount": 640000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-17T16:15:00.000Z",
+        "reference": "POS-20261117-125",
+        "reservation_id": 129,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 126,
+        "amount": 480000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-15T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 130,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 127,
+        "amount": 537000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-20T19:00:00.000Z",
+        "reference": "POS-20261120-127",
+        "reservation_id": 131,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 128,
+        "amount": 537000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-24T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 131,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 129,
+        "amount": 537000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-22T19:00:00.000Z",
+        "reference": "POS-20261122-129",
+        "reservation_id": 132,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 130,
+        "amount": 537000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-26T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 132,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 131,
+        "amount": 295000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-08T19:00:00.000Z",
+        "reference": "TRF-20261108-131",
+        "reservation_id": 133,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 132,
+        "amount": 295000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-11T16:15:00.000Z",
+        "reference": "POS-20261111-132",
+        "reservation_id": 133,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 133,
+        "amount": 548000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-17T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 134,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 134,
+        "amount": 547000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-21T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 134,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 135,
+        "amount": 480000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-22T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 135,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 136,
+        "amount": 450000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-19T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 136,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 137,
+        "amount": 855000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-14T16:15:00.000Z",
+        "reference": "TRF-20261114-137",
+        "reservation_id": 137,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 138,
+        "amount": 518000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-16T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 138,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 139,
+        "amount": 518000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-20T16:15:00.000Z",
+        "reference": "POS-20261120-139",
+        "reservation_id": 138,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 140,
+        "amount": 1935000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-10T16:15:00.000Z",
+        "reference": "POS-20261110-140",
+        "reservation_id": 139,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 141,
+        "amount": 1074000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-11T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 140,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 142,
+        "amount": 360000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-16T19:00:00.000Z",
+        "reference": "TRF-20261116-142",
+        "reservation_id": 141,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 143,
+        "amount": 360000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-11-19T16:15:00.000Z",
+        "reference": "POS-20261119-143",
+        "reservation_id": 141,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 144,
+        "amount": 360000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-17T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 142,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 145,
+        "amount": 570000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-02T19:00:00.000Z",
+        "reference": "TRF-20261102-145",
+        "reservation_id": 143,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 146,
+        "amount": 570000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-06T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 143,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 147,
+        "amount": 578000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-15T16:15:00.000Z",
+        "reference": null,
+        "reservation_id": 144,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 148,
+        "amount": 510000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-01T19:00:00.000Z",
+        "reference": null,
+        "reservation_id": 145,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 149,
+        "amount": 510000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-03T16:15:00.000Z",
+        "reference": "TRF-20261103-149",
+        "reservation_id": 145,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 150,
+        "amount": 360000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-11-30T16:00:00.000Z",
+        "reference": null,
+        "reservation_id": 146,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 151,
+        "amount": 320000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-11-08T15:00:00.000Z",
+        "reference": "TRF-20261108-151",
+        "reservation_id": 147,
+        "status": "CANCELLED"
+      },
+      {
+        "id": 152,
+        "amount": 240000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-02T14:40:00.000Z",
+        "reference": "POS-20261202-152",
+        "reservation_id": 149,
+        "status": "CANCELLED"
+      },
+      {
+        "id": 153,
+        "amount": 590000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-12-04T14:45:00.000Z",
+        "reference": null,
+        "reservation_id": 34,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 154,
+        "amount": 960000,
+        "method": "CARD",
+        "currency": "COP",
+        "payment_date": "2026-12-04T14:45:00.000Z",
+        "reference": "POS-20261204-154",
+        "reservation_id": 35,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 155,
+        "amount": 720000,
+        "method": "TRANSFER",
+        "currency": "COP",
+        "payment_date": "2026-12-04T14:45:00.000Z",
+        "reference": "TRF-20261204-155",
+        "reservation_id": 37,
+        "status": "ACTIVE"
+      },
+      {
+        "id": 156,
+        "amount": 291000,
+        "method": "CASH",
+        "currency": "COP",
+        "payment_date": "2026-12-04T14:45:00.000Z",
+        "reference": null,
+        "reservation_id": 38,
+        "status": "ACTIVE"
+      }
+    ],
+    "checkins": [
+      {
+        "id": 1,
+        "time": "2026-12-02T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 1
+      },
+      {
+        "id": 2,
+        "time": "2026-12-01T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 2
+      },
+      {
+        "id": 3,
+        "time": "2026-12-03T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 3
+      },
+      {
+        "id": 4,
+        "time": "2026-12-02T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 4
+      },
+      {
+        "id": 5,
+        "time": "2026-12-01T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 5
+      },
+      {
+        "id": 6,
+        "time": "2026-12-02T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 6
+      },
+      {
+        "id": 7,
+        "time": "2026-12-03T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 7
+      },
+      {
+        "id": 8,
+        "time": "2026-12-01T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 8
+      },
+      {
+        "id": 9,
+        "time": "2026-12-02T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 9
+      },
+      {
+        "id": 10,
+        "time": "2026-12-01T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 10
+      },
+      {
+        "id": 11,
+        "time": "2026-12-02T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 11
+      },
+      {
+        "id": 12,
+        "time": "2026-12-03T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 12
+      },
+      {
+        "id": 13,
+        "time": "2026-12-01T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 13
+      },
+      {
+        "id": 14,
+        "time": "2026-12-03T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 14
+      },
+      {
+        "id": 15,
+        "time": "2026-12-02T19:15:00.000Z",
+        "observation": "Check-in con abono inicial por transferencia.",
+        "reservation_id": 15
+      },
+      {
+        "id": 16,
+        "time": "2026-12-01T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 16
+      },
+      {
+        "id": 17,
+        "time": "2026-12-02T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 17
+      },
+      {
+        "id": 18,
+        "time": "2026-12-01T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 18
+      },
+      {
+        "id": 19,
+        "time": "2026-11-28T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 26
+      },
+      {
+        "id": 20,
+        "time": "2026-11-29T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 27
+      },
+      {
+        "id": 21,
+        "time": "2026-11-29T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 28
+      },
+      {
+        "id": 22,
+        "time": "2026-11-28T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 29
+      },
+      {
+        "id": 23,
+        "time": "2026-11-29T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 30
+      },
+      {
+        "id": 24,
+        "time": "2026-11-28T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 31
+      },
+      {
+        "id": 25,
+        "time": "2026-11-30T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 32
+      },
+      {
+        "id": 26,
+        "time": "2026-11-29T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 33
+      },
+      {
+        "id": 27,
+        "time": "2026-11-05T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 75
+      },
+      {
+        "id": 28,
+        "time": "2026-11-11T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 76
+      },
+      {
+        "id": 29,
+        "time": "2026-11-08T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 77
+      },
+      {
+        "id": 30,
+        "time": "2026-11-19T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 78
+      },
+      {
+        "id": 31,
+        "time": "2026-11-08T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 79
+      },
+      {
+        "id": 32,
+        "time": "2026-11-05T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 80
+      },
+      {
+        "id": 33,
+        "time": "2026-11-07T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 81
+      },
+      {
+        "id": 34,
+        "time": "2026-11-18T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 82
+      },
+      {
+        "id": 35,
+        "time": "2026-11-11T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 83
+      },
+      {
+        "id": 36,
+        "time": "2026-11-02T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 84
+      },
+      {
+        "id": 37,
+        "time": "2026-11-12T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 85
+      },
+      {
+        "id": 38,
+        "time": "2026-11-11T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 86
+      },
+      {
+        "id": 39,
+        "time": "2026-11-06T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 87
+      },
+      {
+        "id": 40,
+        "time": "2026-11-21T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 88
+      },
+      {
+        "id": 41,
+        "time": "2026-11-16T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 89
+      },
+      {
+        "id": 42,
+        "time": "2026-11-02T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 90
+      },
+      {
+        "id": 43,
+        "time": "2026-11-05T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 91
+      },
+      {
+        "id": 44,
+        "time": "2026-11-23T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 92
+      },
+      {
+        "id": 45,
+        "time": "2026-11-22T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 93
+      },
+      {
+        "id": 46,
+        "time": "2026-11-01T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 94
+      },
+      {
+        "id": 47,
+        "time": "2026-11-11T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 95
+      },
+      {
+        "id": 48,
+        "time": "2026-11-03T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 96
+      },
+      {
+        "id": 49,
+        "time": "2026-11-21T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 97
+      },
+      {
+        "id": 50,
+        "time": "2026-11-19T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 98
+      },
+      {
+        "id": 51,
+        "time": "2026-11-20T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 99
+      },
+      {
+        "id": 52,
+        "time": "2026-11-18T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 100
+      },
+      {
+        "id": 53,
+        "time": "2026-11-15T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 101
+      },
+      {
+        "id": 54,
+        "time": "2026-11-18T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 102
+      },
+      {
+        "id": 55,
+        "time": "2026-11-07T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 103
+      },
+      {
+        "id": 56,
+        "time": "2026-11-15T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 104
+      },
+      {
+        "id": 57,
+        "time": "2026-11-25T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 105
+      },
+      {
+        "id": 58,
+        "time": "2026-11-15T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 106
+      },
+      {
+        "id": 59,
+        "time": "2026-11-20T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 107
+      },
+      {
+        "id": 60,
+        "time": "2026-11-10T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 108
+      },
+      {
+        "id": 61,
+        "time": "2026-11-24T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 109
+      },
+      {
+        "id": 62,
+        "time": "2026-11-05T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 110
+      },
+      {
+        "id": 63,
+        "time": "2026-11-04T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 111
+      },
+      {
+        "id": 64,
+        "time": "2026-11-24T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 112
+      },
+      {
+        "id": 65,
+        "time": "2026-11-14T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 113
+      },
+      {
+        "id": 66,
+        "time": "2026-11-23T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 114
+      },
+      {
+        "id": 67,
+        "time": "2026-11-20T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 115
+      },
+      {
+        "id": 68,
+        "time": "2026-11-06T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 116
+      },
+      {
+        "id": 69,
+        "time": "2026-11-13T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 117
+      },
+      {
+        "id": 70,
+        "time": "2026-11-25T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 118
+      },
+      {
+        "id": 71,
+        "time": "2026-11-04T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 119
+      },
+      {
+        "id": 72,
+        "time": "2026-11-14T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 120
+      },
+      {
+        "id": 73,
+        "time": "2026-11-10T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 121
+      },
+      {
+        "id": 74,
+        "time": "2026-11-20T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 122
+      },
+      {
+        "id": 75,
+        "time": "2026-11-24T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 123
+      },
+      {
+        "id": 76,
+        "time": "2026-11-06T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 124
+      },
+      {
+        "id": 77,
+        "time": "2026-11-23T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 125
+      },
+      {
+        "id": 78,
+        "time": "2026-11-21T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 126
+      },
+      {
+        "id": 79,
+        "time": "2026-11-03T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 127
+      },
+      {
+        "id": 80,
+        "time": "2026-11-17T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 128
+      },
+      {
+        "id": 81,
+        "time": "2026-11-15T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 129
+      },
+      {
+        "id": 82,
+        "time": "2026-11-13T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 130
+      },
+      {
+        "id": 83,
+        "time": "2026-11-20T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 131
+      },
+      {
+        "id": 84,
+        "time": "2026-11-22T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 132
+      },
+      {
+        "id": 85,
+        "time": "2026-11-08T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 133
+      },
+      {
+        "id": 86,
+        "time": "2026-11-17T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 134
+      },
+      {
+        "id": 87,
+        "time": "2026-11-20T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 135
+      },
+      {
+        "id": 88,
+        "time": "2026-11-17T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 136
+      },
+      {
+        "id": 89,
+        "time": "2026-11-11T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 137
+      },
+      {
+        "id": 90,
+        "time": "2026-11-16T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 138
+      },
+      {
+        "id": 91,
+        "time": "2026-11-06T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 139
+      },
+      {
+        "id": 92,
+        "time": "2026-11-07T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 140
+      },
+      {
+        "id": 93,
+        "time": "2026-11-16T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 141
+      },
+      {
+        "id": 94,
+        "time": "2026-11-15T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 142
+      },
+      {
+        "id": 95,
+        "time": "2026-11-02T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 143
+      },
+      {
+        "id": 96,
+        "time": "2026-11-12T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 144
+      },
+      {
+        "id": 97,
+        "time": "2026-11-01T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 145
+      },
+      {
+        "id": 98,
+        "time": "2026-11-28T19:15:00.000Z",
+        "observation": "Registro completado sin novedad.",
+        "reservation_id": 146
+      }
+    ],
+    "checkouts": [
+      {
+        "id": 1,
+        "time": "2026-12-04T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 16
+      },
+      {
+        "id": 2,
+        "time": "2026-12-04T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 17
+      },
+      {
+        "id": 3,
+        "time": "2026-12-04T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 18
+      },
+      {
+        "id": 4,
+        "time": "2026-12-01T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 26
+      },
+      {
+        "id": 5,
+        "time": "2026-12-01T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 27
+      },
+      {
+        "id": 6,
+        "time": "2026-12-02T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 28
+      },
+      {
+        "id": 7,
+        "time": "2026-12-02T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 29
+      },
+      {
+        "id": 8,
+        "time": "2026-12-03T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 30
+      },
+      {
+        "id": 9,
+        "time": "2026-12-02T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 31
+      },
+      {
+        "id": 10,
+        "time": "2026-12-03T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 32
+      },
+      {
+        "id": 11,
+        "time": "2026-12-03T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 33
+      },
+      {
+        "id": 12,
+        "time": "2026-11-08T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 75
+      },
+      {
+        "id": 13,
+        "time": "2026-11-13T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 76
+      },
+      {
+        "id": 14,
+        "time": "2026-11-10T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 77
+      },
+      {
+        "id": 15,
+        "time": "2026-11-21T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 78
+      },
+      {
+        "id": 16,
+        "time": "2026-11-10T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 79
+      },
+      {
+        "id": 17,
+        "time": "2026-11-07T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 80
+      },
+      {
+        "id": 18,
+        "time": "2026-11-09T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 81
+      },
+      {
+        "id": 19,
+        "time": "2026-11-20T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 82
+      },
+      {
+        "id": 20,
+        "time": "2026-11-14T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 83
+      },
+      {
+        "id": 21,
+        "time": "2026-11-05T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 84
+      },
+      {
+        "id": 22,
+        "time": "2026-11-14T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 85
+      },
+      {
+        "id": 23,
+        "time": "2026-11-15T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 86
+      },
+      {
+        "id": 24,
+        "time": "2026-11-08T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 87
+      },
+      {
+        "id": 25,
+        "time": "2026-11-23T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 88
+      },
+      {
+        "id": 26,
+        "time": "2026-11-19T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 89
+      },
+      {
+        "id": 27,
+        "time": "2026-11-06T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 90
+      },
+      {
+        "id": 28,
+        "time": "2026-11-08T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 91
+      },
+      {
+        "id": 29,
+        "time": "2026-11-25T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 92
+      },
+      {
+        "id": 30,
+        "time": "2026-11-24T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 93
+      },
+      {
+        "id": 31,
+        "time": "2026-11-05T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 94
+      },
+      {
+        "id": 32,
+        "time": "2026-11-15T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 95
+      },
+      {
+        "id": 33,
+        "time": "2026-11-06T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 96
+      },
+      {
+        "id": 34,
+        "time": "2026-11-23T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 97
+      },
+      {
+        "id": 35,
+        "time": "2026-11-21T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 98
+      },
+      {
+        "id": 36,
+        "time": "2026-11-23T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 99
+      },
+      {
+        "id": 37,
+        "time": "2026-11-22T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 100
+      },
+      {
+        "id": 38,
+        "time": "2026-11-18T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 101
+      },
+      {
+        "id": 39,
+        "time": "2026-11-20T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 102
+      },
+      {
+        "id": 40,
+        "time": "2026-11-10T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 103
+      },
+      {
+        "id": 41,
+        "time": "2026-11-19T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 104
+      },
+      {
+        "id": 42,
+        "time": "2026-11-28T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 105
+      },
+      {
+        "id": 43,
+        "time": "2026-11-18T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 106
+      },
+      {
+        "id": 44,
+        "time": "2026-11-22T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 107
+      },
+      {
+        "id": 45,
+        "time": "2026-11-14T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 108
+      },
+      {
+        "id": 46,
+        "time": "2026-11-26T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 109
+      },
+      {
+        "id": 47,
+        "time": "2026-11-07T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 110
+      },
+      {
+        "id": 48,
+        "time": "2026-11-06T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 111
+      },
+      {
+        "id": 49,
+        "time": "2026-11-27T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 112
+      },
+      {
+        "id": 50,
+        "time": "2026-11-18T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 113
+      },
+      {
+        "id": 51,
+        "time": "2026-11-26T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 114
+      },
+      {
+        "id": 52,
+        "time": "2026-11-23T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 115
+      },
+      {
+        "id": 53,
+        "time": "2026-11-08T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 116
+      },
+      {
+        "id": 54,
+        "time": "2026-11-15T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 117
+      },
+      {
+        "id": 55,
+        "time": "2026-11-27T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 118
+      },
+      {
+        "id": 56,
+        "time": "2026-11-07T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 119
+      },
+      {
+        "id": 57,
+        "time": "2026-11-17T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 120
+      },
+      {
+        "id": 58,
+        "time": "2026-11-12T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 121
+      },
+      {
+        "id": 59,
+        "time": "2026-11-24T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 122
+      },
+      {
+        "id": 60,
+        "time": "2026-11-27T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 123
+      },
+      {
+        "id": 61,
+        "time": "2026-11-09T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 124
+      },
+      {
+        "id": 62,
+        "time": "2026-11-27T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 125
+      },
+      {
+        "id": 63,
+        "time": "2026-11-25T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 126
+      },
+      {
+        "id": 64,
+        "time": "2026-11-05T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 127
+      },
+      {
+        "id": 65,
+        "time": "2026-11-19T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 128
+      },
+      {
+        "id": 66,
+        "time": "2026-11-17T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 129
+      },
+      {
+        "id": 67,
+        "time": "2026-11-15T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 130
+      },
+      {
+        "id": 68,
+        "time": "2026-11-24T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 131
+      },
+      {
+        "id": 69,
+        "time": "2026-11-26T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 132
+      },
+      {
+        "id": 70,
+        "time": "2026-11-11T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 133
+      },
+      {
+        "id": 71,
+        "time": "2026-11-21T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 134
+      },
+      {
+        "id": 72,
+        "time": "2026-11-22T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 135
+      },
+      {
+        "id": 73,
+        "time": "2026-11-19T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 136
+      },
+      {
+        "id": 74,
+        "time": "2026-11-14T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 137
+      },
+      {
+        "id": 75,
+        "time": "2026-11-20T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 138
+      },
+      {
+        "id": 76,
+        "time": "2026-11-10T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 139
+      },
+      {
+        "id": 77,
+        "time": "2026-11-11T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 140
+      },
+      {
+        "id": 78,
+        "time": "2026-11-19T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 141
+      },
+      {
+        "id": 79,
+        "time": "2026-11-17T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 142
+      },
+      {
+        "id": 80,
+        "time": "2026-11-06T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 143
+      },
+      {
+        "id": 81,
+        "time": "2026-11-15T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 144
+      },
+      {
+        "id": 82,
+        "time": "2026-11-03T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 145
+      },
+      {
+        "id": 83,
+        "time": "2026-11-30T16:05:00.000Z",
+        "observation": "Entrega de habitación y paz y salvo.",
+        "reservation_id": 146
+      }
+    ]
   }
 }

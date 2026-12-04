@@ -10,7 +10,7 @@ import { environment } from '../../../environments/environment';
 import { AlmacenDemo, StorageDemo } from './almacen';
 import { REINICIO_DEMO } from './demo.contrato';
 import { crearDemoInterceptor, demoInterceptor } from './demo.interceptor';
-import { crearProveedoresDemo, proveedoresDemo } from './demo.providers';
+import { crearProveedoresDemo, proveedoresDemo, resolverUrlLogin } from './demo.providers';
 import { despacharPeticionDemo } from './enrutador';
 import { crearSemillaMini } from './pruebas/semilla-mini';
 
@@ -224,5 +224,15 @@ describe('demoInterceptor y proveedoresDemo', () => {
 
     expect(removeItemSpy).toHaveBeenCalledWith('auth_access_token');
     expect(almacen.obtenerEstado().tables.hotels.length).toBe(2);
+  });
+
+  it('resolverUrlLogin respeta el base href tanto en raiz como en subruta /demo/', () => {
+    expect(resolverUrlLogin('https://posada-hotel.vercel.app/')).toBe(
+      'https://posada-hotel.vercel.app/login',
+    );
+    expect(resolverUrlLogin('https://posada-hotel.vercel.app/demo/')).toBe(
+      'https://posada-hotel.vercel.app/demo/login',
+    );
+    expect(resolverUrlLogin()).toBe(new URL('login', document.baseURI).href);
   });
 });

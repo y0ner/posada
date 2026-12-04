@@ -188,4 +188,41 @@ describe('demoInterceptor y proveedoresDemo', () => {
     expect(almacen.obtenerEstado().tables.hotels.length).toBe(2);
     expect(recargarSpy).toHaveBeenCalledTimes(1);
   });
+
+  it('crearProveedoresDemo(true) carga ./almacen de forma diferida cuando falta alguna opcion inyectada', async () => {
+    const storage = crearStorageMemoria();
+    const almacen = new AlmacenDemo({
+      semilla: crearSemillaMini(),
+      storage,
+      obtenerHoy: () => '2026-12-04',
+    });
+
+    const estado = almacen.obtenerEstado();
+    estado.tables.hotels.pop();
+    almacen.guardar();
+    expect(almacen.obtenerEstado().tables.hotels.length).toBe(1);
+
+    const removeItemSpy = spyOn(localStorage, 'removeItem');
+    let recargo!: () => void;
+    const recargaCompletada = new Promise<void>((resolve) => {
+      recargo = resolve;
+    });
+
+    TestBed.configureTestingModule({
+      providers: [
+        ...crearProveedoresDemo(true, {
+          almacen,
+          recargarEnLogin: recargo,
+        }),
+      ],
+    });
+
+    const reinicio = TestBed.inject(REINICIO_DEMO);
+    reinicio.reiniciar();
+
+    await recargaCompletada;
+
+    expect(removeItemSpy).toHaveBeenCalledWith('auth_access_token');
+    expect(almacen.obtenerEstado().tables.hotels.length).toBe(2);
+  });
 });

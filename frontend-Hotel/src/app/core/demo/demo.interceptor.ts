@@ -1,15 +1,15 @@
 import {
   HttpErrorResponse,
-  HttpEvent,
-  HttpHandlerFn,
-  HttpInterceptorFn,
-  HttpRequest,
+  type HttpEvent,
+  type HttpHandlerFn,
+  type HttpInterceptorFn,
+  type HttpRequest,
   HttpResponse,
 } from '@angular/common/http';
-import { Observable, from, of, switchMap, throwError, timer } from 'rxjs';
+import { type Observable, from, of, switchMap, throwError, timer } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { AlmacenDemo } from './almacen';
-import { PeticionDemo, RespuestaDemo } from './tipos';
+import type { AlmacenDemo } from './almacen';
+import type { PeticionDemo, RespuestaDemo } from './tipos';
 
 const DEMORA_MIN_MS = 120;
 const DEMORA_MAX_MS = 250;

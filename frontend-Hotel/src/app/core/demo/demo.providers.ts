@@ -1,7 +1,7 @@
-import { EnvironmentProviders, Provider } from '@angular/core';
+import type { EnvironmentProviders, Provider } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { AlmacenDemo, limpiarSesionAuthEnStorage, obtenerAlmacenDemo } from './almacen';
-import { REINICIO_DEMO, ReinicioDemo } from './demo.contrato';
+import type { AlmacenDemo } from './almacen';
+import { REINICIO_DEMO, type ReinicioDemo } from './demo.contrato';
 
 export interface OpcionesProveedoresDemo {
   almacen?: AlmacenDemo;
@@ -23,12 +23,21 @@ export function crearProveedoresDemo(
       provide: REINICIO_DEMO,
       useFactory: (): ReinicioDemo => ({
         reiniciar(): void {
-          const limpiar = opciones.limpiarSesion ?? (() => limpiarSesionAuthEnStorage());
-          const almacen = opciones.almacen ?? obtenerAlmacenDemo();
           const recargar = opciones.recargarEnLogin ?? (() => window.location.assign('/login'));
-          limpiar();
-          almacen.reiniciar();
-          recargar();
+          if (opciones.almacen && opciones.limpiarSesion) {
+            opciones.limpiarSesion();
+            opciones.almacen.reiniciar();
+            recargar();
+            return;
+          }
+
+          void import('./almacen').then(({ limpiarSesionAuthEnStorage, obtenerAlmacenDemo }) => {
+            const limpiar = opciones.limpiarSesion ?? (() => limpiarSesionAuthEnStorage());
+            const almacen = opciones.almacen ?? obtenerAlmacenDemo();
+            limpiar();
+            almacen.reiniciar();
+            recargar();
+          });
         },
       }),
     },

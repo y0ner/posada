@@ -1,0 +1,143 @@
+:host {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.lista-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--alto-fila);
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--borde);
+}
+
+:host:last-child .lista-fila:not(.lista-fila--alerta) {
+  border-bottom: none;
+}
+
+.lista-fila--alerta {
+  margin: 4px -6px;
+  padding: 7px 10px;
+  background: var(--estado-sale-suave);
+  border: 1px solid var(--estado-sale);
+  border-radius: var(--radio-control);
+}
+
+.lista-fila-info {
+  display: grid;
+  grid-template-columns: minmax(52px, max-content) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lista-fila-llavero {
+  justify-self: start;
+  min-width: max-content;
+}
+
+.lista-fila-texto {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.lista-enlace {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--texto);
+}
+
+.lista-enlace:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--laton);
+}
+
+.lista-fila-texto strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lista-fila-texto > span {
+  display: block;
+  font-size: 12px;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.saldo-alerta {
+  color: var(--estado-sale-texto);
+  font-weight: 600;
+}
+
+.lista-fila-acciones {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.llavero-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px 0 6px;
+  border-radius: 999px;
+  color: var(--texto-en-esmalte);
+  font-family: var(--fuente-numero);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.llavero-mini::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--superficie-tenue);
+  border: 1.5px solid var(--laton-brillo);
+}
+
+.llavero-mini--alerta {
+  background: var(--estado-sale);
+}
+
+@container (max-width: 270px) {
+  .lista-fila {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lista-fila-acciones {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 560px) {
+  .lista-fila {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 2px;
+  }
+
+  .lista-fila--alerta {
+    padding: 8px 10px;
+  }
+
+  .lista-fila-acciones {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

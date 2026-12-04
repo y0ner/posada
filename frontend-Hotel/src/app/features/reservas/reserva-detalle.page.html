@@ -216,6 +216,8 @@
                     <td data-label="Temporada">
                       @if (noche.isHighSeason) {
                         <ui-insignia estado="llega" [texto]="noche.seasonLabel" />
+                      } @else if (noche.hasSeason) {
+                        <ui-insignia estado="fuera" [texto]="noche.seasonLabel" />
                       } @else {
                         <span>{{ noche.seasonLabel }}</span>
                       }

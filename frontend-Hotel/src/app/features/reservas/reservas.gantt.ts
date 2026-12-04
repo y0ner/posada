@@ -79,6 +79,7 @@ export interface FilaDesgloseNoche {
   date: string;
   seasonName: string;
   seasonLabel: string;
+  hasSeason: boolean;
   isHighSeason: boolean;
   amount: number;
 }
@@ -568,18 +569,15 @@ export function construirDesgloseNoches(
 
   return quote.breakdown.map((noche: ReservationQuoteBreakdownI) => {
     const temporada = noche.season_id !== null ? mapaTemporadas.get(noche.season_id) : undefined;
-    const isHighSeason = temporada !== undefined && Number(temporada.price_multiplier) > 1;
+    const hasSeason = temporada !== undefined;
+    const isHighSeason = hasSeason && Number(temporada.price_multiplier) > 1;
     const seasonName = temporada ? temporada.name : 'Tarifa base';
-    const seasonLabel = temporada
-      ? isHighSeason
-        ? temporada.name
-        : `${temporada.name} (${formatDateOnly(temporada.start_date)} – ${formatDateOnly(temporada.end_date)})`
-      : 'Tarifa base';
 
     return {
       date: noche.date,
       seasonName,
-      seasonLabel,
+      seasonLabel: seasonName,
+      hasSeason,
       isHighSeason,
       amount: noche.amount
     };

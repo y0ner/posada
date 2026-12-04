@@ -5,6 +5,7 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { Confirmation, ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
+import { of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ReservationQuoteResponseI, ReservationResponseI } from '../../models/Reservation';
 import { RoomResponseI } from '../../models/Room';
@@ -229,6 +230,7 @@ describe('Módulo de Reservas', () => {
         date: '2026-12-12',
         seasonName: 'Tarifa base',
         seasonLabel: 'Tarifa base',
+        hasSeason: false,
         isHighSeason: false,
         amount: 320000
       });
@@ -236,8 +238,35 @@ describe('Módulo de Reservas', () => {
         date: '2026-12-15',
         seasonName: 'Temporada alta de fin de año',
         seasonLabel: 'Temporada alta de fin de año',
+        hasSeason: true,
         isHighSeason: true,
         amount: 416000
+      });
+
+      const conTemporadaMedia = construirDesgloseNoches(
+        {
+          ...COTIZACION_PRUEBA,
+          breakdown: [{ date: '2026-12-10', amount: 320000, season_id: 9, rate_id: null }]
+        },
+        [
+          {
+            id: 9,
+            name: 'Temporada media',
+            start_date: '2026-10-31',
+            end_date: '2026-12-13',
+            price_multiplier: 1,
+            hotel_id: 1,
+            status: 'ACTIVE'
+          }
+        ]
+      );
+      expect(conTemporadaMedia[0]).toEqual({
+        date: '2026-12-10',
+        seasonName: 'Temporada media',
+        seasonLabel: 'Temporada media',
+        hasSeason: true,
+        isHighSeason: false,
+        amount: 320000
       });
     });
   });
@@ -298,10 +327,14 @@ describe('Módulo de Reservas', () => {
       httpTesting
         .expectOne(`${environment.apiUrl}/rooms`)
         .flush({ error: 'Fallo temporal de habitaciones' }, { status: 500, statusText: 'Server Error' });
-      httpTesting.expectOne(`${environment.apiUrl}/seasons`).flush(TEMPORADAS_PRUEBA);
       httpTesting
-        .expectOne((r) => r.url === `${environment.apiUrl}/reservations`)
-        .flush([]);
+        .match(`${environment.apiUrl}/seasons`)
+        .filter((req) => !req.cancelled)
+        .forEach((req) => req.flush(TEMPORADAS_PRUEBA));
+      httpTesting
+        .match((r) => r.url === `${environment.apiUrl}/reservations`)
+        .filter((req) => !req.cancelled)
+        .forEach((req) => req.flush([]));
       fixture.detectChanges();
 
       const host = fixture.nativeElement as HTMLElement;
@@ -352,6 +385,8 @@ describe('Módulo de Reservas', () => {
           {
             provide: ActivatedRoute,
             useValue: {
+              paramMap: of(convertToParamMap(routeParams)),
+              queryParamMap: of(convertToParamMap(queryParams)),
               snapshot: {
                 paramMap: convertToParamMap(routeParams),
                 queryParamMap: convertToParamMap(queryParams)
@@ -414,11 +449,15 @@ describe('Módulo de Reservas', () => {
 
       expect(host.textContent).toContain('La habitación no está disponible en las fechas seleccionadas');
 
-      // Debe volver a consultar disponibilidad después del 409
+      // Debe volver a consultar disponibilidad después del 409 y refrescar la cotización de la habitación elegida
       const reqAvail2 = httpTesting.expectOne(
         (r) => r.url === `${environment.apiUrl}/reservations/availability`
       );
       reqAvail2.flush([]);
+      const reqQuote2 = httpTesting.expectOne(
+        (r) => r.url === `${environment.apiUrl}/reservations/quote` && r.params.get('room_id') === '205'
+      );
+      reqQuote2.flush({ ...COTIZACION_PRUEBA, available: false });
       fixture.detectChanges();
     });
 
@@ -583,13 +622,10 @@ describe('Módulo de Reservas', () => {
           {
             provide: ActivatedRoute,
             useValue: {
-              paramMap: {
-                subscribe: (fn: (val: ReturnType<typeof convertToParamMap>) => void) => {
-                  fn(convertToParamMap({ id: String(reserva.id) }));
-                  return { unsubscribe: () => {} };
-                }
-              },
+              paramMap: of(convertToParamMap({ id: String(reserva.id) })),
+              queryParamMap: of(convertToParamMap(queryParams)),
               snapshot: {
+                paramMap: convertToParamMap({ id: String(reserva.id) }),
                 queryParamMap: convertToParamMap(queryParams)
               }
             }

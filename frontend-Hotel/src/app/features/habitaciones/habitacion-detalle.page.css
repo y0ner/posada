@@ -1,0 +1,282 @@
+:host {
+  display: block;
+}
+
+.migas {
+  margin-bottom: 10px;
+}
+
+.volver-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+
+.volver-link:hover {
+  color: var(--texto);
+}
+
+.detalle-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.detalle-insignias {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.detalle-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.detalle-proximas {
+  margin-top: 16px;
+}
+
+.ficha-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.ficha-datos {
+  flex: 1;
+  min-width: 0;
+}
+
+.ficha-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.ficha-meta div span {
+  display: block;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.ficha-meta div strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.ficha-tipo-meta {
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.ficha-descripcion {
+  margin-top: 12px;
+}
+
+.subtitulo-bloque {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.ficha-descripcion p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.reserva-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-control);
+  background: var(--superficie-tenue);
+}
+
+.reserva-tarjeta--alerta {
+  border-color: var(--estado-sale);
+  background: var(--estado-sale-suave);
+}
+
+.reserva-tarjeta-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reserva-huesped {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.reserva-fechas {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--texto-suave);
+}
+
+.reserva-insignias {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reserva-montos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--borde);
+}
+
+.reserva-montos div span {
+  display: block;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.reserva-montos div strong {
+  font-family: var(--fuente-numero);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.reserva-montos div strong.saldo-alerta {
+  color: var(--estado-sale-texto);
+}
+
+.reserva-tarjeta-pie {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.historial-detalles {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--borde);
+}
+
+.historial-detalles summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--texto-suave);
+  list-style: none;
+}
+
+.historial-detalles summary:hover {
+  color: var(--texto);
+}
+
+.historial-tabla {
+  margin-top: 10px;
+}
+
+.estado-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--estado-sale);
+  border-radius: var(--radio-control);
+  background: var(--superficie-error);
+  color: var(--estado-sale-texto);
+}
+
+.estado-error p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.estado-error-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vacio-accion {
+  margin-left: auto;
+}
+
+.esqueleto-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.esqueleto-linea {
+  height: 18px;
+  border-radius: var(--radio-control);
+  background: var(--borde);
+}
+
+.esqueleto-linea--corta {
+  width: 220px;
+  max-width: 100%;
+}
+
+@media (max-width: 960px) {
+  .detalle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .ficha-cabecera {
+    flex-direction: column;
+  }
+
+  .ficha-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reserva-montos {
+    grid-template-columns: 1fr;
+  }
+
+  .ficha-meta div strong,
+  .reserva-huesped,
+  .ficha-descripcion p {
+    overflow-wrap: anywhere;
+  }
+
+  .detalle-acciones .btn,
+  .estado-error .btn,
+  .reserva-tarjeta-pie .btn,
+  .tabla .btn,
+  .vacio-accion,
+  .historial-detalles summary,
+  .volver-link {
+    min-height: 44px;
+  }
+}

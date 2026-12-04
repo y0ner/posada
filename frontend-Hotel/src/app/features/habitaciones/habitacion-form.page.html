@@ -1,0 +1,194 @@
+<nav class="migas" aria-label="Navegación de regreso">
+  <a [routerLink]="rutaRegreso()" class="volver-link">
+    <i class="pi pi-arrow-left" aria-hidden="true"></i>
+    <span>{{ esEdicion() ? 'Volver a la habitación' : 'Volver a habitaciones' }}</span>
+  </a>
+</nav>
+
+<ui-encabezado-pagina [titulo]="tituloPagina()" />
+
+@if (cargando()) {
+  <ui-panel titulo="Datos de la habitación" icono="pi-key">
+    <div class="esqueleto-form" aria-busy="true" aria-label="Cargando formulario de habitación">
+      <div class="esqueleto-campo"></div>
+      <div class="esqueleto-campo"></div>
+      <div class="esqueleto-campo"></div>
+    </div>
+  </ui-panel>
+} @else if (errorCarga()) {
+  <ui-panel titulo="No se pudo cargar el formulario" icono="pi-exclamation-triangle">
+    <div class="estado-error" role="alert">
+      <p>{{ errorCarga() }}</p>
+      <div class="estado-error-acciones">
+        <button type="button" class="btn btn--secundario" (click)="recargar()">
+          <i class="pi pi-refresh" aria-hidden="true"></i>
+          <span>Reintentar</span>
+        </button>
+        <a routerLink="/habitaciones" class="btn btn--primario">Volver a habitaciones</a>
+      </div>
+    </div>
+  </ui-panel>
+} @else if (tiposDisponibles().length === 0) {
+  <ui-panel titulo="Sin tipos de habitación" icono="pi-tags">
+    <ui-vacio
+      mensaje="No hay tipos de habitación activos disponibles. Crea un tipo antes de registrar habitaciones."
+      icono="pi-tags"
+    >
+      <a routerLink="/catalogo/tipos" class="btn btn--sm btn--primario vacio-accion">
+        Ir a tipos de habitación
+      </a>
+    </ui-vacio>
+  </ui-panel>
+} @else {
+  <ui-panel
+    [titulo]="esEdicion() ? 'Actualizar datos' : 'Registrar habitación'"
+    icono="pi-key"
+    tituloId="titulo-form-habitacion"
+  >
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="habitacion-form">
+      @if (errorEnvio()) {
+        <div class="mensaje-error mensaje-error--general" role="alert">
+          <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+          <span>{{ errorEnvio() }}</span>
+        </div>
+      }
+
+      <div class="form-columnas">
+        <ui-campo
+          etiqueta="Número"
+          forId="hab-number"
+          [requerido]="true"
+          [error]="errorDeCampo('number')"
+          ayuda="Identificador único dentro del hotel (ej. 101)."
+        >
+          <input
+            id="hab-number"
+            type="number"
+            min="1"
+            step="1"
+            class="input"
+            [class.input--error]="!!errorDeCampo('number')"
+            formControlName="number"
+            (blur)="marcarInteraccion()"
+          />
+        </ui-campo>
+
+        <ui-campo
+          etiqueta="Piso"
+          forId="hab-floor"
+          [requerido]="true"
+          [error]="errorDeCampo('floor')"
+        >
+          <input
+            id="hab-floor"
+            type="number"
+            step="1"
+            class="input"
+            [class.input--error]="!!errorDeCampo('floor')"
+            formControlName="floor"
+            (blur)="marcarInteraccion()"
+          />
+        </ui-campo>
+
+        <ui-campo
+          etiqueta="Tipo de habitación"
+          forId="hab-roomtype"
+          [requerido]="true"
+          [error]="errorDeCampo('roomtype_id')"
+        >
+          <select
+            id="hab-roomtype"
+            class="select"
+            [class.input--error]="!!errorDeCampo('roomtype_id')"
+            formControlName="roomtype_id"
+            (change)="alCambiarTipo()"
+            (blur)="marcarInteraccion()"
+          >
+            <option [ngValue]="null">Selecciona un tipo</option>
+            @for (tipo of tiposDisponibles(); track tipo.id ?? tipo.name) {
+              <option [ngValue]="tipo.id">
+                {{ tipo.name }} (máx. {{ tipo.max_people }} pers.)
+              </option>
+            }
+          </select>
+        </ui-campo>
+
+        <ui-campo
+          etiqueta="Capacidad (personas)"
+          forId="hab-capacity"
+          [requerido]="true"
+          [error]="errorDeCampo('capacity')"
+          [ayuda]="
+            capacidadMaximaTipo() !== null
+              ? 'Referencia del tipo seleccionado: hasta ' + capacidadMaximaTipo() + ' personas.'
+              : null
+          "
+        >
+          <input
+            id="hab-capacity"
+            type="number"
+            min="1"
+            step="1"
+            class="input"
+            [class.input--error]="!!errorDeCampo('capacity')"
+            formControlName="capacity"
+            (blur)="marcarInteraccion()"
+          />
+        </ui-campo>
+
+        <ui-campo
+          etiqueta="Precio base por noche (COP)"
+          forId="hab-base-price"
+          [requerido]="true"
+          [error]="errorDeCampo('base_price')"
+          ayuda="Tarifa aplicada cuando no hay una tarifa de temporada activa."
+        >
+          <input
+            id="hab-base-price"
+            type="number"
+            min="0"
+            step="1000"
+            class="input"
+            [class.input--error]="!!errorDeCampo('base_price')"
+            formControlName="base_price"
+            (blur)="marcarInteraccion()"
+          />
+        </ui-campo>
+
+        <div class="campo campo-disponible">
+          <label for="hab-available">Disponibilidad operativa</label>
+          <label class="checkbox-fila" for="hab-available">
+            <input id="hab-available" type="checkbox" formControlName="available" />
+            <span>Disponible para recibir reservas</span>
+          </label>
+        </div>
+      </div>
+
+      <ui-campo
+        etiqueta="Descripción"
+        forId="hab-description"
+        [error]="errorDeCampo('description')"
+        ayuda="Características de la habitación o motivo si está fuera de servicio."
+      >
+        <textarea
+          id="hab-description"
+          rows="3"
+          class="input textarea"
+          [class.input--error]="!!errorDeCampo('description')"
+          formControlName="description"
+          (blur)="marcarInteraccion()"
+        ></textarea>
+      </ui-campo>
+
+      <div class="form-acciones">
+        <a [routerLink]="rutaRegreso()" class="btn btn--secundario">Cancelar</a>
+        <button type="submit" class="btn btn--primario" [disabled]="guardando()">
+          <i class="pi pi-check" aria-hidden="true"></i>
+          <span>
+            {{ guardando() ? 'Guardando...' : esEdicion() ? 'Guardar cambios' : 'Crear habitación' }}
+          </span>
+        </button>
+      </div>
+    </form>
+  </ui-panel>
+}

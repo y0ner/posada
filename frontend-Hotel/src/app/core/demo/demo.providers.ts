@@ -9,6 +9,11 @@ export interface OpcionesProveedoresDemo {
   recargarEnLogin?: () => void;
 }
 
+/** Resuelve la URL de inicio de sesión respetando el `<base href>` del documento. */
+export function resolverUrlLogin(baseUri: string = document.baseURI): string {
+  return new URL('login', baseUri).href;
+}
+
 /** Construye la lista de proveedores del modo demo; queda vacía si `activo` es `false`. */
 export function crearProveedoresDemo(
   activo: boolean,
@@ -23,7 +28,8 @@ export function crearProveedoresDemo(
       provide: REINICIO_DEMO,
       useFactory: (): ReinicioDemo => ({
         reiniciar(): void {
-          const recargar = opciones.recargarEnLogin ?? (() => window.location.assign('/login'));
+          const recargar =
+            opciones.recargarEnLogin ?? (() => window.location.assign(resolverUrlLogin()));
           if (opciones.almacen && opciones.limpiarSesion) {
             opciones.limpiarSesion();
             opciones.almacen.reiniciar();

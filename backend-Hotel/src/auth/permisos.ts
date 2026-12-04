@@ -91,6 +91,9 @@ export const PERMISOS: Record<string, readonly string[]> = {
   "GET /api/payments/:id": AMBOS_ROLES,
   "POST /api/payments": AMBOS_ROLES,
   "POST /api/payments/:id/void": AMBOS_ROLES,
+
+  // Tablero
+  "GET /api/dashboard": AMBOS_ROLES,
 };
 
 export function puedeAcceder(

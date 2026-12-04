@@ -363,7 +363,7 @@ import {
           </span>
           <span class="matriz-leyenda-item">
             <span class="matriz-muestra matriz-muestra--multiplicador" aria-hidden="true"></span>
-            <span>Sin tarifa fija: aplica base_price × price_multiplier (por multiplicador)</span>
+            <span>Sin tarifa fija: precio base de la habitación × multiplicador de la temporada</span>
           </span>
         </div>
       }
@@ -870,7 +870,7 @@ export class TarifasPage implements OnInit {
 
     this.confirmationService.confirm({
       header: 'Desactivar tarifa',
-      message: `Se desactivará la tarifa "${etiqueta}". En adelante esa combinación usará base_price × price_multiplier.`,
+      message: `Se desactivará la tarifa "${etiqueta}". En adelante esa combinación usará el precio base de la habitación × multiplicador de la temporada.`,
       icon: 'pi pi-exclamation-triangle',
       acceptLabel: 'Desactivar',
       rejectLabel: 'Cancelar',

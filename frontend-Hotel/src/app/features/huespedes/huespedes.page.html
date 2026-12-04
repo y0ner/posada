@@ -1,0 +1,185 @@
+<ui-encabezado-pagina
+  titulo="Huéspedes"
+  [resumen]="cargando() || error() ? [] : resumenEncabezado()"
+  etiquetaResumen="Resumen de huéspedes"
+/>
+
+<ui-panel tituloId="titulo-directorio">
+  <h2 id="titulo-directorio" class="sr-only">Directorio de huéspedes</h2>
+
+  <div class="toolbar">
+    <div class="toolbar-grupo toolbar-busqueda">
+      <div class="buscador buscador--grande">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <label for="buscar-huesped" class="sr-only">
+          Buscar huésped por nombre, documento o correo
+        </label>
+        <input
+          id="buscar-huesped"
+          type="search"
+          class="input"
+          [value]="consulta()"
+          (input)="alEscribirBusqueda($event)"
+          placeholder="Buscar por nombre, documento o correo…"
+          autocomplete="off"
+        />
+      </div>
+
+      <label for="filtro-nacionalidad" class="sr-only">Filtrar por nacionalidad</label>
+      <select
+        id="filtro-nacionalidad"
+        class="select filtro-nacionalidad"
+        [value]="nacionalidad()"
+        (change)="alCambiarNacionalidad($event)"
+      >
+        <option value="todas">Todas las nacionalidades</option>
+        @for (pais of nacionalidades(); track pais) {
+          <option [value]="pais">{{ pais }}</option>
+        }
+      </select>
+    </div>
+
+    <a routerLink="nuevo" class="btn btn--secundario">
+      <i class="pi pi-user-plus" aria-hidden="true"></i>
+      <span>Registrar huésped</span>
+    </a>
+  </div>
+
+  @if (cargando()) {
+    <div class="esqueleto-tabla" aria-busy="true" aria-label="Cargando directorio de huéspedes">
+      @for (fila of filasEsqueleto; track fila) {
+        <div class="esqueleto-fila">
+          <span class="esqueleto-bloque esqueleto-bloque--nombre"></span>
+          <span class="esqueleto-bloque esqueleto-bloque--doc"></span>
+          <span class="esqueleto-bloque esqueleto-bloque--corto"></span>
+          <span class="esqueleto-bloque esqueleto-bloque--estado"></span>
+        </div>
+      }
+    </div>
+  } @else if (error()) {
+    <div class="estado-error" role="alert">
+      <div class="mensaje-error">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <span>{{ error() }}</span>
+      </div>
+      <button type="button" class="btn btn--sm btn--secundario" (click)="cargarDirectorio()">
+        <i class="pi pi-refresh" aria-hidden="true"></i>
+        <span>Reintentar</span>
+      </button>
+    </div>
+  } @else if (filasFiltradas().length === 0) {
+    <ui-vacio
+      [mensaje]="
+        tieneFiltrosActivos()
+          ? 'No hay huéspedes que coincidan con la búsqueda o el filtro.'
+          : 'Aún no hay huéspedes registrados en este hotel.'
+      "
+      icono="pi-users"
+    >
+      @if (tieneFiltrosActivos()) {
+        <button type="button" class="btn btn--sm btn--secundario" (click)="limpiarFiltros()">
+          Limpiar filtros
+        </button>
+      } @else {
+        <a routerLink="nuevo" class="btn btn--sm btn--primario">Registrar huésped</a>
+      }
+    </ui-vacio>
+  } @else {
+    <div class="tabla-wrap" [class.tabla-wrap--buscando]="buscando()">
+      <table class="tabla tabla--responsiva">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Documento</th>
+            <th>Nacionalidad</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Última estancia</th>
+            <th>Estado actual</th>
+            <th class="num">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (fila of filasPagina(); track fila.cliente.id ?? fila.cliente.document) {
+            <tr>
+              <td data-label="Nombre">
+                <a [routerLink]="[fila.cliente.id]" class="huesped-nombre-link">
+                  <strong>{{ fila.nombreCompleto }}</strong>
+                </a>
+              </td>
+              <td data-label="Documento" class="num">
+                {{ fila.cliente.document || '—' }}
+              </td>
+              <td data-label="Nacionalidad">
+                {{ fila.cliente.nationality || '—' }}
+              </td>
+              <td data-label="Teléfono" class="num">
+                {{ fila.cliente.phone || '—' }}
+              </td>
+              <td data-label="Correo" class="huesped-correo">
+                {{ fila.cliente.email || '—' }}
+              </td>
+              <td data-label="Última estancia" class="fecha">
+                @if (fila.resumen.ultimaEstancia) {
+                  <span>
+                    {{ fila.resumen.ultimaEstancia | fechaCorta }}
+                    @if (fila.resumen.esProxima) {
+                      <span class="etiqueta-proxima"> (Próx.)</span>
+                    }
+                  </span>
+                } @else {
+                  <span class="texto-tenue">Sin estancias</span>
+                }
+              </td>
+              <td data-label="Estado actual">
+                <div class="estado-celda">
+                  <ui-insignia
+                    [estado]="fila.resumen.estadoInsignia"
+                    [texto]="fila.resumen.etiquetaEstado"
+                  />
+                  @if (fila.resumen.habitacionActual && fila.resumen.reservaActivaId) {
+                    <a
+                      [routerLink]="['/reservas', fila.resumen.reservaActivaId]"
+                      class="hab-enlace"
+                    >
+                      Hab. {{ fila.resumen.habitacionActual }}
+                    </a>
+                  }
+                </div>
+              </td>
+              <td data-label="Acción" class="num">
+                <a [routerLink]="[fila.cliente.id]" class="btn btn--sm btn--secundario">
+                  Ver ficha
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="paginacion">
+      <span>{{ textoPaginacion() }}</span>
+      <div class="toolbar-grupo">
+        <button
+          type="button"
+          class="btn btn--sm btn--secundario"
+          [disabled]="paginaActual() <= 1"
+          (click)="paginaAnterior()"
+        >
+          <i class="pi pi-chevron-left" aria-hidden="true"></i>
+          <span>Anterior</span>
+        </button>
+        <button
+          type="button"
+          class="btn btn--sm btn--secundario"
+          [disabled]="paginaActual() >= totalPaginas()"
+          (click)="paginaSiguiente()"
+        >
+          <span>Siguiente</span>
+          <i class="pi pi-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  }
+</ui-panel>

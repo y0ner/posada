@@ -1,0 +1,241 @@
+<ui-encabezado-pagina
+  [titulo]="nombreCompleto()"
+  [resumen]="cargando() ? [] : resumenEncabezado()"
+  etiquetaResumen="Resumen del huésped"
+>
+  <div acciones class="ficha-acciones">
+    <a routerLink="/huespedes" class="btn btn--secundario">
+      <i class="pi pi-arrow-left" aria-hidden="true"></i>
+      <span>Volver</span>
+    </a>
+
+    @if (cliente(); as actual) {
+      <a [routerLink]="['/huespedes', actual.id, 'editar']" class="btn btn--secundario">
+        <i class="pi pi-pencil" aria-hidden="true"></i>
+        <span>Editar</span>
+      </a>
+
+      @if (actual.status === 'ACTIVE') {
+        <button
+          type="button"
+          class="btn btn--secundario"
+          [disabled]="desactivando()"
+          (click)="confirmarDesactivacion()"
+        >
+          <i class="pi pi-ban" aria-hidden="true"></i>
+          <span>{{ desactivando() ? 'Desactivando...' : 'Desactivar' }}</span>
+        </button>
+
+        <a
+          routerLink="/reservas/nueva"
+          [queryParams]="{ cliente: actual.id }"
+          class="btn btn--primario"
+        >
+          <i class="pi pi-plus" aria-hidden="true"></i>
+          <span>Nueva reserva</span>
+        </a>
+      }
+    }
+  </div>
+</ui-encabezado-pagina>
+
+@if (cargando()) {
+  <div class="ficha-grid" aria-busy="true" aria-label="Cargando ficha del huésped">
+    <ui-panel titulo="Datos de contacto" icono="pi-id-card">
+      <div class="esqueleto-lista">
+        <span class="esqueleto-linea esqueleto-linea--larga"></span>
+        <span class="esqueleto-linea"></span>
+        <span class="esqueleto-linea esqueleto-linea--corta"></span>
+      </div>
+    </ui-panel>
+    <ui-panel titulo="Resumen financiero" icono="pi-wallet">
+      <div class="esqueleto-lista">
+        <span class="esqueleto-linea"></span>
+        <span class="esqueleto-linea esqueleto-linea--corta"></span>
+      </div>
+    </ui-panel>
+  </div>
+} @else if (error()) {
+  <ui-panel>
+    <div class="estado-error" role="alert">
+      <div class="mensaje-error">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <span>{{ error() }}</span>
+      </div>
+      <div class="toolbar-grupo">
+        <button type="button" class="btn btn--sm btn--secundario" (click)="cargarFicha()">
+          <i class="pi pi-refresh" aria-hidden="true"></i>
+          <span>Reintentar</span>
+        </button>
+        <a routerLink="/huespedes" class="btn btn--sm btn--secundario">Volver a huéspedes</a>
+      </div>
+    </div>
+  </ui-panel>
+} @else if (cliente(); as actual) {
+  <div class="ficha-grid">
+    <ui-panel titulo="Datos de contacto" icono="pi-id-card" tituloId="titulo-contacto">
+      <div acciones class="estado-insignias">
+        @if (!errorReservas()) {
+          <ui-insignia
+            [estado]="estadoHuesped().estadoInsignia"
+            [texto]="estadoHuesped().etiquetaEstado"
+          />
+        }
+        @if (actual.status === 'INACTIVE') {
+          <ui-insignia estado="CANCELLED" texto="Inactivo" />
+        }
+      </div>
+
+      <dl class="contacto-lista">
+        <div class="contacto-dato">
+          <dt>Documento</dt>
+          <dd class="num">{{ actual.document }}</dd>
+        </div>
+        <div class="contacto-dato">
+          <dt>Nacionalidad</dt>
+          <dd>{{ actual.nationality || 'Sin registrar' }}</dd>
+        </div>
+        <div class="contacto-dato">
+          <dt>Teléfono</dt>
+          <dd class="num">{{ actual.phone || 'Sin registrar' }}</dd>
+        </div>
+        <div class="contacto-dato">
+          <dt>Correo electrónico</dt>
+          <dd class="contacto-correo">{{ actual.email || 'Sin registrar' }}</dd>
+        </div>
+      </dl>
+    </ui-panel>
+
+    <ui-panel titulo="Resumen financiero" icono="pi-wallet" tituloId="titulo-finanzas">
+      @if (errorReservas()) {
+        <p class="nota-finanzas">
+          No disponible mientras no sea posible cargar las estancias del huésped.
+        </p>
+      } @else {
+        <div class="totales-caja">
+          <div class="totales-linea">
+            <span>Total en estancias</span>
+            <strong class="monto">{{ resumenFinanciero().totalEnEstancias | dinero }}</strong>
+          </div>
+          <div class="totales-linea">
+            <span>Total pagado</span>
+            <strong class="monto">{{ resumenFinanciero().totalPagado | dinero }}</strong>
+          </div>
+          <div
+            class="totales-linea totales-linea--saldo"
+            [class.totales-linea--alerta]="resumenFinanciero().saldoPendiente > 0"
+          >
+            <span>Saldo pendiente</span>
+            <strong class="monto">{{ resumenFinanciero().saldoPendiente | dinero }}</strong>
+          </div>
+        </div>
+        <p class="nota-finanzas">
+          Suma de todas las reservas no canceladas del huésped (incluye pasadas, en curso y próximas).
+        </p>
+      }
+    </ui-panel>
+  </div>
+
+  <div class="ficha-estancias">
+    <ui-panel
+      titulo="Estancias"
+      icono="pi-calendar"
+      [conteo]="reservas().length"
+      tituloId="titulo-estancias"
+    >
+      @if (errorReservas()) {
+        <div class="estado-error" role="alert">
+          <div class="mensaje-error">
+            <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+            <span>{{ errorReservas() }}</span>
+          </div>
+          <button type="button" class="btn btn--sm btn--secundario" (click)="cargarFicha()">
+            Reintentar
+          </button>
+        </div>
+      } @else if (reservas().length === 0) {
+        <ui-vacio
+          mensaje="Este huésped aún no tiene estancias registradas."
+          icono="pi-calendar"
+        >
+          @if (actual.status === 'ACTIVE') {
+            <a
+              routerLink="/reservas/nueva"
+              [queryParams]="{ cliente: actual.id }"
+              class="btn btn--sm btn--primario"
+            >
+              Crear primera reserva
+            </a>
+          }
+        </ui-vacio>
+      } @else {
+        <div class="tabla-wrap">
+          <table class="tabla tabla--responsiva">
+            <thead>
+              <tr>
+                <th>Reserva</th>
+                <th>Habitación</th>
+                <th>Fechas</th>
+                <th class="num">Noches</th>
+                <th>Estado</th>
+                <th>Pago</th>
+                <th class="num">Total</th>
+                <th class="num">Saldo</th>
+                <th class="num">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (reserva of reservas(); track reserva.id) {
+                <tr [class.fila--resaltada]="reserva.status !== 'CANCELLED' && reserva.balance > 0">
+                  <td data-label="Reserva" class="num">
+                    <a [routerLink]="['/reservas', reserva.id]" class="reserva-enlace">
+                      <strong>#R-{{ reserva.id }}</strong>
+                    </a>
+                  </td>
+                  <td data-label="Habitación">
+                    <span>
+                      Hab. {{ reserva.room?.number ?? reserva.room_id }}
+                      @if (reserva.room?.roomtype?.name) {
+                        <span class="texto-tenue"> · {{ reserva.room?.roomtype?.name }}</span>
+                      }
+                    </span>
+                  </td>
+                  <td data-label="Fechas" class="fecha">
+                    {{ reserva.start_date | fechaCorta }} — {{ reserva.end_date | fechaCorta }}
+                  </td>
+                  <td data-label="Noches" class="num">
+                    {{ reserva.nights }}
+                  </td>
+                  <td data-label="Estado">
+                    <ui-insignia [estado]="reserva.status" />
+                  </td>
+                  <td data-label="Pago">
+                    <ui-insignia [estado]="reserva.payment_status" />
+                  </td>
+                  <td data-label="Total" class="num monto">
+                    {{ reserva.total_amount | dinero }}
+                  </td>
+                  <td
+                    data-label="Saldo"
+                    class="num monto"
+                    [class.saldo-pendiente]="reserva.status !== 'CANCELLED' && reserva.balance > 0"
+                  >
+                    {{ reserva.status === 'CANCELLED' ? '—' : (reserva.balance | dinero) }}
+                  </td>
+                  <td data-label="Acción" class="num">
+                    <a
+                      [routerLink]="['/reservas', reserva.id]"
+                      class="btn btn--sm btn--secundario"
+                    >
+                      Ver reserva
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </ui-panel>
+  </div>
+}

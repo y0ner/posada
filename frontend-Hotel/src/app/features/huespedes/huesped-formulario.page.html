@@ -1,0 +1,202 @@
+<ui-encabezado-pagina [titulo]="tituloPagina()">
+  <div acciones class="form-acciones-top">
+    <a [routerLink]="rutaVolver()" class="btn btn--secundario">
+      <i class="pi pi-arrow-left" aria-hidden="true"></i>
+      <span>Volver</span>
+    </a>
+  </div>
+</ui-encabezado-pagina>
+
+@if (cargando()) {
+  <ui-panel titulo="Datos del huésped" icono="pi-user">
+    <div class="esqueleto-form" aria-busy="true" aria-label="Cargando datos del huésped">
+      <span class="esqueleto-campo"></span>
+      <span class="esqueleto-campo"></span>
+      <span class="esqueleto-campo"></span>
+    </div>
+  </ui-panel>
+} @else if (errorCarga()) {
+  <ui-panel>
+    <div class="estado-error" role="alert">
+      <div class="mensaje-error">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <span>{{ errorCarga() }}</span>
+      </div>
+      <div class="toolbar-grupo">
+        @if (clienteId()) {
+          <button
+            type="button"
+            class="btn btn--sm btn--secundario"
+            (click)="cargarCliente(clienteId()!)"
+          >
+            <i class="pi pi-refresh" aria-hidden="true"></i>
+            <span>Reintentar</span>
+          </button>
+        }
+        <a routerLink="/huespedes" class="btn btn--sm btn--secundario">Volver a huéspedes</a>
+      </div>
+    </div>
+  </ui-panel>
+} @else {
+  <ui-panel
+    [titulo]="modoEdicion() ? 'Información del huésped' : 'Nuevo registro'"
+    icono="pi-user-edit"
+    tituloId="titulo-form-huesped"
+  >
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="huesped-form" novalidate>
+      <div class="huesped-form-grid">
+        <ui-campo
+          etiqueta="Nombre"
+          forId="huesped-nombre"
+          [requerido]="true"
+          [error]="errorNombre()"
+        >
+          <input
+            id="huesped-nombre"
+            type="text"
+            formControlName="first_name"
+            class="input"
+            [class.input--error]="!!errorNombre()"
+            [attr.aria-invalid]="!!errorNombre()"
+            placeholder="Ej. Ana Lucía"
+            autocomplete="given-name"
+          />
+        </ui-campo>
+
+        <ui-campo
+          etiqueta="Apellido"
+          forId="huesped-apellido"
+          [requerido]="true"
+          [error]="errorApellido()"
+        >
+          <input
+            id="huesped-apellido"
+            type="text"
+            formControlName="last_name"
+            class="input"
+            [class.input--error]="!!errorApellido()"
+            [attr.aria-invalid]="!!errorApellido()"
+            placeholder="Ej. Barros"
+            autocomplete="family-name"
+          />
+        </ui-campo>
+
+        <ui-campo
+          etiqueta="Documento"
+          forId="huesped-documento"
+          [requerido]="true"
+          ayuda="Cédula, pasaporte u otro documento de identidad único por hotel."
+          [error]="errorDocumento()"
+        >
+          <input
+            id="huesped-documento"
+            type="text"
+            formControlName="document"
+            class="input"
+            [class.input--error]="!!errorDocumento()"
+            [attr.aria-invalid]="!!errorDocumento()"
+            placeholder="Ej. CC-1118542910"
+          />
+        </ui-campo>
+
+        <ui-campo
+          etiqueta="Nacionalidad"
+          forId="huesped-nacionalidad"
+          [error]="errorNacionalidad()"
+        >
+          <input
+            id="huesped-nacionalidad"
+            type="text"
+            formControlName="nationality"
+            class="input"
+            list="nacionalidades-sugeridas"
+            [class.input--error]="!!errorNacionalidad()"
+            [attr.aria-invalid]="!!errorNacionalidad()"
+            placeholder="Ej. Colombia"
+            autocomplete="country-name"
+          />
+          <datalist id="nacionalidades-sugeridas">
+            @for (pais of nacionalidadesSugeridas; track pais) {
+              <option [value]="pais"></option>
+            }
+          </datalist>
+        </ui-campo>
+
+        <ui-campo etiqueta="Teléfono" forId="huesped-telefono" [error]="errorTelefono()">
+          <input
+            id="huesped-telefono"
+            type="tel"
+            formControlName="phone"
+            class="input"
+            [class.input--error]="!!errorTelefono()"
+            [attr.aria-invalid]="!!errorTelefono()"
+            placeholder="Ej. +57 314 555 0142"
+            autocomplete="tel"
+          />
+        </ui-campo>
+
+        <ui-campo
+          etiqueta="Correo electrónico"
+          forId="huesped-correo"
+          ayuda="Opcional; si lo ingresas debe tener un formato válido."
+          [error]="errorCorreo()"
+        >
+          <input
+            id="huesped-correo"
+            type="email"
+            formControlName="email"
+            class="input"
+            [class.input--error]="!!errorCorreo()"
+            [attr.aria-invalid]="!!errorCorreo()"
+            placeholder="Ej. huesped@correo.com"
+            autocomplete="email"
+          />
+        </ui-campo>
+      </div>
+
+      @if (errorGeneral()) {
+        <div class="mensaje-error" role="alert">
+          <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+          <span>{{ errorGeneral() }}</span>
+        </div>
+      }
+
+      <div class="huesped-form-pie">
+        <div class="toolbar-grupo">
+          <button type="submit" class="btn btn--primario" [disabled]="guardando() || desactivando()">
+            <i
+              class="pi"
+              [class.pi-spin]="guardando()"
+              [class.pi-spinner]="guardando()"
+              [class.pi-check]="!guardando()"
+              aria-hidden="true"
+            ></i>
+            <span>
+              {{
+                guardando()
+                  ? 'Guardando...'
+                  : modoEdicion()
+                    ? 'Guardar cambios'
+                    : 'Registrar huésped'
+              }}
+            </span>
+          </button>
+
+          <a [routerLink]="rutaVolver()" class="btn btn--secundario">Cancelar</a>
+        </div>
+
+        @if (modoEdicion() && clienteActual()?.status === 'ACTIVE') {
+          <button
+            type="button"
+            class="btn btn--alerta"
+            [disabled]="guardando() || desactivando()"
+            (click)="confirmarDesactivacion()"
+          >
+            <i class="pi pi-ban" aria-hidden="true"></i>
+            <span>{{ desactivando() ? 'Desactivando...' : 'Desactivar huésped' }}</span>
+          </button>
+        }
+      </div>
+    </form>
+  </ui-panel>
+}

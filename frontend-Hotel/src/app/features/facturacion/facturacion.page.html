@@ -1,0 +1,550 @@
+<ui-encabezado-pagina
+  titulo="Facturación"
+  [resumen]="resumenEncabezado()"
+  etiquetaResumen="Resumen de facturación"
+>
+  <div acciones class="toolbar-grupo facturacion-acciones">
+    <label for="periodo-facturacion" class="sr-only">Periodo de facturación</label>
+    <select
+      id="periodo-facturacion"
+      class="select select--auto"
+      [ngModel]="periodoSeleccionado()"
+      (ngModelChange)="cambiarPeriodo($event)"
+    >
+      <option value="este_mes">Este mes ({{ etiquetaMesActual }})</option>
+      <option value="mes_anterior">Mes anterior ({{ etiquetaMesAnterior }})</option>
+      <option value="rango">Rango personalizado</option>
+    </select>
+
+    <button
+      type="button"
+      class="btn btn--primario"
+      [disabled]="(cargando() && !datosCargados()) || (!!errorCarga() && !datosCargados())"
+      (click)="abrirDialogoPago()"
+    >
+      <i class="pi pi-plus" aria-hidden="true"></i>
+      <span>Registrar pago</span>
+    </button>
+  </div>
+</ui-encabezado-pagina>
+
+@if (periodoSeleccionado() === 'rango') {
+  <section class="panel rango-panel" aria-label="Filtro por rango de fechas">
+    <div class="rango-grid">
+      <ui-campo etiqueta="Desde" forId="filtro-desde">
+        <input
+          id="filtro-desde"
+          type="date"
+          class="input"
+          [ngModel]="rangoDesde()"
+          (ngModelChange)="rangoDesde.set($event)"
+        />
+      </ui-campo>
+
+      <ui-campo etiqueta="Hasta" forId="filtro-hasta" [error]="errorRangoFechas()">
+        <input
+          id="filtro-hasta"
+          type="date"
+          class="input"
+          [class.input--error]="!!errorRangoFechas()"
+          [attr.aria-invalid]="!!errorRangoFechas()"
+          [ngModel]="rangoHasta()"
+          (ngModelChange)="rangoHasta.set($event)"
+        />
+      </ui-campo>
+
+      <div class="rango-boton-wrap">
+        <button type="button" class="btn btn--secundario" (click)="aplicarRangoPersonalizado()">
+          <i class="pi pi-filter" aria-hidden="true"></i>
+          <span>Aplicar rango</span>
+        </button>
+      </div>
+    </div>
+  </section>
+}
+
+@if (cargando() && !datosCargados()) {
+  <div class="metodos-barra" aria-hidden="true">
+    @for (item of [1, 2, 3, 4]; track item) {
+      <div class="metodo-celda">
+        <div class="esqueleto-bloque">
+          <div class="esqueleto esqueleto--texto"></div>
+          <div class="esqueleto esqueleto--monto"></div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <ui-panel titulo="Pagos del periodo" icono="pi-list" tituloId="titulo-pagos-cargando">
+    <div class="esqueleto-tabla" role="status" aria-label="Cargando movimientos de facturación">
+      @for (fila of [1, 2, 3, 4, 5]; track fila) {
+        <div class="esqueleto esqueleto--fila"></div>
+      }
+    </div>
+  </ui-panel>
+} @else if (errorCarga() && !datosCargados()) {
+  <ui-panel titulo="Facturación" icono="pi-exclamation-triangle" tituloId="titulo-error-carga">
+    <div class="estado-error" role="alert">
+      <div class="mensaje-error">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <span>{{ errorCarga() }}</span>
+      </div>
+      <button type="button" class="btn btn--secundario" (click)="cargarDatos()">
+        <i class="pi pi-refresh" aria-hidden="true"></i>
+        <span>Reintentar</span>
+      </button>
+    </div>
+  </ui-panel>
+} @else {
+  @if (errorCarga()) {
+    <div class="aviso-error-inline" role="alert">
+      <div class="mensaje-error">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <span>{{ errorCarga() }}</span>
+      </div>
+      <button type="button" class="btn btn--sm btn--secundario" (click)="cargarDatos()">
+        Reintentar
+      </button>
+    </div>
+  }
+
+  <div class="metodos-barra" [attr.aria-label]="'Totales por método en ' + etiquetaPeriodoActual()">
+    <div class="metodo-celda">
+      <div>
+        <span>
+          Transferencia ({{ totalesPeriodo().conteos.TRANSFER }}
+          {{ totalesPeriodo().conteos.TRANSFER === 1 ? 'pago' : 'pagos' }})
+        </span>
+        <strong class="num">{{ totalesPeriodo().TRANSFER | dinero }}</strong>
+      </div>
+      <i class="pi pi-building-columns metodo-icono" aria-hidden="true"></i>
+    </div>
+
+    <div class="metodo-celda">
+      <div>
+        <span>
+          Tarjeta ({{ totalesPeriodo().conteos.CARD }}
+          {{ totalesPeriodo().conteos.CARD === 1 ? 'pago' : 'pagos' }})
+        </span>
+        <strong class="num">{{ totalesPeriodo().CARD | dinero }}</strong>
+      </div>
+      <i class="pi pi-credit-card metodo-icono" aria-hidden="true"></i>
+    </div>
+
+    <div class="metodo-celda">
+      <div>
+        <span>
+          Efectivo ({{ totalesPeriodo().conteos.CASH }}
+          {{ totalesPeriodo().conteos.CASH === 1 ? 'pago' : 'pagos' }})
+        </span>
+        <strong class="num">{{ totalesPeriodo().CASH | dinero }}</strong>
+      </div>
+      <i class="pi pi-money-bill metodo-icono" aria-hidden="true"></i>
+    </div>
+
+    <div class="metodo-celda metodo-celda--total">
+      <div>
+        <span>
+          Total {{ etiquetaPeriodoActual() }} ({{ totalesPeriodo().conteos.total }}
+          {{ totalesPeriodo().conteos.total === 1 ? 'activo' : 'activos' }})
+        </span>
+        <strong class="num">{{ totalesPeriodo().total | dinero }}</strong>
+      </div>
+      <i class="pi pi-receipt metodo-icono" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <div class="facturacion-apilado">
+    <ui-panel
+      titulo="Pagos del periodo"
+      icono="pi-list"
+      [conteo]="'(' + etiquetaPeriodoActual() + ' · ' + filasPagosVisibles().length + ')'"
+      tituloId="titulo-pagos"
+    >
+      <div class="toolbar">
+        <div class="filtros-pills" role="group" aria-label="Filtrar pagos por método">
+          @for (opcion of opcionesMetodo; track opcion.valor) {
+            <button
+              type="button"
+              class="filtro-pill"
+              [class.filtro-pill--activo]="filtroMetodo() === opcion.valor"
+              [attr.aria-pressed]="filtroMetodo() === opcion.valor"
+              (click)="filtroMetodo.set(opcion.valor)"
+            >
+              {{ opcion.etiqueta }}
+            </button>
+          }
+        </div>
+
+        <div class="filtros-pills" role="group" aria-label="Filtrar pagos por estado">
+          @for (opcion of opcionesEstado; track opcion.valor) {
+            <button
+              type="button"
+              class="filtro-pill"
+              [class.filtro-pill--activo]="filtroEstado() === opcion.valor"
+              [attr.aria-pressed]="filtroEstado() === opcion.valor"
+              (click)="filtroEstado.set(opcion.valor)"
+            >
+              {{ opcion.etiqueta }}
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (filasPagosVisibles().length === 0) {
+        <ui-vacio
+          icono="pi-receipt"
+          mensaje="No hay pagos registrados para los filtros seleccionados."
+        />
+      } @else {
+        <div class="tabla-wrap">
+          <table class="tabla tabla--responsiva">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Reserva</th>
+                <th>Huésped</th>
+                <th>Habitación</th>
+                <th>Método</th>
+                <th>Referencia</th>
+                <th class="num">Monto</th>
+                <th>Estado</th>
+                <th class="col-acciones">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (fila of filasPagosVisibles(); track fila.pago.id) {
+                <tr [class.fila--anulada]="fila.estaAnulado">
+                  <td data-label="Fecha" class="fecha">{{ fila.pago.payment_date | fechaCorta }}</td>
+                  <td data-label="Reserva" class="num">
+                    <a [routerLink]="['/reservas', fila.reservaId]" class="enlace-reserva">
+                      <strong>#R-{{ fila.reservaId }}</strong>
+                    </a>
+                  </td>
+                  <td data-label="Huésped">
+                    @if (fila.huespedId) {
+                      <a [routerLink]="['/huespedes', fila.huespedId]">{{ fila.huespedNombre }}</a>
+                    } @else {
+                      <span>{{ fila.huespedNombre }}</span>
+                    }
+                  </td>
+                  <td data-label="Habitación" class="num">
+                    {{ fila.habitacionNumero ? 'Hab. ' + fila.habitacionNumero : '—' }}
+                  </td>
+                  <td data-label="Método">{{ fila.metodoEtiqueta }}</td>
+                  <td data-label="Referencia" class="referencia-celda">
+                    {{ fila.pago.reference || '—' }}
+                  </td>
+                  <td data-label="Monto" class="num">
+                    <span [class.monto-anulado]="fila.estaAnulado">
+                      {{ fila.pago.amount | dinero }}
+                    </span>
+                  </td>
+                  <td data-label="Estado">
+                    <ui-insignia
+                      [estado]="fila.estaAnulado ? 'CANCELLED' : 'PAID'"
+                      [texto]="fila.estaAnulado ? 'Anulado' : 'Activo'"
+                    />
+                  </td>
+                  <td data-label="Acciones" class="col-acciones">
+                    @if (!fila.estaAnulado) {
+                      <button
+                        type="button"
+                        class="btn btn--sm btn--secundario"
+                        [disabled]="anulandoId() !== null"
+                        [attr.aria-label]="
+                          'Anular pago de ' + (fila.pago.amount | dinero) + ' de reserva #R-' + fila.reservaId
+                        "
+                        (click)="confirmarAnularPago(fila)"
+                      >
+                        Anular
+                      </button>
+                    } @else {
+                      <span class="texto-suave">—</span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+            <tfoot>
+              <tr class="tabla-pie-totales">
+                <td colspan="6" data-label="">
+                  Total activos visibles ({{ totalesVisibles().conteos.total }}
+                  {{ totalesVisibles().conteos.total === 1 ? 'pago' : 'pagos' }})
+                </td>
+                <td class="num" data-label="">
+                  <strong>{{ totalesVisibles().total | dinero }}</strong>
+                </td>
+                <td colspan="2" data-label=""></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      }
+    </ui-panel>
+
+    <ui-panel
+      titulo="Cuentas por cobrar"
+      icono="pi-clock"
+      [conteo]="'(' + cuentasPorCobrar().length + ')'"
+      tituloId="titulo-cuentas-cobrar"
+    >
+      <div acciones class="cuentas-resumen-total">
+        <span>Total por cobrar:</span>
+        <strong class="num">{{ totalCuentasPorCobrar() | dinero }}</strong>
+      </div>
+
+      @if (cuentasPorCobrar().length === 0) {
+        <ui-vacio
+          icono="pi-check-circle"
+          mensaje="No hay reservas con saldo pendiente por cobrar."
+        />
+      } @else {
+        <div class="tabla-wrap">
+          <table class="tabla tabla--responsiva">
+            <thead>
+              <tr>
+                <th>Salida</th>
+                <th>Reserva</th>
+                <th>Huésped</th>
+                <th>Habitación</th>
+                <th>Estado</th>
+                <th class="num">Total</th>
+                <th class="num">Saldo</th>
+                <th class="col-acciones">Cobro</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (reserva of cuentasPorCobrarVisibles(); track reserva.id) {
+                <tr>
+                  <td data-label="Salida" class="fecha">{{ reserva.end_date | fechaCorta }}</td>
+                  <td data-label="Reserva" class="num">
+                    <a [routerLink]="['/reservas', reserva.id]" class="enlace-reserva">
+                      <strong>#R-{{ reserva.id }}</strong>
+                    </a>
+                  </td>
+                  <td data-label="Huésped">
+                    @if (reserva.client?.id) {
+                      <a [routerLink]="['/huespedes', reserva.client!.id]">
+                        {{ nombreHuesped(reserva) }}
+                      </a>
+                    } @else {
+                      <span>{{ nombreHuesped(reserva) }}</span>
+                    }
+                  </td>
+                  <td data-label="Habitación" class="num">
+                    {{ reserva.room ? 'Hab. ' + reserva.room.number : '—' }}
+                  </td>
+                  <td data-label="Estado">
+                    <ui-insignia [estado]="reserva.status" />
+                  </td>
+                  <td data-label="Total" class="num">{{ reserva.total_amount | dinero }}</td>
+                  <td data-label="Saldo" class="num">
+                    <strong class="saldo-pendiente">{{ reserva.balance | dinero }}</strong>
+                  </td>
+                  <td data-label="" class="col-acciones">
+                    <a
+                      [routerLink]="['/reservas', reserva.id]"
+                      [queryParams]="{ accion: 'cobrar' }"
+                      [attr.aria-label]="'Cobrar saldo pendiente de reserva #R-' + reserva.id"
+                      class="btn btn--sm btn--primario"
+                    >
+                      <i class="pi pi-wallet" aria-hidden="true"></i>
+                      <span>Cobrar</span>
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (hayMasCuentasPorCobrar()) {
+          <div class="paginacion cuentas-pie">
+            <span>
+              Mostrando {{ cuentasPorCobrarVisibles().length }} de {{ cuentasPorCobrar().length }}
+            </span>
+            <button
+              type="button"
+              class="btn btn--secundario btn--sm"
+              [attr.aria-expanded]="mostrarTodasCuentas()"
+              (click)="alternarMostrarTodasCuentas()"
+            >
+              <i
+                [class]="mostrarTodasCuentas() ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
+                aria-hidden="true"
+              ></i>
+              <span>
+                {{
+                  mostrarTodasCuentas()
+                    ? 'Ver menos'
+                    : 'Ver todas (' + cuentasPorCobrar().length + ')'
+                }}
+              </span>
+            </button>
+          </div>
+        }
+      }
+    </ui-panel>
+  </div>
+}
+
+<p-dialog
+  header="Registrar pago"
+  [visible]="dialogoPagoAbierto()"
+  (visibleChange)="alCambiarVisibilidadDialogo($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: 'min(540px, 95vw)' }"
+>
+  @if (reservasConSaldo().length === 0) {
+    <ui-vacio
+      icono="pi-check-circle"
+      mensaje="No hay reservas con saldo pendiente para registrar un pago."
+    />
+  } @else {
+    <form class="form-grid" [formGroup]="pagoForm" (ngSubmit)="submitPago()" novalidate>
+      <ui-campo etiqueta="Buscar reserva (número o huésped)" forId="buscar-reserva-pago">
+        <div class="buscador buscador--dialogo">
+          <i class="pi pi-search" aria-hidden="true"></i>
+          <input
+            id="buscar-reserva-pago"
+            type="search"
+            class="input"
+            [ngModel]="busquedaReserva()"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="actualizarBusquedaReserva($event)"
+            placeholder="Ej. 2016, 304 o nombre del huésped"
+          />
+        </div>
+      </ui-campo>
+
+      <ui-campo
+        etiqueta="Reserva con saldo"
+        forId="pago-reserva"
+        [requerido]="true"
+        [error]="errorReserva()"
+      >
+        <select
+          id="pago-reserva"
+          class="select"
+          [class.input--error]="!!errorReserva()"
+          [attr.aria-invalid]="!!errorReserva()"
+          formControlName="reservation_id"
+          (change)="alCambiarReservaSeleccionada()"
+        >
+          @if (reservasFiltradasDialogo().length === 0) {
+            <option [ngValue]="null" disabled>Sin coincidencias para la búsqueda</option>
+          } @else {
+            @for (reserva of reservasFiltradasDialogo(); track reserva.id) {
+              <option [ngValue]="reserva.id">
+                #R-{{ reserva.id }} · Hab. {{ reserva.room?.number ?? '—' }} —
+                {{ nombreHuesped(reserva) }} ({{ reserva.balance | dinero }})
+              </option>
+            }
+          }
+        </select>
+      </ui-campo>
+
+      @if (reservaSeleccionadaDialogo(); as seleccionada) {
+        <div class="pago-resumen">
+          <div class="pago-resumen-fila">
+            <span>Reserva seleccionada</span>
+            <strong>#R-{{ seleccionada.id }} · Hab. {{ seleccionada.room?.number ?? '—' }}</strong>
+          </div>
+          <div class="pago-resumen-fila">
+            <span>Huésped (salida {{ seleccionada.end_date | fechaCorta }})</span>
+            <strong>{{ nombreHuesped(seleccionada) }}</strong>
+          </div>
+          <div class="pago-resumen-fila">
+            <span>Total estadía + consumos</span>
+            <span class="num">{{ seleccionada.total_amount | dinero }}</span>
+          </div>
+          <div class="pago-resumen-fila">
+            <span>Abonado previamente</span>
+            <span class="num">{{ seleccionada.paid_amount | dinero }}</span>
+          </div>
+          <div class="pago-resumen-fila pago-resumen-fila--saldo">
+            <strong>Saldo por cobrar</strong>
+            <strong class="num saldo-pendiente">{{ seleccionada.balance | dinero }}</strong>
+          </div>
+        </div>
+      }
+
+      <ui-campo
+        etiqueta="Método de pago"
+        forId="pago-metodo"
+        [requerido]="true"
+        [error]="errorMetodo()"
+      >
+        <select
+          id="pago-metodo"
+          class="select"
+          [class.input--error]="!!errorMetodo()"
+          [attr.aria-invalid]="!!errorMetodo()"
+          formControlName="method"
+        >
+          <option value="CASH">Efectivo</option>
+          <option value="CARD">Tarjeta</option>
+          <option value="TRANSFER">Transferencia</option>
+        </select>
+      </ui-campo>
+
+      <ui-campo
+        etiqueta="Monto a recibir (COP)"
+        forId="pago-monto"
+        [requerido]="true"
+        [error]="errorMonto()"
+      >
+        <input
+          id="pago-monto"
+          type="number"
+          class="input"
+          [class.input--error]="!!errorMonto()"
+          [attr.aria-invalid]="!!errorMonto()"
+          formControlName="amount"
+          min="0.01"
+          step="any"
+        />
+      </ui-campo>
+
+      <ui-campo
+        etiqueta="Referencia / Observación"
+        forId="pago-referencia"
+        [error]="errorReferencia()"
+      >
+        <input
+          id="pago-referencia"
+          type="text"
+          class="input"
+          [class.input--error]="!!errorReferencia()"
+          [attr.aria-invalid]="!!errorReferencia()"
+          formControlName="reference"
+          placeholder="Ej. Aprobación datáfono #4419"
+        />
+      </ui-campo>
+
+      @if (errorGeneralDialogo()) {
+        <div class="mensaje-error" role="alert">
+          <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+          <span>{{ errorGeneralDialogo() }}</span>
+        </div>
+      }
+
+      <div class="dialogo-acciones">
+        <button type="button" class="btn btn--secundario" (click)="cerrarDialogoPago()">
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="btn btn--primario"
+          [disabled]="guardandoPago() || !reservaSeleccionadaDialogo()"
+        >
+          <i class="pi pi-check" aria-hidden="true"></i>
+          <span>{{ guardandoPago() ? 'Registrando...' : 'Registrar pago' }}</span>
+        </button>
+      </div>
+    </form>
+  }
+</p-dialog>

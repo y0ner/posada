@@ -1,0 +1,147 @@
+.catalogo-acciones {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.catalogo-esqueleto {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.catalogo-error-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: var(--radio-control);
+  border: 1px solid var(--estado-sale);
+  background: var(--estado-sale-suave);
+  color: var(--estado-sale-texto);
+  font-size: 14px;
+}
+
+.catalogo-error-texto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.catalogo-drawer-error {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radio-control);
+  border: 1px solid var(--estado-sale);
+  background: var(--estado-sale-suave);
+  color: var(--estado-sale-texto);
+  font-size: 13.5px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.catalogo-drawer-error .pi {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.catalogo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.catalogo-form-fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.catalogo-checkbox-fila {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  font-size: 14px;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.catalogo-checkbox-fila input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--laton);
+  cursor: pointer;
+}
+
+.catalogo-drawer-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 12px;
+  margin-top: 6px;
+  border-top: 1px solid var(--borde);
+}
+
+.catalogo-drawer-pie--con-extra {
+  justify-content: space-between;
+}
+
+.catalogo-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.catalogo-subdato {
+  display: block;
+  font-size: 12px;
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.catalogo-estrellas {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--estado-llega-texto);
+  font-size: 13px;
+}
+
+.catalogo-nombre-tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.catalogo-celda-grupo {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+@media (max-width: 560px) {
+  .catalogo-form-fila {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogo-acciones {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .catalogo-acciones .btn,
+  .toolbar .btn,
+  .catalogo-drawer-pie .btn,
+  .filtro-pill {
+    min-height: 44px;
+  }
+}

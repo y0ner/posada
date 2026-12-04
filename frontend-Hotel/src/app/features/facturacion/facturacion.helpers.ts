@@ -1,6 +1,6 @@
 import { formatDateOnly } from '../../core/utils/fecha';
 import { PaymentMethod } from '../../models/Payment';
-import { ReservationResponseI } from '../../models/Reservation';
+import { ReservationResponseI, ReservationStatus } from '../../models/Reservation';
 import { PaymentDetalleApi } from './facturacion.api';
 
 export type PeriodoFiltro = 'este_mes' | 'mes_anterior' | 'rango';
@@ -56,6 +56,12 @@ const ETIQUETAS_METODO: Record<PaymentMethod, string> = {
   CARD: 'Tarjeta',
   TRANSFER: 'Transferencia'
 };
+
+const ESTADOS_POR_COBRAR: ReadonlySet<ReservationStatus> = new Set([
+  'PENDING',
+  'CONFIRMED',
+  'CHECKED_IN'
+]);
 
 function redondear(valor: number): number {
   return Math.round(valor * 100) / 100;
@@ -145,30 +151,20 @@ export function calcularTotalesPorMetodo(pagos: readonly PaymentDetalleApi[]): T
 }
 
 /**
- * Calcula el saldo pendiente de las reservas en casa (`CHECKED_IN`) y por llegar (`CONFIRMED`).
- */
-export function calcularSaldoHospedaje(reservas: readonly ReservationResponseI[]): number {
-  let suma = 0;
-  for (const reserva of reservas) {
-    if (reserva.status !== 'CHECKED_IN' && reserva.status !== 'CONFIRMED') {
-      continue;
-    }
-    const saldo = Number(reserva.balance);
-    if (Number.isFinite(saldo) && saldo > 0) {
-      suma += saldo;
-    }
-  }
-  return redondear(suma);
-}
-
-/**
- * Filtra reservas no canceladas con `balance > 0` y las ordena por fecha de salida ascendente.
+ * Filtra reservas por cobrar (`PENDING`, `CONFIRMED` y `CHECKED_IN`) con `balance > 0`
+ * y las ordena por fecha de salida ascendente.
  */
 export function obtenerCuentasPorCobrar(
   reservas: readonly ReservationResponseI[]
 ): ReservationResponseI[] {
   return reservas
-    .filter((r) => r.status !== 'CANCELLED' && Number(r.balance) > 0)
+    .filter((r) => {
+      if (!ESTADOS_POR_COBRAR.has(r.status)) {
+        return false;
+      }
+      const saldo = Number(r.balance);
+      return Number.isFinite(saldo) && saldo > 0;
+    })
     .slice()
     .sort((a, b) => {
       const salidaA = formatDateOnly(a.end_date);
@@ -178,6 +174,17 @@ export function obtenerCuentasPorCobrar(
       }
       return a.id - b.id;
     });
+}
+
+/**
+ * Suma el saldo pendiente de las reservas por cobrar (`PENDING`, `CONFIRMED` y `CHECKED_IN`).
+ */
+export function calcularSaldoPorCobrar(reservas: readonly ReservationResponseI[]): number {
+  let suma = 0;
+  for (const reserva of obtenerCuentasPorCobrar(reservas)) {
+    suma += Number(reserva.balance);
+  }
+  return redondear(suma);
 }
 
 /**

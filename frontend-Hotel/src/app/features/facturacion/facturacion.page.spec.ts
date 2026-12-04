@@ -11,7 +11,7 @@ import { PosadaPreset } from '../../tema/posada.preset';
 import { PaymentDetalleApi } from './facturacion.api';
 import {
   calcularRangoPeriodo,
-  calcularSaldoHospedaje,
+  calcularSaldoPorCobrar,
   calcularTotalesPorMetodo,
   filtrarPagos,
   filtrarReservasConSaldo,
@@ -104,18 +104,19 @@ describe('facturacion.helpers', () => {
     });
   });
 
-  it('filtra cuentas por cobrar solo con saldo > 0 y no canceladas, ordenadas por salida', () => {
+  it('filtra cuentas por cobrar en PENDING, CONFIRMED y CHECKED_IN con saldo > 0, ordenadas por salida', () => {
     const reservas: ReservationResponseI[] = [
       crearReserva({ id: 1, status: 'CHECKED_IN', balance: 0, payment_status: 'PAID', end_date: '2026-12-04' }),
       crearReserva({ id: 2, status: 'CONFIRMED', balance: 540000, end_date: '2026-12-08' }),
       crearReserva({ id: 3, status: 'CANCELLED', balance: 300000, end_date: '2026-12-03' }),
       crearReserva({ id: 4, status: 'CHECKED_IN', balance: 186000, end_date: '2026-12-05' }),
-      crearReserva({ id: 5, status: 'PENDING', balance: 250000, end_date: '2026-12-06' })
+      crearReserva({ id: 5, status: 'PENDING', balance: 250000, end_date: '2026-12-06' }),
+      crearReserva({ id: 6, status: 'CHECKED_OUT', balance: 120000, end_date: '2026-12-02' })
     ];
 
     const cuentas = obtenerCuentasPorCobrar(reservas);
     expect(cuentas.map((r) => r.id)).toEqual([4, 5, 2]);
-    expect(calcularSaldoHospedaje(reservas)).toBe(726000);
+    expect(calcularSaldoPorCobrar(reservas)).toBe(976000);
   });
 
   it('filtra reservas con saldo por número de reserva, habitación o nombre del huésped', () => {
@@ -282,6 +283,12 @@ describe('FacturacionPage', () => {
         balance: 186000
       }),
       crearReserva({
+        id: 2045,
+        status: 'PENDING',
+        end_date: '2026-12-06',
+        balance: 350000
+      }),
+      crearReserva({
         id: 2035,
         status: 'CHECKED_OUT',
         end_date: '2026-12-03',
@@ -307,14 +314,78 @@ describe('FacturacionPage', () => {
 
     const resumenLinea = host.querySelector('.resumen-linea')?.textContent ?? '';
     expect(resumenLinea).toContain('$ 1.194.000');
-    expect(resumenLinea).toContain('$ 1.266.000');
+    expect(resumenLinea).toContain('$ 1.616.000');
+    expect(resumenLinea).toContain('por cobrar');
+
+    const totalLista = host.querySelector('.cuentas-resumen-total')?.textContent ?? '';
+    expect(totalLista).toContain('$ 1.616.000');
 
     const enlacesCobrar = Array.from(
       host.querySelectorAll('a')
     ).filter((a) => a.textContent?.includes('Cobrar'));
-    expect(enlacesCobrar.length).toBe(2);
+    expect(enlacesCobrar.length).toBe(3);
     expect(enlacesCobrar[0].getAttribute('href')).toContain('/reservas/2016?accion=cobrar');
-    expect(enlacesCobrar[1].getAttribute('href')).toContain('/reservas/2041?accion=cobrar');
+    expect(enlacesCobrar[1].getAttribute('href')).toContain('/reservas/2045?accion=cobrar');
+    expect(enlacesCobrar[2].getAttribute('href')).toContain('/reservas/2041?accion=cobrar');
+    expect(host.querySelector('.cuentas-pie')).toBeNull();
+  });
+
+  it('muestra las primeras 10 cuentas por cobrar por fecha de salida y alterna Ver todas / Ver menos', () => {
+    const fixture = configurar();
+    const host = fixture.nativeElement as HTMLElement;
+
+    const estados: Array<'PENDING' | 'CONFIRMED' | 'CHECKED_IN'> = [
+      'PENDING',
+      'CONFIRMED',
+      'CHECKED_IN'
+    ];
+    const reservas: ReservationResponseI[] = Array.from({ length: 15 }, (_, idx) => {
+      const orden = 15 - idx;
+      const dia = String(orden).padStart(2, '0');
+      return crearReserva({
+        id: 3000 + orden,
+        status: estados[idx % estados.length],
+        end_date: `2026-12-${dia}`,
+        balance: 100000
+      });
+    });
+
+    responderCargaInicial([], reservas);
+    fixture.detectChanges();
+
+    const enlacesIniciales = Array.from(
+      host.querySelectorAll('a')
+    ).filter((a) => a.textContent?.includes('Cobrar'));
+    expect(enlacesIniciales.length).toBe(10);
+    expect(enlacesIniciales[0].getAttribute('href')).toContain('/reservas/3001?accion=cobrar');
+    expect(enlacesIniciales[9].getAttribute('href')).toContain('/reservas/3010?accion=cobrar');
+
+    const pie = host.querySelector('.cuentas-pie');
+    expect(pie?.textContent).toContain('Mostrando 10 de 15');
+    const botonToggle = pie?.querySelector('button') as HTMLButtonElement;
+    expect(botonToggle.textContent).toContain('Ver todas (15)');
+    expect(botonToggle.getAttribute('aria-expanded')).toBe('false');
+
+    botonToggle.click();
+    fixture.detectChanges();
+
+    const enlacesExpandido = Array.from(
+      host.querySelectorAll('a')
+    ).filter((a) => a.textContent?.includes('Cobrar'));
+    expect(enlacesExpandido.length).toBe(15);
+    expect(enlacesExpandido[14].getAttribute('href')).toContain('/reservas/3015?accion=cobrar');
+    expect(pie?.textContent).toContain('Mostrando 15 de 15');
+    expect(botonToggle.textContent).toContain('Ver menos');
+    expect(botonToggle.getAttribute('aria-expanded')).toBe('true');
+
+    botonToggle.click();
+    fixture.detectChanges();
+
+    const enlacesContraido = Array.from(
+      host.querySelectorAll('a')
+    ).filter((a) => a.textContent?.includes('Cobrar'));
+    expect(enlacesContraido.length).toBe(10);
+    expect(botonToggle.textContent).toContain('Ver todas (15)');
   });
 
   it('muestra error 409 del servidor en el campo monto al superar el saldo y registra pago válido', () => {

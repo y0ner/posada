@@ -315,7 +315,7 @@
               </tr>
             </thead>
             <tbody>
-              @for (reserva of cuentasPorCobrar(); track reserva.id) {
+              @for (reserva of cuentasPorCobrarVisibles(); track reserva.id) {
                 <tr>
                   <td data-label="Salida" class="fecha">{{ reserva.end_date | fechaCorta }}</td>
                   <td data-label="Reserva" class="num">
@@ -358,6 +358,32 @@
             </tbody>
           </table>
         </div>
+
+        @if (hayMasCuentasPorCobrar()) {
+          <div class="paginacion cuentas-pie">
+            <span>
+              Mostrando {{ cuentasPorCobrarVisibles().length }} de {{ cuentasPorCobrar().length }}
+            </span>
+            <button
+              type="button"
+              class="btn btn--secundario btn--sm"
+              [attr.aria-expanded]="mostrarTodasCuentas()"
+              (click)="alternarMostrarTodasCuentas()"
+            >
+              <i
+                [class]="mostrarTodasCuentas() ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
+                aria-hidden="true"
+              ></i>
+              <span>
+                {{
+                  mostrarTodasCuentas()
+                    ? 'Ver menos'
+                    : 'Ver todas (' + cuentasPorCobrar().length + ')'
+                }}
+              </span>
+            </button>
+          </div>
+        }
       }
     </ui-panel>
   </div>

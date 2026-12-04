@@ -35,7 +35,7 @@ import {
   PagoTablaFila,
   PeriodoFiltro,
   calcularRangoPeriodo,
-  calcularSaldoHospedaje,
+  calcularSaldoPorCobrar,
   calcularTotalesPorMetodo,
   construirFilasPagos,
   filtrarPagos,
@@ -60,6 +60,8 @@ const OPCIONES_ESTADO: ReadonlyArray<{ valor: EstadoPagoFiltro; etiqueta: string
   { valor: 'ACTIVE', etiqueta: 'Activos' },
   { valor: 'CANCELLED', etiqueta: 'Anulados' }
 ];
+
+const LIMITE_CUENTAS_POR_COBRAR = 10;
 
 /**
  * Módulo de Facturación: resumen de ingresos por método, historial de pagos con anulación,
@@ -114,6 +116,7 @@ export class FacturacionPage implements OnInit {
 
   protected readonly filtroMetodo = signal<MetodoPagoFiltro>('ALL');
   protected readonly filtroEstado = signal<EstadoPagoFiltro>('ALL');
+  protected readonly mostrarTodasCuentas = signal(false);
 
   protected readonly cargando = signal(true);
   protected readonly datosCargados = signal(false);
@@ -158,16 +161,21 @@ export class FacturacionPage implements OnInit {
     calcularTotalesPorMetodo(this.pagosPeriodo())
   );
 
-  protected readonly saldoHospedaje = computed(() =>
-    calcularSaldoHospedaje(this.reservasActivas())
-  );
-
   protected readonly cuentasPorCobrar = computed(() =>
     obtenerCuentasPorCobrar(this.reservasActivas())
   );
 
+  protected readonly cuentasPorCobrarVisibles = computed(() => {
+    const cuentas = this.cuentasPorCobrar();
+    return this.mostrarTodasCuentas() ? cuentas : cuentas.slice(0, LIMITE_CUENTAS_POR_COBRAR);
+  });
+
+  protected readonly hayMasCuentasPorCobrar = computed(
+    () => this.cuentasPorCobrar().length > LIMITE_CUENTAS_POR_COBRAR
+  );
+
   protected readonly totalCuentasPorCobrar = computed(() =>
-    this.cuentasPorCobrar().reduce((acc, r) => acc + Number(r.balance || 0), 0)
+    calcularSaldoPorCobrar(this.reservasActivas())
   );
 
   protected readonly reservasConSaldo = computed(() => this.cuentasPorCobrar());
@@ -216,8 +224,8 @@ export class FacturacionPage implements OnInit {
       { valor: this.dineroPipe.transform(totales.CARD), etiqueta: 'tarjeta' },
       { valor: this.dineroPipe.transform(totales.TRANSFER), etiqueta: 'transferencia' },
       {
-        valor: this.dineroPipe.transform(this.saldoHospedaje()),
-        etiqueta: 'saldo en casa y por llegar'
+        valor: this.dineroPipe.transform(this.totalCuentasPorCobrar()),
+        etiqueta: 'por cobrar'
       }
     ];
   });
@@ -277,6 +285,7 @@ export class FacturacionPage implements OnInit {
       .subscribe((hotelId) => {
         if (hotelId !== hotelAnterior) {
           hotelAnterior = hotelId;
+          this.mostrarTodasCuentas.set(false);
           this.cargarDatos();
         }
       });
@@ -472,6 +481,10 @@ export class FacturacionPage implements OnInit {
         this.ejecutarAnularPago(fila.pago.id);
       }
     });
+  }
+
+  protected alternarMostrarTodasCuentas(): void {
+    this.mostrarTodasCuentas.update((abierto) => !abierto);
   }
 
   protected nombreHuesped(reserva: ReservationResponseI): string {

@@ -139,6 +139,10 @@
   color: var(--estado-sale-texto);
 }
 
+.cuentas-pie {
+  flex-wrap: wrap;
+}
+
 /* Diálogo Registrar pago */
 .form-grid {
   display: flex;
@@ -265,6 +269,7 @@
   .facturacion-acciones .btn,
   .filtro-pill,
   .col-acciones .btn,
+  .cuentas-pie .btn,
   .dialogo-acciones .btn,
   .rango-boton-wrap .btn {
     min-height: 44px;

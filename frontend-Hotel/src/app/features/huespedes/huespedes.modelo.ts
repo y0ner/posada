@@ -17,7 +17,7 @@ export interface ResumenHuesped {
 }
 
 export interface ResumenFinancieroHuesped {
-  totalGastado: number;
+  totalEnEstancias: number;
   totalPagado: number;
   saldoPendiente: number;
   totalEstancias: number;
@@ -124,28 +124,28 @@ export function derivarEstadoHuesped(
 }
 
 /**
- * Calcula total gastado, total pagado y saldo pendiente sumando únicamente
- * las reservas activas (no canceladas) del huésped.
+ * Calcula total en estancias, total pagado y saldo pendiente sumando
+ * las reservas no canceladas del huésped.
  */
 export function calcularResumenFinancieroHuesped(
   reservas: readonly ReservationResponseI[]
 ): ResumenFinancieroHuesped {
-  const activas = reservas.filter((r) => r.status !== 'CANCELLED');
-  let totalGastado = 0;
+  const noCanceladas = reservas.filter((r) => r.status !== 'CANCELLED');
+  let totalEnEstancias = 0;
   let totalPagado = 0;
   let saldoPendiente = 0;
 
-  for (const reserva of activas) {
-    totalGastado += Number(reserva.total_amount ?? 0);
+  for (const reserva of noCanceladas) {
+    totalEnEstancias += Number(reserva.total_amount ?? 0);
     totalPagado += Number(reserva.paid_amount ?? 0);
     saldoPendiente += Number(reserva.balance ?? 0);
   }
 
   return {
-    totalGastado: Math.round(totalGastado * 100) / 100,
+    totalEnEstancias: Math.round(totalEnEstancias * 100) / 100,
     totalPagado: Math.round(totalPagado * 100) / 100,
     saldoPendiente: Math.round(saldoPendiente * 100) / 100,
-    totalEstancias: activas.length
+    totalEstancias: noCanceladas.length
   };
 }
 

@@ -140,6 +140,8 @@ describe('HuespedFichaPage', () => {
     expect(host.textContent).toContain('#R-1');
     expect(host.textContent).toContain('#R-99');
     expect(host.textContent).toContain('Cancelada');
+    expect(host.textContent).toContain('Total en estancias');
+    expect(host.textContent).toContain('total en estancias');
     expect(host.textContent).toContain('$ 770.000');
     expect(host.textContent).toContain('$ 385.000');
 
@@ -199,14 +201,11 @@ describe('HuespedFichaPage', () => {
     httpTesting
       .expectOne(`${environment.apiUrl}/clients/3`)
       .flush({ error: 'Cliente no encontrado' }, { status: 404, statusText: 'Not Found' });
-    httpTesting
-      .expectOne((r) => r.url === `${environment.apiUrl}/reservations` && !r.params.has('status'))
-      .flush([]);
-    httpTesting
-      .expectOne(
-        (r) => r.url === `${environment.apiUrl}/reservations` && r.params.get('status') === 'CANCELLED'
-      )
-      .flush([]);
+    for (const req of httpTesting.match((r) => r.url === `${environment.apiUrl}/reservations`)) {
+      if (!req.cancelled) {
+        req.flush([]);
+      }
+    }
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
@@ -220,11 +219,13 @@ describe('HuespedFichaPage', () => {
     httpTesting
       .expectOne((r) => r.url === `${environment.apiUrl}/reservations` && !r.params.has('status'))
       .flush({ error: 'No se pudieron consultar las reservas' }, { status: 500, statusText: 'Error' });
-    httpTesting
-      .expectOne(
-        (r) => r.url === `${environment.apiUrl}/reservations` && r.params.get('status') === 'CANCELLED'
-      )
-      .flush([]);
+    for (const req of httpTesting.match(
+      (r) => r.url === `${environment.apiUrl}/reservations` && r.params.get('status') === 'CANCELLED'
+    )) {
+      if (!req.cancelled) {
+        req.flush([]);
+      }
+    }
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;

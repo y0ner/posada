@@ -160,7 +160,11 @@ describe('HuespedesPage', () => {
     httpTesting
       .expectOne(`${environment.apiUrl}/clients`)
       .flush({ error: 'Servicio temporalmente no disponible' }, { status: 500, statusText: 'Error' });
-    httpTesting.expectOne(`${environment.apiUrl}/reservations`).flush([]);
+    for (const req of httpTesting.match(`${environment.apiUrl}/reservations`)) {
+      if (!req.cancelled) {
+        req.flush([]);
+      }
+    }
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;

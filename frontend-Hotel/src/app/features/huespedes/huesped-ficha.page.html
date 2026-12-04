@@ -114,8 +114,8 @@
       } @else {
         <div class="totales-caja">
           <div class="totales-linea">
-            <span>Total gastado</span>
-            <strong class="monto">{{ resumenFinanciero().totalGastado | dinero }}</strong>
+            <span>Total en estancias</span>
+            <strong class="monto">{{ resumenFinanciero().totalEnEstancias | dinero }}</strong>
           </div>
           <div class="totales-linea">
             <span>Total pagado</span>
@@ -130,7 +130,7 @@
           </div>
         </div>
         <p class="nota-finanzas">
-          Calculado sumando las reservas activas del huésped (excluye canceladas).
+          Suma de todas las reservas no canceladas del huésped (incluye pasadas, en curso y próximas).
         </p>
       }
     </ui-panel>

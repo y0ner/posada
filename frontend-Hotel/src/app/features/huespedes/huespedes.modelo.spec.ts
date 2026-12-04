@@ -140,7 +140,7 @@ describe('huespedes.modelo', () => {
     expect(resumen.ultimaEstancia).toBe('2026-11-04');
   });
 
-  it('calcula total gastado y saldo pendiente excluyendo reservas CANCELLED', () => {
+  it('calcula total en estancias y saldo pendiente excluyendo reservas CANCELLED', () => {
     const reservas: ReservationResponseI[] = [
       crearReservaBase({
         id: 1,
@@ -167,7 +167,7 @@ describe('huespedes.modelo', () => {
 
     const finanzas = calcularResumenFinancieroHuesped(reservas);
     expect(finanzas.totalEstancias).toBe(2);
-    expect(finanzas.totalGastado).toBe(1270000);
+    expect(finanzas.totalEnEstancias).toBe(1270000);
     expect(finanzas.totalPagado).toBe(885000);
     expect(finanzas.saldoPendiente).toBe(385000);
   });

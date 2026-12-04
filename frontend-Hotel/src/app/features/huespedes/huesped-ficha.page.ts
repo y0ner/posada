@@ -86,8 +86,8 @@ export class HuespedFichaPage implements OnInit {
         etiqueta: fin.totalEstancias === 1 ? 'estancia activa' : 'estancias activas'
       },
       {
-        valor: this.dineroPipe.transform(fin.totalGastado),
-        etiqueta: 'total gastado'
+        valor: this.dineroPipe.transform(fin.totalEnEstancias),
+        etiqueta: 'total en estancias'
       },
       {
         valor: this.dineroPipe.transform(fin.saldoPendiente),

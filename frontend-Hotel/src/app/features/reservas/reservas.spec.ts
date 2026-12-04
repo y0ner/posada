@@ -138,6 +138,9 @@ const COTIZACION_PRUEBA: ReservationQuoteResponseI = {
   currency: 'COP'
 };
 
+const texto = (el: Element | null): string =>
+  (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+
 describe('Módulo de Reservas', () => {
   describe('Lógica del cuadro Gantt (reservas.gantt.ts)', () => {
     it('construye bandas de temporada y recorta barras que inician antes o terminan después del rango', () => {
@@ -433,7 +436,7 @@ describe('Módulo de Reservas', () => {
 
       const host = fixture.nativeElement as HTMLElement;
       expect(host.textContent).toContain('Temporada alta de fin de año');
-      expect(host.textContent).toContain('$ 1.792.000');
+      expect(texto(host)).toContain('$ 1.792.000');
 
       const formulario = host.querySelector('form') as HTMLFormElement;
       formulario.dispatchEvent(new Event('submit'));
@@ -709,7 +712,7 @@ describe('Módulo de Reservas', () => {
       expect(botonCheckout).toBeDefined();
       expect(botonCheckout?.disabled).toBeTrue();
       expect(host.textContent).toContain('Check-out deshabilitado');
-      expect(host.textContent).toContain('$ 500.000');
+      expect(texto(host)).toContain('$ 500.000');
     });
 
     it('permite confirmar y hacer check-in tras confirmación del usuario', () => {

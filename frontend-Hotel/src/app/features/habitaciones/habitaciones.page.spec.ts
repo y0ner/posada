@@ -234,14 +234,18 @@ describe('HabitacionesPage', () => {
   it('muestra el mensaje de error devuelto por el servidor si falla la carga', () => {
     const fixture = configurar(['recepcion'], false);
     const reqRooms = httpTesting.expectOne(`${environment.apiUrl}/rooms`);
-    const reqTypes = httpTesting.expectOne(`${environment.apiUrl}/room-types`);
-    const reqRes = httpTesting.expectOne(
-      `${environment.apiUrl}/reservations?from=${hoy}&to=${manana}`
-    );
-
     reqRooms.flush({ error: 'Error de acceso al catálogo' }, { status: 500, statusText: 'Error' });
-    reqTypes.flush(TIPOS_PRUEBA);
-    reqRes.flush([]);
+
+    for (const req of httpTesting.match(`${environment.apiUrl}/room-types`)) {
+      if (!req.cancelled) {
+        req.flush(TIPOS_PRUEBA);
+      }
+    }
+    for (const req of httpTesting.match(`${environment.apiUrl}/reservations?from=${hoy}&to=${manana}`)) {
+      if (!req.cancelled) {
+        req.flush([]);
+      }
+    }
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;

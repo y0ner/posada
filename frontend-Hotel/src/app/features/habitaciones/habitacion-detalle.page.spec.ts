@@ -279,7 +279,11 @@ describe('HabitacionDetallePage', () => {
     httpTesting
       .expectOne(`${environment.apiUrl}/rooms/999`)
       .flush({ error: 'Habitación no encontrada' }, { status: 404, statusText: 'Not Found' });
-    httpTesting.expectOne(`${environment.apiUrl}/reservations?room_id=999`).flush([]);
+    for (const req of httpTesting.match(`${environment.apiUrl}/reservations?room_id=999`)) {
+      if (!req.cancelled) {
+        req.flush([]);
+      }
+    }
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;

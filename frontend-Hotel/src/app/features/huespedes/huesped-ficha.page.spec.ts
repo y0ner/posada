@@ -77,6 +77,7 @@ const ESTANCIA_CANCELADA: ReservationResponseI = {
 describe('HuespedFichaPage', () => {
   let httpTesting: HttpTestingController;
   let confirmationService: ConfirmationService;
+  const texto = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
 
   function configurar() {
     TestBed.configureTestingModule({
@@ -135,15 +136,16 @@ describe('HuespedFichaPage', () => {
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
-    expect(host.textContent).toContain('Mariana Pacheco Ríos');
-    expect(host.textContent).toContain('CC-1048920145');
-    expect(host.textContent).toContain('#R-1');
-    expect(host.textContent).toContain('#R-99');
-    expect(host.textContent).toContain('Cancelada');
-    expect(host.textContent).toContain('Total en estancias');
-    expect(host.textContent).toContain('total en estancias');
-    expect(host.textContent).toContain('$ 770.000');
-    expect(host.textContent).toContain('$ 385.000');
+    const contenido = texto(host);
+    expect(contenido).toContain('Mariana Pacheco Ríos');
+    expect(contenido).toContain('CC-1048920145');
+    expect(contenido).toContain('#R-1');
+    expect(contenido).toContain('#R-99');
+    expect(contenido).toContain('Cancelada');
+    expect(contenido).toContain('Total en estancias');
+    expect(contenido).toContain('total en estancias');
+    expect(contenido).toContain('$ 770.000');
+    expect(contenido).toContain('$ 385.000');
 
     const botonNueva = host.querySelector('a[href*="/reservas/nueva"]') as HTMLAnchorElement;
     expect(botonNueva).not.toBeNull();

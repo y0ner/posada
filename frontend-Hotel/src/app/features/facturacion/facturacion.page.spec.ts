@@ -204,6 +204,8 @@ describe('FacturacionPage', () => {
   let messageService: MessageService;
 
   const rangoEsteMes = calcularRangoPeriodo('este_mes');
+  const texto = (el: Element | null): string =>
+    (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
 
   function configurar() {
     TestBed.configureTestingModule({
@@ -306,18 +308,18 @@ describe('FacturacionPage', () => {
     responderCargaInicial(pagos, reservas);
     fixture.detectChanges();
 
-    const metodosTexto = host.querySelector('.metodos-barra')?.textContent ?? '';
+    const metodosTexto = texto(host.querySelector('.metodos-barra'));
     expect(metodosTexto).toContain('$ 900.000');
     expect(metodosTexto).toContain('$ 294.000');
     expect(metodosTexto).toContain('$ 1.194.000');
     expect(metodosTexto).not.toContain('$ 1.694.000');
 
-    const resumenLinea = host.querySelector('.resumen-linea')?.textContent ?? '';
+    const resumenLinea = texto(host.querySelector('.resumen-linea'));
     expect(resumenLinea).toContain('$ 1.194.000');
     expect(resumenLinea).toContain('$ 1.616.000');
     expect(resumenLinea).toContain('por cobrar');
 
-    const totalLista = host.querySelector('.cuentas-resumen-total')?.textContent ?? '';
+    const totalLista = texto(host.querySelector('.cuentas-resumen-total'));
     expect(totalLista).toContain('$ 1.616.000');
 
     const enlacesCobrar = Array.from(
@@ -527,7 +529,7 @@ describe('FacturacionPage', () => {
     botonEfectivo.click();
     fixture.detectChanges();
 
-    const pie = host.querySelector('.tabla-pie-totales')?.textContent ?? '';
+    const pie = texto(host.querySelector('.tabla-pie-totales'));
     expect(pie).toContain('$ 100.000');
 
     const selectPeriodo = host.querySelector('#periodo-facturacion') as HTMLSelectElement;
@@ -596,7 +598,7 @@ describe('FacturacionPage', () => {
     );
     fixture.detectChanges();
 
-    expect(host.textContent).toContain('$ 150.000');
+    expect(texto(host)).toContain('$ 150.000');
   });
 
   it('valida el rango personalizado y consulta pagos con las fechas seleccionadas', () => {

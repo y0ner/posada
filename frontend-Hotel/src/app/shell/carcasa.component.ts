@@ -115,13 +115,60 @@ export class CarcasaComponent implements OnInit {
 
   protected readonly hotelActivoCiudad = computed(() => this.hotelActivo()?.city ?? '');
 
-  protected readonly elementosMenuUsuario = computed<MenuItem[]>(() => [
-    {
+  protected readonly elementosMenuUsuario = computed<MenuItem[]>(() => {
+    const items: MenuItem[] = [];
+
+    if (this.esAdmin() && this.hoteles().length > 0) {
+      const activoId = this.hotelActivoId();
+      items.push(
+        {
+          label: 'Hotel activo',
+          items: this.hoteles().map((hotel) => ({
+            label: hotel.name,
+            icon: hotel.id === activoId ? 'pi pi-check' : 'pi pi-building',
+            command: () => {
+              if (hotel.id !== undefined) {
+                this.cambiarHotel(hotel.id);
+              }
+            }
+          }))
+        },
+        { separator: true }
+      );
+    }
+
+    if (this.esAdmin()) {
+      items.push(
+        {
+          label: 'Administración',
+          items: ENLACES_ADMIN.map((enlace) => ({
+            label: enlace.etiqueta,
+            icon: `pi ${enlace.icono}`,
+            routerLink: enlace.ruta
+          }))
+        },
+        { separator: true }
+      );
+    }
+
+    const cerrarSesionItem: MenuItem = {
       label: 'Cerrar sesión',
       icon: 'pi pi-sign-out',
       command: () => this.cerrarSesion()
+    };
+
+    // PrimeNG p-menu omite las acciones raíz si existe alguna sección con items
+    if (items.length > 0) {
+      items.push({
+        label: 'Sesión',
+        items: [cerrarSesionItem]
+      });
+    } else {
+      items.push(cerrarSesionItem);
     }
-  ]);
+
+    return items;
+  });
 
   ngOnInit(): void {
     this.hotelService

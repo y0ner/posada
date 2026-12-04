@@ -160,4 +160,79 @@ describe('CarcasaComponent', () => {
     expect(confirmSpy).toHaveBeenCalled();
     expect(reiniciarSpy).toHaveBeenCalledTimes(1);
   });
+
+  it('incluye el menú inferior en el DOM con las 5 entradas principales', () => {
+    const fixture = configurar({ roles: ['admin'], esDemo: false });
+    const host = fixture.nativeElement as HTMLElement;
+    const menuInferior = host.querySelector('nav.nav-inferior');
+
+    expect(menuInferior).not.toBeNull();
+
+    const enlaces = Array.from(menuInferior?.querySelectorAll('.nav-inferior-item') ?? []).map(
+      (el) => ({
+        etiqueta: el.textContent?.trim(),
+        ruta: el.getAttribute('href')
+      })
+    );
+
+    expect(enlaces).toEqual([
+      { etiqueta: 'Hoy', ruta: '/hoy' },
+      { etiqueta: 'Reservas', ruta: '/reservas' },
+      { etiqueta: 'Habitaciones', ruta: '/habitaciones' },
+      { etiqueta: 'Huéspedes', ruta: '/huespedes' },
+      { etiqueta: 'Facturación', ruta: '/facturacion' }
+    ]);
+    expect(host.querySelector('.topbar-nueva-reserva')?.getAttribute('aria-label')).toBe(
+      'Nueva reserva'
+    );
+  });
+
+  it('incluye Catálogo y Usuarios en el menú de usuario para admin', async () => {
+    const fixture = configurar({ roles: ['admin'], esDemo: false });
+    await fixture.whenStable();
+
+    const host = fixture.nativeElement as HTMLElement;
+    const botonUsuario = host.querySelector('.topbar-usuario-btn') as HTMLButtonElement | null;
+    expect(botonUsuario).not.toBeNull();
+    botonUsuario?.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const menu = document.querySelector('.p-menu');
+    expect(menu).not.toBeNull();
+    expect(menu?.textContent).toContain('Administración');
+    expect(menu?.textContent).toContain('Catálogo');
+    expect(menu?.textContent).toContain('Usuarios');
+    expect(menu?.querySelector('a[href="/catalogo"]')).not.toBeNull();
+    expect(menu?.querySelector('a[href="/usuarios"]')).not.toBeNull();
+    const elementos = Array.from(menu?.querySelectorAll('[role="menuitem"]') ?? []).map((el) =>
+      el.textContent?.trim()
+    );
+    expect(elementos).toContain('Cerrar sesión');
+    fixture.destroy();
+  });
+
+  it('oculta Catálogo y Usuarios en el menú de usuario para recepción', async () => {
+    const fixture = configurar({ roles: ['recepcion'], esDemo: false });
+    await fixture.whenStable();
+
+    const host = fixture.nativeElement as HTMLElement;
+    const botonUsuario = host.querySelector('.topbar-usuario-btn') as HTMLButtonElement | null;
+    expect(botonUsuario).not.toBeNull();
+    botonUsuario?.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const menu = document.querySelector('.p-menu');
+    expect(menu).not.toBeNull();
+    expect(menu?.textContent).not.toContain('Administración');
+    expect(menu?.textContent).not.toContain('Catálogo');
+    expect(menu?.textContent).not.toContain('Usuarios');
+    expect(menu?.querySelector('a[href="/catalogo"]')).toBeNull();
+    expect(menu?.querySelector('a[href="/usuarios"]')).toBeNull();
+    expect(menu?.textContent).toContain('Cerrar sesión');
+    fixture.destroy();
+  });
 });

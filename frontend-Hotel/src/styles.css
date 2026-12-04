@@ -121,6 +121,7 @@
   html {
     font-size: 16px;
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
@@ -131,6 +132,7 @@
     color: var(--texto);
     background: var(--lino);
     -webkit-font-smoothing: antialiased;
+    max-width: 100%;
   }
 
   a {
@@ -486,12 +488,19 @@
   display: flex;
   align-items: center;
   gap: 9px;
+  min-width: 0;
+  max-width: 100%;
   padding: 12px 14px;
   border: 1px dashed var(--borde-fuerte);
   border-radius: var(--radio-control);
   background: var(--superficie-tenue);
   font-size: 13.5px;
   color: var(--texto-suave);
+}
+
+.empty-state span {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .empty-state .pi {

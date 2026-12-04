@@ -28,6 +28,7 @@ export class DineroPipe implements PipeTransform {
       maximumFractionDigits: 2
     }).format(absoluto);
 
-    return numero < 0 ? `- $ ${formateado}` : `$ ${formateado}`;
+    // Espacio de no separación (U+00A0) entre el signo y el número para evitar saltos de línea.
+    return numero < 0 ? `- $\u00A0${formateado}` : `$\u00A0${formateado}`;
   }
 }
